@@ -2,3 +2,5 @@
 __pycache__/
 *.tmp
 .env
+supabase/.temp/
+supabase/.branches/
