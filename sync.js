@@ -4,6 +4,9 @@ const db = createClient(PROJECT_URL, PUBLIC_KEY);
 const account = document.querySelector('#account');
 const form = document.querySelector('#login');
 const member = document.querySelector('#member');
+const identity = document.querySelector('#identity');
+const guestMessage = identity.textContent;
+const accountMessage = document.querySelector('#account-message');
 const notice = document.querySelector('#notice');
 const merge = document.querySelector('#merge');
 const tables = { liked: 'likes', saved: 'bookmarks' };
@@ -140,21 +143,36 @@ function sessionChanged(session) {
   const next = session?.user ?? null;
   if (next?.id === user?.id && user !== undefined) return;
   user = next;
-  account.hidden = false;
-  account.querySelector('summary').textContent = user ? 'Mon compte' : 'Se connecter';
-  account.open = false;
-  form.hidden = Boolean(user);
+  if (account.open && user) account.close();
+  document.querySelector('#profile-title').textContent = user ? 'Mon compte' : 'Mode invité';
+  document.querySelector('#profile').setAttribute('aria-label', user ? 'Mon compte' : 'Profil, mode invité');
+  document.querySelector('#guest').hidden = Boolean(user);
+  document.querySelector('#unavailable').hidden = true;
+  document.querySelectorAll('[data-auth]').forEach(button => button.disabled = false);
+  form.hidden = true;
   member.hidden = !user;
-  document.querySelector('#identity').textContent = user?.email ?? '';
+  identity.textContent = user?.email ?? guestMessage;
   syncAccount = user ? change : null;
   Object.assign(state, user ? { liked: new Set(), saved: new Set(), role: 'CEO' } : deviceState());
   render();
   void refresh();
 }
 
+document.querySelectorAll('[data-auth]').forEach(button => {
+  button.onclick = () => {
+    const signup = button.dataset.auth === 'signup';
+    form.dataset.mode = button.dataset.auth;
+    form.querySelector('button').textContent = signup ? 'Confirmer mon inscription' : 'Connexion';
+    form.elements.password.autocomplete = signup ? 'new-password' : 'current-password';
+    accountMessage.textContent = '';
+    form.hidden = false;
+    form.elements.email.focus();
+  };
+});
+
 form.addEventListener('submit', async event => {
   event.preventDefault();
-  const signup = event.submitter?.value === 'signup';
+  const signup = form.dataset.mode === 'signup';
   const credentials = Object.fromEntries(new FormData(form));
   form.querySelectorAll('button').forEach(button => button.disabled = true);
   try {
@@ -163,9 +181,9 @@ form.addEventListener('submit', async event => {
       : await db.auth.signInWithPassword(credentials);
     if (result.error) throw result.error;
     form.reset();
-    if (!result.data.session) notice.textContent = 'Consultez votre messagerie pour confirmer votre inscription.';
+    if (!result.data.session) accountMessage.textContent = 'Consultez votre messagerie pour confirmer votre inscription.';
   } catch {
-    notice.textContent = signup ? 'Inscription impossible. Vérifiez votre adresse et votre mot de passe.'
+    accountMessage.textContent = signup ? 'Inscription impossible. Vérifiez votre adresse et votre mot de passe.'
       : 'Connexion impossible. Vérifiez vos identifiants et la confirmation de votre e-mail.';
   } finally {
     form.querySelectorAll('button').forEach(button => button.disabled = false);
@@ -174,7 +192,8 @@ form.addEventListener('submit', async event => {
 merge.addEventListener('click', () => change({ importing: true }));
 document.querySelector('#logout').addEventListener('click', async () => {
   const { error } = await db.auth.signOut({ scope: 'local' });
-  if (error) notice.textContent = 'Déconnexion impossible. Réessayez.';
+  if (error) accountMessage.textContent = 'Déconnexion impossible. Réessayez.';
+  else account.close();
 });
 
 db.auth.onAuthStateChange((_event, session) => {

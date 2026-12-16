@@ -101,11 +101,39 @@
   .count { min-width: 21px; padding: 0 5px; border-radius: 20px; background: #dbe8d6; color: #224d36; font-size: .7rem; }
   .count[hidden] { display: none; }
   .empty { margin: 12px 0 0; padding: 23px 16px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; color: var(--muted); text-align: center; }
-  #account, #notice { font-size: .86rem; margin-bottom: 12px; }
-  #account summary { cursor: pointer; font-weight: 650; padding: 8px 0; }
-  #account form, #member { background: white; border-radius: 12px; padding: 14px; }
+  .bar > .role { margin-left: auto; }
+  #profile, #close-profile { display: grid; place-items: center; border-radius: 50%; width: 44px; height: 44px; flex: none; background: transparent; border: 1px solid #557067; }
+  #profile { color: var(--lime); }
+  #profile[aria-expanded="true"] { background: var(--lime); color: var(--deep); }
+  @media (max-width: 360px) {
+    .bar { padding-inline: 10px; gap: 5px; }
+    .brand { font-size: 21px; gap: 5px; }
+  }
+  body:has(dialog[open]) { overflow: hidden; }
+  #account {
+    position: fixed; inset: calc(70px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right), calc((100% - var(--width)) / 2 + 19px)) auto auto;
+    width: min(335px, 100% - 24px); max-height: calc(100dvh - 90px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    padding: 16px 18px; margin: 0; border: 0; border-radius: 20px; color: var(--ink);
+    box-shadow: 0 15px 48px #0f251f33; font-size: .92rem;
+  }
+  #account::backdrop { background: #10261d59; }
+  .profile-head, .profile-row, .auth-actions { display: flex; align-items: center; gap: 10px; }
+  .profile-head { justify-content: space-between; }
+  #profile-title { margin: 0; font: bold 1.6rem Georgia, serif; }
+  #close-profile { border: none; background: var(--paper); font-size: 22px; }
+  #account p { margin: 6px 0 14px; font-size: .84rem; color: var(--muted); }
+  .profile-row { width: 100%; background: transparent; border: 0; border-top: 1px solid var(--line); padding: 14px 0; font-weight: 650; }
+  .profile-row span:last-child { margin-left: auto; color: var(--muted); font-size: .84rem; }
+  #preferences { padding-bottom: 14px; }
+  #preferences .role { background: var(--deep); }
+  #guest { border-top: 1px solid var(--line); padding-top: 14px; }
+  .auth-actions button, #login button, #member button { border-radius: 10px; padding: 11px 8px; background: var(--deep); color: white; border: none; font-weight: 650; font-size: .84rem; flex: 1; min-height: 44px; }
+  .auth-actions button + button { background: var(--lime); color: var(--deep); }
+  .auth-actions button:disabled { background: var(--paper); color: var(--muted); cursor: default; }
+  #guest #unavailable { margin: 10px 0 0; text-align: center; }
+  #login, #member button { margin-top: 12px; }
+  #notice { font-size: .86rem; margin-bottom: 12px; }
   #account input { display: block; width: 100%; padding: 10px; margin: 4px 0 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 16px; }
-  #account button { background: var(--deep); color: white; padding: 10px; border-radius: 9px; border: none; margin: 3px; }
   #identity { overflow-wrap: anywhere; }
   #notice:empty { display: none; }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
@@ -123,23 +151,43 @@
       <button type="button" data-role="CEO" aria-pressed="true">CEO</button>
       <button type="button" data-role="DSI" aria-pressed="false">DSI</button>
     </div>
+    <button id="profile" type="button" aria-label="Profil, mode invité" aria-controls="account" aria-expanded="false" aria-haspopup="dialog" data-icon="person"></button>
   </div>
 </header>
-<main>
-  <details id="account" hidden>
-    <summary>Se connecter</summary>
-    <form id="login">
+  <dialog id="account" aria-labelledby="profile-title">
+    <div class="profile-head">
+      <h2 id="profile-title">Mode invité</h2>
+      <button id="close-profile" type="button" aria-label="Fermer le profil" autofocus>×</button>
+    </div>
+    <p id="identity">Tes likes, tes favoris et tes préférences sont enregistrés uniquement sur cet appareil.</p>
+    <button type="button" class="profile-row" data-page="saved"><span data-icon="bookmark"></span>Mes favoris<span id="saved-total"></span></button>
+    <button type="button" class="profile-row" id="toggle-preferences" aria-controls="preferences" aria-expanded="false"><span data-icon="settings"></span>Mes préférences<span id="current-role"></span></button>
+    <div id="preferences" hidden>
+      <p>Choisis l’angle de lecture des impacts.</p>
+      <div class="role" role="group" aria-label="Angle de lecture préféré">
+        <button type="button" data-role="CEO">CEO</button>
+        <button type="button" data-role="DSI">DSI</button>
+      </div>
+    </div>
+    <div id="guest">
+      <div class="auth-actions">
+        <button type="button" data-auth="signin" disabled>Se connecter</button>
+        <button type="button" data-auth="signup" disabled>Créer un compte</button>
+      </div>
+      <p id="unavailable">La connexion et la création de compte seront bientôt disponibles.</p>
+    </div>
+    <form id="login" hidden>
       <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
       <label>Mot de passe<input type="password" name="password" autocomplete="current-password" required></label>
       <button type="submit">Connexion</button>
-      <button type="submit" value="signup">Créer un compte</button>
     </form>
     <div id="member" hidden>
-      <p id="identity"></p>
       <button id="merge" type="button" hidden>Ajouter mes likes et favoris de cet appareil</button>
       <button id="logout" type="button">Se déconnecter</button>
     </div>
-  </details>
+    <div id="account-message" role="status"></div>
+  </dialog>
+<main>
   <div id="notice" role="status"></div>
   <time class="date"></time>
   <h1 tabindex="-1" id="heading">Le fil tech<span aria-hidden="true">.</span></h1>
@@ -170,6 +218,8 @@
 <script src="feed.js"></script>
 <script>
   const icons = {
+    person: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/>',
+    settings: '<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
     signal: '<path d="M2 13h5l3-7 4 12 3-7h5"/>',
     heart: '<path d="M20.8 4.7a5.3 5.3 0 0 0-7.5 0L12 6l-1.3-1.3a5.3 5.3 0 0 0-7.5 7.5l1.3 1.3 7.5 7.4 7.5-7.4 1.3-1.3a5.3 5.3 0 0 0 0-7.5Z"/>',
     bookmark: '<path d="M6 4h12v17l-6-4-6 4z"/>',
@@ -256,6 +306,8 @@
     </article>`;
   }
   function updateCount() {
+    document.querySelector('#saved-total').textContent = state.saved.size;
+    document.querySelector('#current-role').textContent = state.role;
     count.textContent = state.saved.size;
     count.hidden = state.saved.size === 0;
   }
@@ -300,6 +352,33 @@
     updateCount();
   }
   let syncAccount;
+  const profileButton = document.querySelector('#profile');
+  const profileMenu = document.querySelector('#account');
+  const preferences = document.querySelector('#preferences');
+  const togglePreferences = document.querySelector('#toggle-preferences');
+  profileButton.addEventListener('click', () => {
+    profileButton.setAttribute('aria-expanded', 'true');
+    profileMenu.showModal();
+  });
+  document.querySelector('#close-profile').onclick = () => profileMenu.close();
+  profileMenu.addEventListener('click', event => {
+    if (event.target !== profileMenu) return;
+    const rect = profileMenu.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) profileMenu.close();
+  });
+  profileMenu.addEventListener('close', () => {
+    profileButton.setAttribute('aria-expanded', 'false');
+    preferences.hidden = true;
+    togglePreferences.setAttribute('aria-expanded', 'false');
+    document.querySelector('#login').hidden = true;
+    document.querySelector('#login').reset();
+    document.querySelector('#account-message').textContent = '';
+  });
+  togglePreferences.onclick = () => {
+    preferences.hidden = !preferences.hidden;
+    togglePreferences.setAttribute('aria-expanded', String(!preferences.hidden));
+  };
   document.addEventListener('click', async (event) => {
     const button = event.target.closest('button');
     if (!button) return;
@@ -317,6 +396,7 @@
       state.topic = topic;
       render();
     } else if (page) {
+      if (profileMenu.open) profileMenu.close();
       state.page = page;
       render();
       window.scrollTo(0, 0);
