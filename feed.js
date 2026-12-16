@@ -12,6 +12,30 @@ window.signalFeed = [
     "generated": true
   },
   {
+    "id": "e86aae62215a24bc76a7",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/dynamic-weird-machine-programming",
+    "topic": "ai",
+    "date": "2026-12-15",
+    "title": "Programmation dynamique et bizarre pour le machine learning",
+    "summary": "OpenAI a utilisé la programmation GPT-6 Cyber et la programmation dynamique bizarre pour évaluer une vulnérabilité HTTP/2 dans NGINX. Certaines failles pourraient être plus exploitable que prévu.",
+    "CEO": "Quel est le risque de vulnérabilité pour notre infrastructure HTTP/2 ?",
+    "DSI": "Comment vérifier la fiabilité des tests de vulnérabilité dans un environnement complexe ?",
+    "generated": true
+  },
+  {
+    "id": "6aa745407325e8c679d1",
+    "publisher": "Google DeepMind",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/",
+    "topic": "models",
+    "date": "2026-12-15",
+    "title": "Introduire Lyria 4 dans Google Flow Music",
+    "summary": "Lyria 4 est lancée dans Google Flow Music avec des fonctionnalités comme la rédaction précise, les références audio, la séparation des stems, la traduction des paroles et plus.",
+    "CEO": "Quel est le gain de temps en matière de production musicale grâce à ces nouvelles fonctionnalités ?",
+    "DSI": "Comment vérifier la qualité des séparations des stems dans un environnement de mixage bruyant ?",
+    "generated": true
+  },
+  {
     "id": "b56d6877563cbbc3d76b",
     "publisher": "Google DeepMind",
     "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
@@ -58,6 +82,18 @@ window.signalFeed = [
     "CEO": "Si vos équipes métiers créent déjà leurs propres applications, testez ce que cela change sur les délais de livraison et le coût de maintenance.",
     "DSI": "Sur un projet pilote, vérifiez que les applis créées par des agents passent par vos revues de code, tests et validations de mise en production.",
     "url": "https://news.siemens.com/lt-lt/siemens-mendix-headless/"
+  },
+  {
+    "id": "dbe3e58ab6846be2558e",
+    "publisher": "Microsoft Security",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+    "topic": "cyber",
+    "date": "2026-12-14",
+    "title": "Un framework offensif agénétique utilisé dans une attaque sur la chaîne de fourniture logicielle affectant des centaines",
+    "summary": "Une attaque utilisant un framework offensif agénétique a affecté des centaines de systèmes, avec un pilote de mise à jour de logiciel diagnosticisé comme source d'attaque. Le blog Microsoft Security explique comment détecter, contenir et récupérer l'attaque avec Microsoft Defender.",
+    "CEO": "Quel est le risque de perte de données en cas d'attaque par agente d'IA ?",
+    "DSI": "Comment vérifier la sécurité des pilotes de mise à jour de logiciel dans notre environnement ?",
+    "generated": true
   },
   {
     "id": "astra",
