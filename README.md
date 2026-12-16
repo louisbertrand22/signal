@@ -9,7 +9,7 @@ Le workflow **Veille Signal** s’exécute à la minute 17 toutes les six heures
 
 Les sources sont les flux officiels OpenAI, Google DeepMind, AWS et Microsoft Security ainsi que la page publique des modèles Anthropic. Le collecteur sélectionne au maximum une nouveauté par source et par cycle parmi les six publications les plus récentes des 60 derniers jours. Il déduplique par URL. Deux articles différents sur le même événement peuvent apparaître. Les annonces modèles sont identifiées par la source et des mots-clés.
 
-Qwen3 1.7B Q8 fonctionne sur CPU via llama.cpp. Il reçoit uniquement le titre, le fournisseur et l’extrait public. Le code fournit le lien et la date. Les cartes « Synthèse IA » sont publiées automatiquement après des contrôles de format et de langue. Ces contrôles ne vérifient pas les faits. Pour corriger une carte, modifier ses champs dans `feed.js` en conservant son identifiant et son URL. Une source indisponible produit un avertissement et les anciennes cartes restent disponibles.
+Qwen3 1.7B Q8 fonctionne sur CPU via llama.cpp. Il reçoit uniquement le titre, le fournisseur et l’extrait public. Le code fournit le lien et la date. Les cartes apparaissent automatiquement dans « À relire » après des contrôles de format et de langue. Cet onglet public apparaît dès qu’une carte attend une relecture. Pour la passer dans le fil principal, vérifier la source, corriger les champs dans `feed.js`, ajouter `"reviewed": true` à l’objet en conservant son identifiant et son URL puis enregistrer le changement sur main. Une source indisponible produit un avertissement et les anciennes cartes restent disponibles.
 
 ## Exécution locale
 

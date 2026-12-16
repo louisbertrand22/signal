@@ -115,6 +115,7 @@
   <h1 tabindex="-1" id="heading">Le fil tech<span aria-hidden="true">.</span></h1>
   <div class="filters" role="group" aria-label="Filtrer par sujet">
     <button type="button" data-topic="all" aria-pressed="true">Tout</button>
+    <button type="button" data-topic="pending" aria-pressed="false" hidden>À relire</button>
     <button type="button" data-topic="models" aria-pressed="false">Modèles IA</button>
     <button type="button" data-topic="ai" aria-pressed="false">IA</button>
     <button type="button" data-topic="cloud" aria-pressed="false">Cloud</button>
@@ -152,9 +153,10 @@
 
   const topics = { ai: 'IA', models: 'Modèles IA', cloud: 'Cloud', cyber: 'Cybersécurité' };
   const articles = window.signalFeed;
-  const stamp = document.querySelector('.date');
-  stamp.dateTime = articles[0].date;
-  stamp.textContent = 'Dernière actu · ' + new Date(stamp.dateTime).toLocaleDateString('fr-FR', {timeZone:'UTC',dateStyle:'long'});
+  const pending = articles.filter(article => article.generated && !article.reviewed);
+  const reviewFilter = document.querySelector('button[data-topic="pending"]');
+  reviewFilter.hidden = !pending.length;
+  reviewFilter.textContent = 'À relire (' + pending.length + ')';
   function escapeText(value) {
     const node = document.createElement('span');
     node.textContent = value;
@@ -212,7 +214,7 @@
         <div class="meta"><span class="category" data-topic="${article.topic}">${topics[article.topic]}</span>
           <span>${article.publisher}</span><span aria-hidden="true">·</span>
           <time datetime="${article.date}">${dateFormat.format(new Date(article.date))}</time>
-          ${article.generated ? "<span>· Synthèse IA</span>" : ""}
+          ${article.generated ? (article.reviewed ? "<span>· IA relue</span>" : "<span>· IA à vérifier</span>") : ""}
         </div>
         <h2 id="title-${article.id}">${article.title}</h2>
         <p class="summary">${article.summary}</p>
@@ -232,9 +234,19 @@
   }
   function render() {
     const savedPage = state.page === 'saved';
-    const visible = articles.filter((article) => savedPage
-      ? state.saved.has(article.id) : state.topic === 'all' || article.topic === state.topic
-        || (state.topic === 'ai' && article.topic === 'models'));
+    const visible = articles.filter((article) => {
+      if (savedPage) return state.saved.has(article.id);
+      if (state.topic === 'pending') return article.generated && !article.reviewed;
+      if (article.generated && !article.reviewed) return false;
+      return state.topic === 'all' || article.topic === state.topic
+        || (state.topic === 'ai' && article.topic === 'models');
+    });
+    const stamp = document.querySelector('.date');
+    stamp.hidden = !visible.length;
+    if (visible.length) {
+      stamp.dateTime = visible[0].date;
+      stamp.textContent = 'Dernière actu · ' + new Date(stamp.dateTime).toLocaleDateString('fr-FR', {timeZone:'UTC',dateStyle:'long'});
+    }
     heading.textContent = savedPage ? 'Enregistrés' : 'Le fil tech.';
     filters.hidden = savedPage;
     document.querySelector('.channels').hidden = savedPage || state.topic !== 'models';

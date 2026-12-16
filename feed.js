@@ -9,19 +9,21 @@ window.signalFeed = [
     "summary": "OpenAI décrit comment Deutsche Telekom a utilisé ses modèles et Codex pour intégrer la traduction en direct aux appels téléphoniques.",
     "CEO": "Quel serait le gain de temps pour nos équipes de support en utilisant cette fonctionnalité ?",
     "DSI": "Comment vérifier la fiabilité de la traduction dans des environnements de communication bruyants ?",
-    "generated": true
+    "generated": true,
+    "reviewed": true
   },
   {
     "id": "e86aae62215a24bc76a7",
     "publisher": "OpenAI",
     "url": "https://openai.com/index/dynamic-weird-machine-programming",
-    "topic": "ai",
+    "topic": "cyber",
     "date": "2026-12-15",
-    "title": "Programmation dynamique et bizarre pour le machine learning",
-    "summary": "OpenAI a utilisé la programmation GPT-6 Cyber et la programmation dynamique bizarre pour évaluer une vulnérabilité HTTP/2 dans NGINX. Certaines failles pourraient être plus exploitable que prévu.",
-    "CEO": "Quel est le risque de vulnérabilité pour notre infrastructure HTTP/2 ?",
-    "DSI": "Comment vérifier la fiabilité des tests de vulnérabilité dans un environnement complexe ?",
-    "generated": true
+    "title": "OpenAI étudie une faille HTTP/2 dans NGINX",
+    "summary": "OpenAI décrit une étude menée avec GPT-6 Cyber sur une vulnérabilité de NGINX et ses conséquences possibles.",
+    "CEO": "Quels services clients dépendent de cette infrastructure et quel serait le coût d’une interruption ?",
+    "DSI": "Quelles versions de NGINX utilisons-nous et quelles recommandations de l’éditeur s’appliquent à notre parc ?",
+    "generated": true,
+    "reviewed": true
   },
   {
     "id": "6aa745407325e8c679d1",
@@ -29,11 +31,12 @@ window.signalFeed = [
     "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/",
     "topic": "models",
     "date": "2026-12-15",
-    "title": "Introduire Lyria 4 dans Google Flow Music",
-    "summary": "Lyria 4 est lancée dans Google Flow Music avec des fonctionnalités comme la rédaction précise, les références audio, la séparation des stems, la traduction des paroles et plus.",
-    "CEO": "Quel est le gain de temps en matière de production musicale grâce à ces nouvelles fonctionnalités ?",
-    "DSI": "Comment vérifier la qualité des séparations des stems dans un environnement de mixage bruyant ?",
-    "generated": true
+    "title": "Lyria 4 arrive dans Google Flow Music",
+    "summary": "Google annonce des fonctions de retouche audio, de séparation de pistes et de traduction des paroles dans Flow Music.",
+    "CEO": "Quel temps peut-on gagner sur les adaptations multilingues de nos campagnes ?",
+    "DSI": "Comment évaluer la qualité des pistes séparées avant leur intégration dans nos outils de montage ?",
+    "generated": true,
+    "reviewed": true
   },
   {
     "id": "b56d6877563cbbc3d76b",
@@ -45,7 +48,8 @@ window.signalFeed = [
     "summary": "Google DeepMind annonce que son modèle musical permet de modifier des passages précis d’une composition.",
     "CEO": "Combien de temps nos équipes créatives pourraient-elles gagner sur les retouches des bandes-son publicitaires ?",
     "DSI": "Peut-on réimporter les passages modifiés dans nos outils de montage en conservant la synchronisation avec la vidéo ?",
-    "generated": true
+    "generated": true,
+    "reviewed": true
   },
   {
     "id": "5c98ca0221c1bb3d9010",
@@ -57,7 +61,8 @@ window.signalFeed = [
     "summary": "AWS permet aux clients de HealthOmics de lire les données partagées depuis un espace S3 configuré en mode Requester Pays sans les copier au préalable.",
     "CEO": "Les économies de stockage compensent-elles les frais de lecture facturés à notre entreprise ?",
     "DSI": "Comment suivre les frais d’accès aux données partagées par projet dans notre compte AWS ?",
-    "generated": true
+    "generated": true,
+    "reviewed": true
   },
   {
     "id": "ff54bb598a14b0133036",
@@ -69,7 +74,8 @@ window.signalFeed = [
     "summary": "Microsoft annonce sa présence parmi les leaders du classement 2026 de KuppingerCole sur les outils de gestion de la sécurité des systèmes d’IA.",
     "CEO": "Quel est l'avantage de l'approche Microsoft pour la sécurité des données sensibles dans les environnements cloud ?",
     "DSI": "Comment évaluer la sécurité des identités et des agents dans un environnement d'IA complexe ?",
-    "generated": true
+    "generated": true,
+    "reviewed": true
   },
   {
     "id": "mendix",
@@ -89,11 +95,12 @@ window.signalFeed = [
     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
     "topic": "cyber",
     "date": "2026-12-14",
-    "title": "Un framework offensif agénétique utilisé dans une attaque sur la chaîne de fourniture logicielle affectant des centaines",
-    "summary": "Une attaque utilisant un framework offensif agénétique a affecté des centaines de systèmes, avec un pilote de mise à jour de logiciel diagnosticisé comme source d'attaque. Le blog Microsoft Security explique comment détecter, contenir et récupérer l'attaque avec Microsoft Defender.",
-    "CEO": "Quel est le risque de perte de données en cas d'attaque par agente d'IA ?",
-    "DSI": "Comment vérifier la sécurité des pilotes de mise à jour de logiciel dans notre environnement ?",
-    "generated": true
+    "title": "Microsoft analyse une attaque via la chaîne d’approvisionnement logicielle",
+    "summary": "Microsoft Security relève des indices d’utilisation d’agents IA dans une attaque diffusée par le mécanisme de mise à jour d’un logiciel de diagnostic.",
+    "CEO": "Quels fournisseurs de logiciels pourraient interrompre nos activités critiques en cas d’incident ?",
+    "DSI": "Pour quels logiciels pouvons-nous retracer les mises à jour installées sur chaque poste ?",
+    "generated": true,
+    "reviewed": true
   },
   {
     "id": "astra",
