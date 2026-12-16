@@ -1,19 +1,42 @@
 """Backend-only PostgreSQL connection for Signal's scheduled collector."""
+import re
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 import psycopg
 
 MIGRATIONS = Path(__file__).parent / "supabase" / "migrations"
 
 
+def connection_parameters(url):
+    # Split credentials before parsing the host. A literal #, / or @ can be part of the password.
+    match = re.fullmatch(r"(postgres(?:ql)?://)([^:/@]+):(.*)@([^@]+)", url)
+    if not match:
+        return url, {}
+    scheme, username, password, address = match.groups()
+    try:
+        password = unquote(password, errors="strict")
+    except UnicodeDecodeError:
+        # A literal percent followed by two hex digits is not always an encoded byte.
+        pass
+    return scheme + address, {"user": unquote(username), "password": password}
+
+
 def connect(url):
-    endpoint = urlsplit(url)
+    address, credentials = connection_parameters(url)
+    endpoint = urlsplit(address)
     if endpoint.scheme not in ("postgres", "postgresql") or not endpoint.hostname:
         raise ValueError("SUPABASE_DB_URL doit être une URL PostgreSQL")
     local = endpoint.hostname in {"localhost", "127.0.0.1", "::1"}
-    return psycopg.connect(url, connect_timeout=15, sslmode="disable" if local else "require",
-                           prepare_threshold=None)
+    try:
+        return psycopg.connect(address, **credentials, connect_timeout=15,
+                               sslmode="disable" if local else "require", prepare_threshold=None)
+    except (psycopg.Error, ValueError) as error:
+        # Never echo the connection string in public CI logs.
+        reason = "Connexion PostgreSQL impossible. Vérifier SUPABASE_DB_URL et le Session pooler."
+        if "password authentication failed" in str(error).lower():
+            reason = "Mot de passe PostgreSQL refusé. Vérifier son encodage dans SUPABASE_DB_URL."
+        raise psycopg.OperationalError(reason) from None
 
 
 def initialize(conn):
