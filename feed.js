@@ -1,5 +1,17 @@
 window.signalFeed = [
   {
+    "id": "620dd4cd8a62a45fc010",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+    "topic": "ai",
+    "date": "2026-12-16",
+    "title": "Comment Brex teste Daybreak pour accélérer les revues de sécurité",
+    "summary": "Brex teste Daybreak dans la sécurité des applications. Le Head of Trust partage ce que les ingénieurs ont appris sur la priorisation des alertes lors des premières revues.",
+    "CEO": "Quel est l'objectif principal des revues de sécurité pour notre entreprise ?",
+    "DSI": "Comment évaluer la fiabilité de Daybreak dans un environnement complexe ?",
+    "generated": true
+  },
+  {
     "id": "b9e09e746230010f2793",
     "publisher": "OpenAI",
     "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
@@ -11,6 +23,18 @@ window.signalFeed = [
     "DSI": "Comment vérifier la fiabilité de la traduction dans des environnements de communication bruyants ?",
     "generated": true,
     "reviewed": true
+  },
+  {
+    "id": "d479c9a88cf521215d7c",
+    "publisher": "Google DeepMind",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+    "topic": "models",
+    "date": "2026-12-15",
+    "title": "Comment Gemini 4 accélère la recherche scientifique",
+    "summary": "Gemini 4 et Google Antigravity accélèrent la découverte dans les domaines de la physique quantique, de la biologie protéique et des simulations scientifiques.",
+    "CEO": "Quel est l'impact de Gemini 4 sur les délais de recherche pour nos projets scientifiques ?",
+    "DSI": "Comment évaluer l'efficacité des simulations en environnement de recherche complexe ?",
+    "generated": true
   },
   {
     "id": "e86aae62215a24bc76a7",
