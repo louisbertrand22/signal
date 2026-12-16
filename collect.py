@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import html
 import json
+import os
 import re
 import subprocess
 import time
@@ -131,10 +132,19 @@ def generate(article):
 
 def update(limit, preview):
     cards = json.loads(OUTPUT.read_text(encoding="utf-8").removeprefix(PREFIX).strip().removesuffix(";"))
-    known = {card["url"].rstrip("/") for card in cards}
+    database_url = os.environ.pop("SUPABASE_DB_URL", "").strip()
+    sources = FEEDS
+    if database_url:
+        import database
+        sources, known = database.prepare_collection(database_url, cards, FEEDS, preview)
+        if not sources:
+            print("Aucune source active")
+            return
+    else:
+        known = {card["url"].rstrip("/") for card in cards}
     pending = []
     successful = 0
-    for source in FEEDS:
+    for source in sources:
         try:
             items = fetch(*source)
             if not items:
@@ -171,7 +181,7 @@ def update(limit, preview):
         for item in pending[:limit]:
             try:
                 card = generate(item)
-                print(card["title"], flush=True)
+                print("Carte générée pour", item["publisher"], flush=True)
                 new.append(card)
             except Exception as error:
                 print(f"::warning::{item['publisher']} — {error}")
@@ -180,6 +190,9 @@ def update(limit, preview):
         server.wait(timeout=20)
     if not new:
         raise RuntimeError("Aucune génération valide")
+    if database_url:
+        database.publish(database_url, new)
+        return
     combined = sorted(new + cards, key=lambda x: x["date"], reverse=True)
     temporary = OUTPUT.with_suffix(".tmp")
     temporary.write_text(PREFIX + json.dumps(combined, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")

@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['collect.py', 'runtime.py', '.github/workflows/veille.yml']
+    paths: ['collect.py', 'runtime.py', 'database.py', 'supabase/migrations/**', '.github/workflows/veille.yml']
 
 permissions:
   contents: write
@@ -30,8 +30,20 @@ jobs:
             .runtime/qwen.gguf
             .runtime/ubuntu-x64.tar.gz
           key: signal-linux-${{ hashFiles('runtime.py') }}
+      - name: Choisir le stockage
+        id: storage
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -n "$SUPABASE_DB_URL" ]; then echo "database=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Installer le pilote PostgreSQL
+        if: steps.storage.outputs.database == 'true'
+        run: python -m pip install "psycopg[binary]==3.3.5"
       - run: python collect.py
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
       - name: Publier les nouvelles cartes
+        if: steps.storage.outputs.database != 'true'
         run: |
           git add feed.js
           if git diff --cached --quiet; then exit 0; fi

@@ -1,0 +1,83 @@
+"""Backend-only PostgreSQL connection for Signal's scheduled collector."""
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import psycopg
+
+MIGRATIONS = Path(__file__).parent / "supabase" / "migrations"
+
+
+def connect(url):
+    endpoint = urlsplit(url)
+    if endpoint.scheme not in ("postgres", "postgresql") or not endpoint.hostname:
+        raise ValueError("SUPABASE_DB_URL doit être une URL PostgreSQL")
+    local = endpoint.hostname in {"localhost", "127.0.0.1", "::1"}
+    return psycopg.connect(url, connect_timeout=15, sslmode="disable" if local else "require",
+                           prepare_threshold=None)
+
+
+def initialize(conn):
+    # Serialize first runs. Only bootstrap a fresh project or recognize the existing schema.
+    conn.execute("select pg_advisory_xact_lock(719432018)")
+    if conn.execute("select to_regclass('public.signal_bootstrap') is not null").fetchone()[0]:
+        return
+    exists = conn.execute("select to_regclass('public.signal_feed') is not null").fetchone()[0]
+    if not exists:
+        for name in ("20261216000100_signal.sql", "20261216000200_sources.sql"):
+            conn.execute((MIGRATIONS / name).read_text(encoding="utf-8"))
+    conn.execute("select id, publisher, url, pending from public.signal_feed limit 0")
+    conn.execute("""
+        create table if not exists public.signal_bootstrap (
+          version int primary key,
+          completed_at timestamptz not null default now()
+        )
+    """)
+    conn.execute("alter table public.signal_bootstrap enable row level security")
+    conn.execute("revoke all on public.signal_bootstrap from public, anon, authenticated")
+
+
+def insert_cards(conn, cards, model=None):
+    total = 0
+    for card in cards:
+        conn.execute("insert into public.sources (publisher) values (%s) on conflict do nothing",
+                     (card["publisher"],))
+        added = conn.execute("""
+            insert into public.articles (id, publisher, url, topic, published_on)
+            values (%(id)s, %(publisher)s, %(url)s, %(topic)s, %(date)s)
+            on conflict do nothing returning id
+        """, card).fetchone()
+        if not added:
+            continue
+        conn.execute("""
+            insert into public.ai_analysis
+              (article_id, title, summary, impact_ceo, impact_dsi, generated, reviewed, model)
+            values (%s, %s, %s, %s, %s, %s, %s, %s)
+        """, (card["id"], card["title"], card["summary"], card["CEO"], card["DSI"],
+              card.get("generated", False), card.get("reviewed", False), model))
+        total += 1
+    return total
+
+
+def prepare_collection(url, cards, feeds, preview):
+    with connect(url) as conn:
+        if not preview:
+            initialize(conn)
+            first_run = conn.execute("""
+                insert into public.signal_bootstrap (version) values (1)
+                on conflict do nothing returning version
+            """).fetchone()
+            if first_run:
+                print("Cartes locales importées :", insert_cards(conn, cards))
+        active = dict(conn.execute("select publisher, feed_url from public.sources where enabled").fetchall())
+        known = {row[0] for row in conn.execute("select rtrim(url, '/') from public.articles")}
+    # Retain the publisher/domain allowlist and parser associated with each feed.
+    sources = [source for source in feeds if active.get(source[0]) == source[2]]
+    for publisher in active.keys() - {source[0] for source in sources}:
+        print("Source sans connecteur compatible :", publisher)
+    return sources, known
+
+
+def publish(url, cards):
+    with connect(url) as conn:
+        count = insert_cards(conn, cards, model="Qwen3-1.7B-Q8_0")
+    print("Nouvelles cartes enregistrées dans Supabase :", count)

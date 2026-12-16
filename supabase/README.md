@@ -1,25 +1,45 @@
-# Signal sur Supabase
+# Activer Supabase pour Signal
 
-Le site et le collecteur utilisent encore `feed.js`. Cette préparation est destinée à un projet Supabase neuf. Le dépôt ne contient aucun identifiant de connexion.
+Utiliser un projet Supabase dédié à Signal. Les deux parties fonctionnent actuellement avec le fichier local tant que leurs variables respectives sont absentes. Pour activer la base, utiliser le même projet Supabase des deux côtés.
 
-## Initialisation dans le SQL Editor
+## 1. Collecteur et initialisation automatique
 
-Une seule personne exécute les fichiers suivants, dans cet ordre, avec le rôle postgres. Pour chaque migration, exécuter le fichier entier une seule fois. Si vous choisissez le déploiement par Supabase CLI, appliquez les deux migrations avec la CLI à la place des étapes 1 et 2.
+Dans **Supabase → Connect**, copier l’URI PostgreSQL du **Session pooler**, port 5432. Remplacer le mot de passe dans l’URI en encodant ses caractères réservés. Le compte doit pouvoir créer les tables et le déclencheur sur auth.users. Utiliser exclusivement le stockage des secrets GitHub pour cette valeur administrative.
 
-1. [Créer les tables, les règles RLS, la vue et le déclencheur Auth](migrations/20261216000100_signal.sql).
-2. [Enregistrer les cinq flux actifs](migrations/20261216000200_sources.sql).
-3. Récupérer la dernière version de main et exécuter `python supabase/import_feed.py` depuis la racine du dépôt. Ouvrir le fichier [import_feed.sql](import_feed.sql) ainsi actualisé et exécuter son contenu dans le SQL Editor. La version fournie contient les 13 cartes du 16 décembre 2026. Vérifier les fichiers SQL générés avant exécution.
-4. Vérifier les résultats avec les requêtes ci-dessous. Sur la base initiale, on attend 13 cartes, 0 en attente, 5 sources actives. Les autres éditeurs sont conservés comme sources historiques.
-5. Sur une base de test, lancer [les tests des permissions](tests/access.sql) en une seule fois. Le script crée deux comptes de test dans une transaction annulée à la fin.
+Dans [GitHub → Settings → Secrets and variables → Actions](https://github.com/louisbertrand22/signal/settings/secrets/actions), créer le secret de dépôt `SUPABASE_DB_URL` avec cette URI. Réserver les droits d’écriture du dépôt aux personnes habilitées à modifier le workflow qui utilise ce secret.
+
+Lancer [Veille Signal → Run workflow → main](https://github.com/louisbertrand22/signal/actions/workflows/veille.yml) ou attendre le prochain cycle. La première exécution applique les deux migrations initiales sur un projet vierge, initialise les sources et importe le dernier `feed.js`. Elle reconnaît également une installation qui possède déjà la vue Signal et conserve les corrections en base. Le marqueur `signal_bootstrap` évite de réimporter les cartes supprimées. Les scripts SQL fournis sont une alternative manuelle. Ne pas rejouer les migrations initiales après l'initialisation automatique. Les futures évolutions du schéma devront faire l’objet de migrations distinctes.
+
+L’initialisation est transactionnelle et précède la génération. Vérifier dans le SQL Editor :
 
 ```sql
-select count(*) as cartes, count(*) filter (where pending) as a_relire
-from public.signal_feed;
+select count(*) as cartes, count(*) filter (where pending) as a_relire from public.signal_feed;
 select count(*) as flux_actifs from public.sources where enabled;
 select * from public.signal_feed where not pending order by date desc, id limit 20;
 ```
 
-L’import est transactionnel. Il ajoute les cartes manquantes, ignore les identifiants et URL déjà présents et préserve les corrections faites en base. Il ne synchronise ni les modifications ni les suppressions de cartes existantes. Lors du basculement, refaire un import depuis main et rapprocher les corrections intervenues entre les deux imports.
+Le premier import apporte au moins 13 cartes et cinq flux actifs. Le collecteur reconnaît les couples éditeur et URL définis dans `collect.py`. Désactiver un flux en passant `enabled` à false. Une erreur de connexion fait échouer le cycle pour éviter de créer deux versions divergentes du fil.
+
+## 2. Application web
+
+Dans **Supabase → Authentication → URL Configuration**, régler **Site URL** sur `https://signal-chi-plum.vercel.app` pour que les liens de confirmation reviennent sur Signal. Conserver le fournisseur e-mail activé.
+
+Dans [Vercel → Signal → Settings → Environment Variables](https://vercel.com/louisbertrand22s-projects/signal/settings/environment-variables), ajouter les deux valeurs publiques pour Production, puis redéployer le dernier commit de main.
+
+| Variable | Valeur |
+| --- | --- |
+| `SUPABASE_URL` | URL du projet, de la forme `https://REFERENCE.supabase.co` |
+| `SUPABASE_PUBLISHABLE_KEY` | Clé publique commençant par `sb_publishable_` dans Settings → API Keys |
+
+Les deux valeurs sont intégrées au JavaScript public. Le build refuse une configuration partielle ou une clé secrète. Pour tester localement, définir ces variables dans le terminal, lancer `npm ci`, `npm run build` puis `python -m http.server 8080 --directory dist`. Sans ces variables le build génère la version locale.
+
+## 3. Vérifier le parcours
+
+Créer un compte avec une adresse de test, confirmer l’e-mail puis se connecter. Dans **Mon compte**, le bouton d’import apparaît si le navigateur contient des likes ou favoris absents du compte. L’import ajoute les choix locaux de cet appareil, garde la préférence du compte et conserve la copie invitée après déconnexion. Les modifications suivantes sont enregistrées en base. Tester depuis un second navigateur avec le même compte, puis avec un autre compte pour vérifier l’isolation.
+
+Le fil est rechargé à l’ouverture et au retour sur l’onglet. En cas d’indisponibilité, le dernier fil affiché ou le fichier embarqué reste visible et les écritures connectées sont suspendues. Le fichier embarqué est une copie de secours datant du dernier déploiement.
+
+Sur une base de test, [tests/access.sql](tests/access.sql) vérifie les permissions dans une transaction annulée. Pour un import manuel ultérieur, `python supabase/import_feed.py` produit `supabase/import_feed.sql` à partir des cartes de la branche courante. L’import ajoute les URL et identifiants absents.
 
 ## Contrat pour le développement
 
@@ -34,9 +54,3 @@ L’import est transactionnel. Il ajoute les cartes manquantes, ignore les ident
 | `likes` et `bookmarks` | Actions privées et uniques par utilisateur et par carte. Envoyer seulement `article_id` à l’insertion. La base utilise l’identité de la session. Supprimer par `article_id` pour annuler. |
 
 Les rôles CEO et DSI déterminent le texte affiché. L’écriture éditoriale et la validation sont réservées au serveur ou à l’administration SQL. La suppression d’un utilisateur supprime son profil et ses interactions. La suppression d’un article supprime son analyse et les interactions associées.
-
-## Raccordement à venir
-
-Utiliser la clé publiable et la session Supabase Auth dans le client. Conserver toute clé secrète exclusivement côté serveur, par exemple dans les secrets GitHub Actions du collecteur. Le site Vercel sert des fichiers statiques publics.
-
-À la première connexion, proposer de rattacher les données locales de ce navigateur au compte choisi. La clé `signal-veille-v1` contient `role`, `liked` et `saved`. Les identifiants texte sont conservés pour permettre la fusion. Vérifier les insertions avant d’effacer les valeurs locales. L’import SQL ne peut pas lire le stockage des appareils.
