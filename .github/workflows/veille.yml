@@ -1,0 +1,41 @@
+name: Veille Signal
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['collect.py', 'runtime.py', '.github/workflows/veille.yml']
+
+permissions:
+  contents: write
+concurrency:
+  group: veille-signal
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .runtime/qwen.gguf
+            .runtime/ubuntu-x64.tar.gz
+          key: signal-linux-${{ hashFiles('runtime.py') }}
+      - run: python collect.py
+      - name: Publier les nouvelles cartes
+        run: |
+          git add feed.js
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualiser la veille Signal"
+          git push origin HEAD:main

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#122b24">
+<title>Signal · Veille tech</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #172a22;
+    --muted: #52635a;
+    --paper: #f3f5ef;
+    --white: #fff;
+    --line: #dce5da;
+    --deep: #122b24;
+    --lime: #d6f58b;
+    --width: 580px;
+    font: 16px/1.5 system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid #27936c; outline-offset: 3px; }
+  .masthead { background: var(--deep); color: var(--white); }
+  .bar, main, .nav-inner { width: min(100%, var(--width)); margin-inline: auto; }
+  .bar {
+    min-height: 65px; padding: 8px 19px; display: flex; align-items: center;
+    justify-content: space-between; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; font-size: 24px; font-weight: 780; letter-spacing: -.06em; }
+  .mark {
+    display: grid; place-items: center; width: 30px; height: 30px;
+    background: var(--lime); color: var(--deep); border-radius: 9px;
+  }
+  .icon { width: 20px; height: 20px; display: inline-block; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .role { display: inline-flex; border: 1px solid #557067; border-radius: 30px; padding: 3px; }
+  .role button { min-width: 49px; min-height: 37px; border: 0; border-radius: 25px; padding: 0 9px; background: transparent; color: #e1ece4; font-size: .76rem; font-weight: 760; }
+  .role button[aria-pressed="true"] { background: var(--lime); color: var(--deep); }
+  main { padding: 23px 16px calc(88px + env(safe-area-inset-bottom)); }
+  .date { display: block; color: var(--muted); font-weight: 720; font-size: .7rem; letter-spacing: .13em; text-transform: uppercase; }
+  h1 { margin: 2px 0 5px; font: 500 clamp(2.7rem, 10vw, 3.65rem)/1 Georgia, serif; letter-spacing: -.065em; }
+  .filters { display: flex; gap: 7px; flex-wrap: wrap; margin: 16px 0 17px; }
+  .filters[hidden] { display: none; }
+  .filters button { min-height: 42px; border-radius: 25px; background: var(--white); border: 1px solid var(--line); padding: 0 11px; font-size: .77rem; font-weight: 670; }
+  .filters button[aria-pressed="true"] { background: var(--deep); border-color: var(--deep); color: var(--white); }
+  .filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 3px 16px; scrollbar-width: thin; }
+  .filters button { flex: none; }
+  .category[data-topic="models"] { background: #ede7ff; color: #543c86; }
+  .channels { margin: -4px 0 16px; font-size: .83rem; }
+  .channels summary { cursor: pointer; font-weight: 650; color: #285138; padding: 9px 0; }
+  .channels div { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); }
+  .channels a { padding: 12px 0; color: #285138; }
+  .stories { display: grid; gap: 13px; }
+  .card { border-radius: 19px; background: var(--white); border: 1px solid var(--line); overflow: hidden; box-shadow: 0 5px 16px #132a2110; }
+  .feature {
+    height: clamp(94px, 26vw, 146px); position: relative; overflow: hidden;
+    background: radial-gradient(ellipse at 71% 75%, #4f7754, transparent 51%), linear-gradient(118deg, #173b2b, #214b3a 75%);
+  }
+  .feature::before {
+    content: ""; position: absolute; inset: 0; opacity: .43;
+    background-image: linear-gradient(90deg, #b4eab62b 1px, transparent 1px), linear-gradient(#b4eab62b 1px, transparent 1px);
+    background-size: 21px 21px; mask-image: linear-gradient(90deg, #000, transparent 90%);
+  }
+  .feature span {
+    position: absolute; width: 62%; height: 88%; top: 8%; left: 30%; border-radius: 50%;
+    border: 1px solid #d6f58ba1; transform: translateX(var(--offset)) rotate(-20deg);
+  }
+  .feature span:nth-child(3n) { border-color: #e5ffa2ee; }
+  .content { padding: 15px 16px 0; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; color: var(--muted); font-size: .75rem; min-height: 23px; }
+  .category { background: #e4efdf; color: #285138; font-weight: 760; padding: 2px 8px; border-radius: 20px; }
+  .category[data-topic="cloud"] { background: #e8ebfa; color: #394a82; }
+  .category[data-topic="cyber"] { background: #f8eadc; color: #7a411f; }
+  h2 { font: 600 clamp(1.63rem, 5.6vw, 2rem)/1.07 Georgia, serif; letter-spacing: -.036em; margin: 8px 0; text-wrap: pretty; }
+  .summary, .impact p { margin: 0; font-size: .9rem; line-height: 1.48; }
+  .summary { color: #39483e; }
+  .impact { margin-top: 13px; padding: 9px 11px; background: #edf4e9; border-radius: 10px; border-left: 3px solid #79a374; }
+  .impact strong { display: block; margin-bottom: 2px; color: #285138; font-size: .69rem; letter-spacing: .075em; text-transform: uppercase; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 7px; min-height: 55px; }
+  .action { display: inline-flex; gap: 5px; align-items: center; justify-content: center; min-height: 44px; padding: 0 4px; background: transparent; border: 0; border-radius: 6px; font-weight: 650; font-size: .76rem; color: #44554b; }
+  .action .icon { width: 17px; height: 17px; }
+  .action[aria-pressed="true"] { color: #285a3b; }
+  .action[data-action="liked"][aria-pressed="true"] { color: #a32949; }
+  .action[aria-pressed="true"] .icon { fill: currentColor; }
+  .source { margin-left: auto; color: #285a3b; text-decoration: none; }
+  .source:hover { text-decoration: underline; }
+  .bottom { position: fixed; z-index: 1; bottom: 0; width: 100%; background: #fffffff5; border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+  .nav-inner { display: grid; grid-template-columns: repeat(2, 1fr); padding: 5px 16px; gap: 8px; }
+  .nav-inner button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 45px; background: transparent; border: 0; border-radius: 12px; font-weight: 690; font-size: .84rem; color: var(--muted); }
+  .nav-inner button[aria-current="page"] { color: #224d36; background: #e8f1e4; }
+  .count { min-width: 21px; padding: 0 5px; border-radius: 20px; background: #dbe8d6; color: #224d36; font-size: .7rem; }
+  .count[hidden] { display: none; }
+  .empty { margin: 12px 0 0; padding: 23px 16px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; color: var(--muted); text-align: center; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  @media (min-width: 650px) {
+    main { padding-top: 32px; }
+    .content { padding: 18px 22px 2px; }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="bar">
+    <div class="brand"><span class="mark" data-icon="signal"></span>Signal</div>
+    <div class="role" role="group" aria-label="Angle de lecture">
+      <button type="button" data-role="CEO" aria-pressed="true">CEO</button>
+      <button type="button" data-role="DSI" aria-pressed="false">DSI</button>
+    </div>
+  </div>
+</header>
+<main>
+  <time class="date"></time>
+  <h1 tabindex="-1" id="heading">Le fil tech<span aria-hidden="true">.</span></h1>
+  <div class="filters" role="group" aria-label="Filtrer par sujet">
+    <button type="button" data-topic="all" aria-pressed="true">Tout</button>
+    <button type="button" data-topic="models" aria-pressed="false">Modèles IA</button>
+    <button type="button" data-topic="ai" aria-pressed="false">IA</button>
+    <button type="button" data-topic="cloud" aria-pressed="false">Cloud</button>
+    <button type="button" data-topic="cyber" aria-pressed="false">Cybersécurité</button>
+  </div>
+  <details class="channels" hidden>
+    <summary>Sources officielles</summary>
+    <div><a target="_blank" rel="noopener noreferrer" href="https://www.anthropic.com/news/models">Anthropic</a></div>
+    <div><a target="_blank" rel="noopener noreferrer" href="https://help.openai.com/en/articles/9624314-model-release-notes">OpenAI</a></div>
+    <div><a target="_blank" rel="noopener noreferrer" href="https://deepmind.google/models/gemini/">Google DeepMind</a></div>
+  </details>
+  <section class="stories" id="stories" aria-labelledby="heading"></section>
+  <div class="sr-only" role="status" id="status"></div>
+  <noscript><p>Activez JavaScript pour afficher les articles et utiliser les favoris.</p></noscript>
+</main>
+<nav class="bottom" aria-label="Navigation principale">
+  <div class="nav-inner">
+    <button type="button" data-page="feed" aria-current="page"><span data-icon="feed"></span>Le fil</button>
+    <button type="button" data-page="saved"><span data-icon="bookmark"></span>Enregistrés <span class="count" hidden></span></button>
+  </div>
+</nav>
+<script src="feed.js"></script>
+<script>
+  const icons = {
+    signal: '<path d="M2 13h5l3-7 4 12 3-7h5"/>',
+    heart: '<path d="M20.8 4.7a5.3 5.3 0 0 0-7.5 0L12 6l-1.3-1.3a5.3 5.3 0 0 0-7.5 7.5l1.3 1.3 7.5 7.4 7.5-7.4 1.3-1.3a5.3 5.3 0 0 0 0-7.5Z"/>',
+    bookmark: '<path d="M6 4h12v17l-6-4-6 4z"/>',
+    feed: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8m-8 4h8m-8 3h5"/>',
+    arrow: '<path d="M7 17 17 7M7 7h10v10"/>',
+  };
+  const icon = (name) => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">${icons[name]}</svg>`;
+  document.querySelectorAll('[data-icon]').forEach((element) => {
+    element.innerHTML = icon(element.dataset.icon);
+  });
+
+  const topics = { ai: 'IA', models: 'Modèles IA', cloud: 'Cloud', cyber: 'Cybersécurité' };
+  const articles = window.signalFeed;
+  const stamp = document.querySelector('.date');
+  stamp.dateTime = articles[0].date;
+  stamp.textContent = 'Dernière actu · ' + new Date(stamp.dateTime).toLocaleDateString('fr-FR', {timeZone:'UTC',dateStyle:'long'});
+  function escapeText(value) {
+    const node = document.createElement('span');
+    node.textContent = value;
+    return node.innerHTML;
+  }
+
+  const storageKey = 'signal-veille-v1';
+  let stored = {};
+  try { stored = JSON.parse(localStorage.getItem(storageKey)) ?? {}; } catch {}
+  const roleOptions = new Set(['CEO', 'DSI']);
+  const state = {
+    role: roleOptions.has(stored.role) ? stored.role : 'CEO',
+    liked: new Set(Array.isArray(stored.liked) ? stored.liked : []),
+    saved: new Set(Array.isArray(stored.saved) ? stored.saved : []),
+    page: 'feed',
+    topic: 'all',
+  };
+
+  const stories = document.querySelector('#stories');
+  const heading = document.querySelector('#heading');
+  const filters = document.querySelector('.filters');
+  const count = document.querySelector('.count');
+  const status = document.querySelector('#status');
+  const dateFormat = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const actionLabels = {
+    liked: ['J’aime', 'Aimé'],
+    saved: ['Enregistrer', 'Enregistré'],
+  };
+  function persist() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({
+        role: state.role, liked: [...state.liked], saved: [...state.saved],
+      }));
+      return true;
+    } catch { return false; }
+  }
+  function setAction(button, action, active) {
+    button.setAttribute('aria-pressed', active);
+    button.querySelector('span').textContent = actionLabels[action][Number(active)];
+  }
+  function actionButton(id, action, symbol) {
+    return `<button class="action" type="button" data-action="${action}" data-id="${id}">
+      ${icon(symbol)}<span></span></button>`;
+  }
+  function card(raw) {
+    const article = { ...raw };
+    for (const key of ['title','summary','CEO','DSI']) article[key] = escapeText(raw[key]);
+    article.url = encodeURI(raw.url).replaceAll('%25', '%');
+    const offsets = [-54, -36, -18, 0, 18, 36, 54, 72];
+    const feature = raw === articles[0] && state.page === 'feed' && state.topic === 'all'
+      ? `<div class="feature" aria-hidden="true">${offsets.map((offset) => `<span style="--offset:${offset}px"></span>`).join('')}</div>` : '';
+    return `<article class="card" aria-labelledby="title-${article.id}">
+      ${feature}
+      <div class="content">
+        <div class="meta"><span class="category" data-topic="${article.topic}">${topics[article.topic]}</span>
+          <span>${article.publisher}</span><span aria-hidden="true">·</span>
+          <time datetime="${article.date}">${dateFormat.format(new Date(article.date))}</time>
+          ${article.generated ? "<span>· Synthèse IA</span>" : ""}
+        </div>
+        <h2 id="title-${article.id}">${article.title}</h2>
+        <p class="summary">${article.summary}</p>
+        <div class="impact"><strong>Impact possible · ${state.role}</strong><p>${article[state.role]}</p></div>
+        <div class="actions">
+          ${actionButton(article.id, 'liked', 'heart')}
+          ${actionButton(article.id, 'saved', 'bookmark')}
+          <a class="action source" href="${article.url}" target="_blank" rel="noopener noreferrer"
+             aria-label="Lire la source de l’article chez ${article.publisher} (nouvel onglet)">Source ${icon('arrow')}</a>
+        </div>
+      </div>
+    </article>`;
+  }
+  function updateCount() {
+    count.textContent = state.saved.size;
+    count.hidden = state.saved.size === 0;
+  }
+  function render() {
+    const savedPage = state.page === 'saved';
+    const visible = articles.filter((article) => savedPage
+      ? state.saved.has(article.id) : state.topic === 'all' || article.topic === state.topic
+        || (state.topic === 'ai' && article.topic === 'models'));
+    heading.textContent = savedPage ? 'Enregistrés' : 'Le fil tech.';
+    filters.hidden = savedPage;
+    document.querySelector('.channels').hidden = savedPage || state.topic !== 'models';
+    document.querySelectorAll('button[data-role]').forEach((button) => {
+      button.setAttribute('aria-pressed', button.dataset.role === state.role);
+    });
+    document.querySelectorAll('button[data-topic]').forEach((button) => {
+      button.setAttribute('aria-pressed', button.dataset.topic === state.topic);
+    });
+    document.querySelectorAll('button[data-page]').forEach((button) => {
+      if (button.dataset.page === state.page) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    });
+    stories.innerHTML = visible.length ? visible.map(card).join('')
+      : '<p class="empty">Touchez « Enregistrer » sur une actu pour la retrouver ici.</p>';
+    stories.querySelectorAll('button[data-action]').forEach((button) => {
+      const { action, id } = button.dataset;
+      setAction(button, action, state[action].has(id));
+    });
+    updateCount();
+  }
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const { role, topic, page, action, id } = button.dataset;
+    if (role) {
+      state.role = role;
+      persist();
+      render();
+      status.textContent = `Angle ${role} affiché.`;
+    } else if (topic) {
+      state.topic = topic;
+      render();
+    } else if (page) {
+      state.page = page;
+      render();
+      window.scrollTo(0, 0);
+      heading.focus();
+    } else if (action) {
+      const active = !state[action].has(id);
+      if (active) state[action].add(id);
+      else state[action].delete(id);
+      const persisted = persist();
+      setAction(button, action, active);
+      updateCount();
+      if (action === 'saved' && state.page === 'saved' && !active) {
+        const nextButton = button.closest('article').nextElementSibling?.querySelector('[data-action="saved"]')
+          ?? button.closest('article').previousElementSibling?.querySelector('[data-action="saved"]');
+        const nextId = nextButton?.dataset.id;
+        render();
+        const nextFocus = nextId && stories.querySelector(`[data-action="saved"][data-id="${nextId}"]`);
+        (nextFocus || heading).focus();
+      }
+      const message = active ? actionLabels[action][1]
+        : (action === 'saved' ? 'Retiré des favoris' : 'Mention J’aime retirée');
+      status.textContent = persisted ? message : `${message} pour cette session.`;
+    }
+  });
+  render();
+</script>
+</body>
+</html>
