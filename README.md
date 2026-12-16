@@ -1,6 +1,8 @@
 # signal
 AURA TECH NEWS
 
+[Ouvrir Signal](https://signal-chi-plum.vercel.app/). Vercel déploie automatiquement chaque push sur la branche `main` en production.
+
 Ouvrir `index.html` dans un navigateur avec `feed.js` dans le même dossier. Les favoris et le rôle sont propres au navigateur et à l’adresse de la page. Pour suivre la version distante depuis une copie locale, faire `git pull --ff-only` puis recharger la page.
 
 ## Veille automatisée
