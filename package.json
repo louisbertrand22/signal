@@ -1,8 +1,15 @@
 {
   "private": true,
-  "scripts": { "build": "node build.mjs" },
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/auth.test.mjs"
+  },
   "dependencies": {
     "@supabase/supabase-js": "2.120.1",
     "esbuild": "0.28.2"
+  },
+  "devDependencies": {
+    "playwright-core": "1.55.1"
   }
 }

@@ -1,0 +1,101 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { test } from 'node:test';
+import { build } from 'esbuild';
+import { chromium } from 'playwright-core';
+
+// All requests stay in Playwright. No real Google account or Supabase project is used.
+test('Google activation, cancellation, guest import and private bookmarks', async t => {
+  const origin = 'https://signal.test/';
+  const project = 'https://demo.supabase.co';
+  const user = { id: '11111111-2222-4333-8444-555555555555', email: 'lucie@example.org' };
+  const encoded = obj => Buffer.from(JSON.stringify(obj)).toString('base64url');
+  const token = [encoded({ alg: 'HS256', typ: 'JWT' }),
+    encoded({ sub: user.id, exp: Math.floor(Date.now() / 1000) + 3600 }), encoded('test')].join('.');
+  const { outputFiles } = await build({
+    entryPoints: ['sync.js'], bundle: true, write: false,
+    define: { PROJECT_URL: JSON.stringify(project), PUBLIC_KEY: JSON.stringify('sb_publishable_test') },
+  });
+  const html = (await readFile('index.html', 'utf8')).replace('</body>', '<script src="sync.js"></script></body>');
+  const article = {
+    id: 'live', title: 'Une actu de test', publisher: 'Signal', topic: 'tech',
+    date: '2026-12-16', published_at: '2026-12-16T18:46:05Z', url: 'https://example.org/news',
+    generated: true, reviewed: false, ai_checked: true, summary: 'Test',
+  };
+  const saved = new Set();
+  const errors = [];
+  let googleEnabled = false;
+  let oauth;
+  const browser = await chromium.launch({ channel: 'chrome' });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true });
+  page.setDefaultTimeout(7500);
+  page.on('pageerror', e => errors.push(e.message));
+  await page.routeWebSocket(/.*/, ws => ws.close());
+  await page.route('**/*', route => {
+    const req = route.request();
+    const url = new URL(req.url());
+    const path = url.pathname;
+    if (url.origin === new URL(origin).origin) {
+      if (path === '/') return route.fulfill({ contentType: 'text/html', body: html });
+      if (path === '/sync.js') return route.fulfill({ contentType: 'text/javascript', body: outputFiles[0].text });
+      if (/^\/(app\.js|feed\.js|styles\.css|images\/\w+\.webp)$/.test(path)) {
+        return route.fulfill({ path: path.slice(1) });
+      }
+      return route.abort();
+    }
+    if (url.origin !== project) return route.abort();
+    if (path === '/auth/v1/settings') return route.fulfill({ json: { external: { google: googleEnabled } } });
+    if (path === '/auth/v1/authorize') {
+      oauth = url;
+      const callback = origin + '#access_token=' + token + '&refresh_token=demo&token_type=bearer&expires_in=3600';
+      return route.fulfill({ contentType: 'text/html', body: `<script>location.replace("${callback}")</script>` });
+    }
+    if (path === '/auth/v1/user') return route.fulfill({ json: user });
+    if (path === '/auth/v1/logout') return route.fulfill({ status: 204 });
+    if (path === '/rest/v1/signal_feed') return route.fulfill({ json: [article] });
+    if (path === '/rest/v1/likes') return route.fulfill({ json: [] });
+    if (path === '/rest/v1/bookmarks') {
+      if (req.method() === 'POST') {
+        for (const row of req.postDataJSON()) saved.add(row.article_id);
+      }
+      if (req.method() === 'DELETE' && url.searchParams.get('user_id') === 'eq.' + user.id) {
+        saved.delete(url.searchParams.get('article_id').slice(4, -1).replaceAll('"', ''));
+      }
+      return route.fulfill({ json: [...saved].map(article_id => ({ article_id })) });
+    }
+    errors.push(path);
+    return route.abort();
+  });
+
+  await page.goto(origin + '#error=access_denied&error_description=Cancelled');
+  await page.getByText(/Connexion annulée/).waitFor();
+  await page.locator('#account [data-close]').click();
+  const card = page.locator('.card[data-id="live"]');
+  assert.match(await card.innerText(), /19 h 46/);
+  await card.locator('[data-action=saved]').click();
+  await page.locator('#profile').click();
+  await page.locator('#google-login').click();
+  await page.getByText(/Connexion Google indisponible/).waitFor();
+  assert.equal(oauth, undefined);
+  googleEnabled = true;
+  await page.locator('#google-login').click();
+  await page.waitForFunction(() => window.signalUser?.email === 'lucie@example.org');
+  assert.equal(oauth.searchParams.get('provider'), 'google');
+  assert.equal(oauth.searchParams.get('redirect_to'), origin);
+  await page.locator('#profile').click();
+  await page.locator('#merge').click();
+  await page.locator('#merge').waitFor({ state: 'hidden' });
+  assert(saved.has('live'));
+  await page.reload();
+  await card.locator('[data-action=saved][aria-pressed=true]').waitFor();
+  await page.locator('.navigation [data-page=saved]').click();
+  await card.locator('[data-action=saved]').click();
+  await card.waitFor({ state: 'hidden' });
+  assert.equal(saved.size, 0);
+  await page.locator('#profile').click();
+  await page.locator('#logout').click();
+  await page.waitForFunction(() => window.signalUser === null);
+  await card.waitFor();
+  assert.deepEqual(errors, []);
+});

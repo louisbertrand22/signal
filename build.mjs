@@ -1,11 +1,12 @@
-import { copyFile, mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { build } from 'esbuild';
 
 const url = process.env.SUPABASE_URL?.trim();
 const key = process.env.SUPABASE_PUBLISHABLE_KEY?.trim();
-const assets = ['feed.js', 'manifest.webmanifest', 'apple-touch-icon.png', 'signal-192.png', 'signal-512.png'];
+const assets = ['app.js', 'styles.css', 'feed.js', 'manifest.webmanifest', 'apple-touch-icon.png', 'signal-192.png', 'signal-512.png'];
 let page = await readFile('index.html', 'utf8');
 await mkdir('dist', { recursive: true });
+await cp('images', 'dist/images', { recursive: true });
 for (const asset of assets) await copyFile(asset, 'dist/' + asset);
 
 if (url || key) {

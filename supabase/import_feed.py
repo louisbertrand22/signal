@@ -7,6 +7,8 @@ PREFIX = "window.signalFeed = "
 
 
 def literal(value):
+    if value is None:
+        return "null"
     if isinstance(value, bool):
         return "true" if value else "false"
     if not isinstance(value, str) or not value.strip() or "\0" in value:
@@ -19,18 +21,20 @@ def build_sql(cards):
     for card in cards:
         publisher = literal(card["publisher"])
         metadata = ", ".join(literal(card[key]) for key in ("id", "publisher", "url", "topic", "date"))
+        metadata += ", " + literal(card.get("published_at"))
         fields = [card[key] for key in ("title", "summary", "CEO", "DSI")]
         fields.extend([card.get("generated", False), card.get("reviewed", False)])
+        fields.extend([card.get("meaning"), card.get("board"), card.get("ai_checked", False)])
         analysis = ", ".join(map(literal, fields))
         statements.append(f"""
 insert into public.sources (publisher) values ({publisher}) on conflict do nothing;
 with added as (
-  insert into public.articles (id, publisher, url, topic, published_on)
+  insert into public.articles (id, publisher, url, topic, published_on, published_at)
   values ({metadata})
   on conflict do nothing
   returning id
 )
-insert into public.ai_analysis (article_id, title, summary, impact_ceo, impact_dsi, generated, reviewed)
+insert into public.ai_analysis (article_id, title, summary, impact_ceo, impact_dsi, generated, reviewed, meaning, impact_board, ai_checked)
 select id, {analysis} from added;""")
     return "\n".join(statements) + "\ncommit;\n"
 

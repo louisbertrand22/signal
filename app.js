@@ -1,0 +1,459 @@
+'use strict';
+
+const $ = selector => document.querySelector(selector);
+const icons = {
+  signal: '<path d="M2 13h4l3-9 5 16 3-10 2 3h3"/>',
+  search: '<circle cx="10.5" cy="10.5" r="8"/><path d="m16.5 16.5 5 5"/>',
+  person: '<circle cx="12" cy="7.5" r="4.5"/><path d="M4 21a8 7 0 0 1 16 0"/>',
+  home: '<path d="M3 10 12 2l9 8v11h-7v-7h-4v7H3z"/>',
+  compass: '<circle cx="12" cy="12" r="10"/><path d="m16.5 7.5-3 6-6 3 3-6z"/>',
+  heart: '<path d="M20.8 4.7a5.3 5.3 0 0 0-7.5 0L12 6l-1.3-1.3a5.3 5.3 0 0 0-7.5 7.5L12 21l8.8-8.8a5.3 5.3 0 0 0 0-7.5Z"/>',
+  bookmark: '<path d="M5 3h14v18l-7-5-7 5z"/>',
+  more: '<path stroke-width="3.2" d="M5 12h.01M12 12h.01M19 12h.01"/>',
+  share: '<path d="M3 20c1-8 5-11 11-11V4l8 8-8 8v-5c-5 0-8 .8-11 5Z"/>',
+  send: '<path d="M12 15V2m-4 4 4-4 4 4M7 9H4v13h16V9h-3"/>',
+  arrow: '<path d="M3 12h17m-7-7 7 7-7 7"/>',
+  external: '<path d="M6 18 19 5M7 5h12v12"/>',
+  back: '<path d="m15 3-9 9 9 9"/>',
+  close: '<path d="m6 6 12 12M6 18 18 6"/>',
+  target: '<circle cx="11" cy="13" r="9"/><circle cx="11" cy="13" r="5"/><path d="m11 13 7-7h3l2-3h-2V1l-3 2v3"/>',
+  finance: '<ellipse cx="9" cy="6" rx="7" ry="3"/><path d="M2 6v11c0 3 5 4 9 3M2 11c0 2 3 3 7 3M16 6v3"/><circle cx="16.5" cy="15.5" r="5.5"/>',
+  shield: '<path d="M12 2 3 5v6c0 5 4 9 9 11 5-2 9-6 9-11V5zM8 12l3 3 5-6"/>',
+  link: '<path d="m10 14 4-4m-6 1-3 3a4 4 0 0 0 6 6l4-4m1-3 3-3a4 4 0 0 0-6-6L9 8"/>',
+  logout: '<path d="M10 3H4v18h6m-1-9h12m-5-5 5 5-5 5"/>',
+  google: '<path fill="#4285f4" d="M22.6 12.2c0-.8-.1-1.5-.2-2.2H12v4.3h6a5.3 5.3 0 0 1-2.2 3.3v2.8h3.6a11 11 0 0 0 3.2-8.2"/><path fill="#34a853" d="M12 23c3 0 5.5-1 7.4-2.6l-3.6-2.8A6.6 6.6 0 0 1 5.7 14H2v2.9A11 11 0 0 0 12 23"/><path fill="#fbbc05" d="M5.7 14a7 7 0 0 1 0-4V7H2a11 11 0 0 0 0 10z"/><path fill="#ea4335" d="M12 5.3c1.7 0 3.1.6 4.2 1.7l3.2-3.1A11 11 0 0 0 2 7l3.7 3A6.6 6.6 0 0 1 12 5.3"/>',
+  openai: Array.from({ length: 6 }, (_, i) =>
+    `<path transform="rotate(${60 * i} 12 12)" d="M15.82 3.7A5.2 5.2 0 0 0 6.3 6.6V11.69L17.62 18.23"/>`).join(''),
+};
+const icon = name => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">${icons[name]}</svg>`;
+document.querySelectorAll('[data-icon]').forEach(node => node.innerHTML = icon(node.dataset.icon));
+
+// Keep the original guest key and preference so older installations can import their choices.
+const storageKey = 'signal-veille-v1';
+const roleOptions = new Set(['CEO', 'DSI']);
+let stored;
+try { stored = JSON.parse(localStorage.getItem(storageKey)); } catch {}
+const state = {
+  role: roleOptions.has(stored?.role) ? stored.role : 'CEO',
+  liked: new Set(Array.isArray(stored?.liked) ? stored.liked : []),
+  saved: new Set(Array.isArray(stored?.saved) ? stored.saved : []),
+  page: 'feed', topic: 'all',
+};
+let articles = window.signalFeed;
+let syncAccount;
+const topics = { ai: 'IA', models: 'Modèles IA', cloud: 'Cloud', cyber: 'Cybersécurité', tech: 'Tech' };
+const stories = $('#stories');
+const heading = $('#heading');
+const detail = $('#detail');
+const query = $('#query');
+const profileMenu = $('#account');
+const optionsMenu = $('#options');
+const pending = a => a.generated && !a.reviewed && !a.ai_checked;
+const escapeText = text => String(text ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+  .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const simplify = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const dayFormat = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'short' });
+const hourFormat = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' });
+
+function timestamp(a, expanded = false) {
+  const hasTime = a.published_at && Number.isFinite(Date.parse(a.published_at));
+  const instant = new Date(hasTime ? a.published_at : a.date);
+  const day = dayFormat.format(instant);
+  const time = hasTime ? ' · ' + hourFormat.format(instant).replace(':', ' h ') : '';
+  const label = hasTime ? 'Heure de Paris' : 'Heure non précisée';
+  const context = expanded ? ' · ' + (hasTime ? 'Paris' : 'heure non précisée') : '';
+  return `<time datetime="${escapeText(hasTime ? a.published_at : a.date)}" title="${label}">${day}${time}</time>${context}`;
+}
+
+function artwork(a) {
+  const title = simplify(a.title);
+  if (/musiqu|musical|lyria|bande.son/.test(title)) return 'music';
+  if (/appels?|audio|vocal|voix|traduction|telekom/.test(title)) return 'audio';
+  if (/scien|quantique|biolog|climat|medic/.test(title)) return 'science';
+  if (/securite|cyber|ransomware|faille|vulnerabilite/.test(title)) return 'cyber';
+  if (/puces?|processeur|\bgpu\b|ordinateur/.test(title)) return 'tech';
+  return a.topic;
+}
+
+function disclosure(a) {
+  if (!a.generated) return 'Rédaction Signal';
+  if (a.reviewed) return 'Synthèse IA relue';
+  if (a.ai_checked) return 'Synthèse IA · Contrôle automatique par IA';
+  return 'Synthèse IA à vérifier';
+}
+
+function publisher(a, expanded = false) {
+  const logo = { OpenAI: 'openai', Google: 'google', 'Google DeepMind': 'google' }[a.publisher];
+  const initials = a.publisher.split(/\s+/).slice(0, 2).map(word => word[0]).join('');
+  const mark = logo ? icon(logo) : escapeText(a.publisher.length <= 3 ? a.publisher : initials);
+  const warning = pending(a) ? ' <span class="pending">· IA à vérifier</span>' : '';
+  return `<a class="publisher" href="${escapeText(a.url)}" target="_blank" rel="noopener noreferrer">
+    <span class="emblem${logo ? ' brand-icon ' + logo : ''}" aria-hidden="true">${mark}</span>
+    <span><strong>${escapeText(a.publisher)}</strong><span class="meta">${timestamp(a, expanded)}${warning}</span></span>
+    <span class="sr-only">Lire la source dans un nouvel onglet</span>${expanded ? icon('external') : ''}
+  </a>`;
+}
+
+function actionButton(id, action) {
+  const liked = action === 'liked';
+  return `<button class="icon-button" data-action="${action}" data-id="${id}" aria-pressed="${state[action].has(id)}"
+    aria-label="${liked ? 'J’aime' : 'Enregistrer dans les favoris'}">${icon(liked ? 'heart' : 'bookmark')}</button>`;
+}
+
+const shareButton = (id, symbol) => `<button class="icon-button" data-share="${id}" aria-label="Partager">${icon(symbol)}</button>`;
+
+function card(a, first) {
+  const slides = [
+    ['Illustration', ''],
+    a.meaning ? ['Ce que ça change', a.meaning] : ['Stratégie et clients', a.CEO],
+    a.board ? ['Finance et opérations', a.board] : ['IT et risques', a.DSI],
+  ];
+  return `<article class="card" data-id="${a.id}" aria-labelledby="title-${a.id}">
+    <div class="byline">
+      ${publisher(a)}
+      <button class="icon-button" data-options="${a.id}" aria-label="Plus d’options" aria-haspopup="dialog">${icon('more')}</button>
+    </div>
+    <div class="carousel" role="group" aria-label="Aperçu de l’article" aria-roledescription="carrousel">
+      <div class="slides">
+        ${slides.map(([label, text], i) => `<button class="slide" data-open="${a.id}" aria-label="${label}. ${escapeText(text || a.title)}. Ouvrir le décryptage" tabindex="${i ? -1 : 0}">
+          ${i ? `<span class="note"><strong>${label}</strong><span>${escapeText(text)}</span></span>`
+            : `<img src="images/${artwork(a)}.webp" alt="" ${first ? 'fetchpriority="high"' : 'loading="lazy"'}>`}
+        </button>`).join('')}
+      </div>
+      <span class="ordinal" aria-hidden="true">1/3</span>
+      <div class="dots">${slides.map(([label], i) =>
+        `<button data-slide="${i}" aria-label="${i + 1} sur 3, ${label}" aria-current="${i === 0}"></button>`).join('')}</div>
+    </div>
+    <div class="content">
+      <h2 class="headline" id="title-${a.id}"><button data-open="${a.id}">${escapeText(a.title)}</button></h2>
+      <p class="summary">${escapeText(a.summary)}</p>
+      <button class="more" data-open="${a.id}"><span>Voir les impacts</span>${icon('arrow')}</button>
+      <div class="actions">${actionButton(a.id, 'liked')}${shareButton(a.id, 'share')}${actionButton(a.id, 'saved')}</div>
+    </div>
+  </article>`;
+}
+
+function analysis(a) {
+  const impacts = [
+    ['target', 'Stratégie et clients', a.CEO],
+    ['finance', 'Finance et opérations', a.board],
+    ['shield', 'IT et risques', a.DSI],
+  ];
+  return `<img class="cover" src="images/${artwork(a)}.webp" alt="">
+    ${publisher(a, true)}
+    <div class="content">
+      <h2 class="headline" id="detail-title">${escapeText(a.title)}</h2>
+      ${a.meaning ? `<p class="summary">${escapeText(a.summary)}</p>` : ''}
+      <h3 class="section-title change">${a.meaning ? 'Ce que ça change' : 'L’annonce'}</h3>
+      <p>${escapeText(a.meaning || a.summary)}</p>
+      <h3 class="section-title">Pour le comité de direction</h3>
+      ${impacts.filter(([, , text]) => text).map(([symbol, title, text]) =>
+        `<div class="impact">${icon(symbol)}<div><strong>${title}</strong><p>${escapeText(text)}</p></div></div>`).join('')}
+      <p class="disclosure">Rubrique ${topics[a.topic]} · ${disclosure(a)}</p>
+      <a class="primary" target="_blank" href="${escapeText(a.url)}" rel="noopener noreferrer">Lire la source ${icon('external')}</a>
+    </div>`;
+}
+
+function updateSlides(track) {
+  const index = Math.max(0, Math.min(2, Math.round(track.scrollLeft / track.clientWidth)));
+  const container = track.parentElement;
+  container.querySelector('.ordinal').textContent = `${index + 1}/3`;
+  container.querySelectorAll('[data-slide]').forEach((dot, i) => {
+    dot.setAttribute('aria-current', i === index);
+    track.children[i].tabIndex = i === index ? 0 : -1;
+  });
+}
+
+function goToSlide(track, index) {
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  track.scrollTo({ left: index * track.clientWidth, behavior: smooth ? 'smooth' : 'instant' });
+}
+
+stories.addEventListener('scroll', event => {
+  if (event.target.classList?.contains('slides') && event.target.clientWidth) updateSlides(event.target);
+}, { capture: true, passive: true });
+
+stories.addEventListener('keydown', event => {
+  const track = event.target.closest('.slides');
+  if (!track || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  const current = Math.round(track.scrollLeft / track.clientWidth);
+  const index = current + (event.key === 'ArrowLeft' ? -1 : 1);
+  if (!track.children[index]) return;
+  goToSlide(track, index);
+  track.children[index].focus({ preventScroll: true });
+});
+
+const articleById = id => articles.find(a => a.id === id);
+const articleHash = id => '#actu/' + id;
+function renderDetail() {
+  const a = articleById(location.hash.match(/^#actu\/([\w-]+)$/)?.[1]);
+  if (!a) {
+    if (detail.open) detail.close();
+    document.title = 'Signal · Veille tech';
+    return;
+  }
+  const changed = detail.dataset.id !== a.id;
+  if (changed) {
+    detail.dataset.id = a.id;
+    $('#detail-actions').innerHTML = shareButton(a.id, 'send') + actionButton(a.id, 'saved');
+  }
+  const markup = analysis(a);
+  if (markup !== detail.lastMarkup) {
+    $('#analysis').innerHTML = markup;
+    detail.lastMarkup = markup;
+  }
+  if (!detail.open) {
+    detail.showModal();
+    detail.scrollTop = 0;
+  }
+  if (changed) detail.scrollTop = 0;
+  document.title = a.title + ' · Signal';
+  updateActions(detail);
+}
+
+function closeDetail() {
+  if (history.state?.fromFeed) history.back();
+  else {
+    history.replaceState(null, '', location.pathname + location.search);
+    renderDetail();
+  }
+}
+window.addEventListener('hashchange', renderDetail);
+$('#back').onclick = closeDetail;
+detail.addEventListener('cancel', event => {
+  event.preventDefault();
+  closeDetail();
+});
+
+function visibleArticles() {
+  if (['saved', 'liked'].includes(state.page)) return articles.filter(a => state[state.page].has(a.id));
+  const terms = state.page === 'explore' ? simplify(query.value.trim()).split(/\s+/).filter(Boolean) : [];
+  return articles.filter(a => {
+    if (state.topic === 'pending') {
+      if (!pending(a)) return false;
+    } else {
+      if (pending(a)) return false;
+      if (state.topic !== 'all' && a.topic !== state.topic && !(state.topic === 'ai' && a.topic === 'models')) return false;
+    }
+    if (!terms.length) return true;
+    const fields = [a.title, a.summary, a.publisher, a.meaning, a.CEO, a.board, a.DSI, topics[a.topic]];
+    const searchable = simplify(fields.join(' '));
+    return terms.every(term => searchable.includes(term));
+  });
+}
+
+function updateActions(root) {
+  root.querySelectorAll('[data-action]').forEach(button => {
+    const { action, id } = button.dataset;
+    button.setAttribute('aria-pressed', state[action].has(id));
+  });
+}
+
+// Preserve open carousels, focus and scroll position when the feed refreshes in the background.
+function renderCards(list) {
+  const existing = new Map([...stories.querySelectorAll('.card')].map(node => [node.dataset.id, node]));
+  const anchor = window.scrollY > 0 && [...existing.values()].find(node => node.getBoundingClientRect().bottom > 0);
+  const before = anchor && anchor.getBoundingClientRect().top;
+  if (!list.length) {
+    const message = {
+      liked: 'Les actualités que vous aimez apparaîtront ici.',
+      saved: 'Touchez le marque-page sous une actualité pour la retrouver ici.',
+      explore: 'Aucun résultat. Essayez un autre mot-clé ou un autre sujet.',
+    }[state.page] || 'Aucune actualité pour ce sujet pour le moment.';
+    stories.innerHTML = `<p class="empty">${message}</p>`;
+    return;
+  }
+  stories.querySelector('.empty')?.remove();
+  list.forEach((a, index) => {
+    let node = existing.get(a.id);
+    const signature = JSON.stringify(a);
+    if (!node || node.signature !== signature) {
+      node?.remove();
+      const template = document.createElement('template');
+      template.innerHTML = card(a, index === 0);
+      node = template.content.firstElementChild;
+      node.signature = signature;
+    }
+    existing.delete(a.id);
+    const current = stories.children[index];
+    if (current !== node) stories.insertBefore(node, current || null);
+  });
+  existing.forEach(node => node.remove());
+  if (anchor?.isConnected) window.scrollBy(0, anchor.getBoundingClientRect().top - before);
+  updateActions(stories);
+}
+
+let visibleLimit = 20;
+let viewKey;
+const loadMore = $('#load-more');
+loadMore.onclick = () => {
+  visibleLimit += 20;
+  render();
+};
+
+function render() {
+  const reviewing = articles.filter(pending).length;
+  const reviewFilter = $('[data-topic="pending"]');
+  reviewFilter.hidden = !reviewing;
+  reviewFilter.textContent = `À relire (${reviewing})`;
+  if (!reviewing && state.topic === 'pending') state.topic = 'all';
+  const page = state.page;
+  heading.textContent = { feed: 'À la une', explore: 'Explorer', saved: 'Mes favoris', liked: 'Mes J’aime' }[page];
+  heading.classList.toggle('sr-only', page === 'feed');
+  $('.search').hidden = page !== 'explore';
+  $('.filters').hidden = page === 'saved' || page === 'liked';
+  $('[data-topic="all"]').textContent = page === 'explore' ? 'Tout' : 'À la une';
+  document.querySelectorAll('[data-topic]').forEach(button => button.setAttribute('aria-pressed', button.dataset.topic === state.topic));
+  document.querySelectorAll('.navigation [data-page]').forEach(button => {
+    if (button.dataset.page === page) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  });
+  const list = visibleArticles();
+  $('#results').hidden = page !== 'explore';
+  $('#results').textContent = `${list.length} résultat${list.length > 1 ? 's' : ''}`;
+  for (const action of ['saved', 'liked']) {
+    $('#' + action + '-total').textContent = articles.filter(a => state[action].has(a.id)).length;
+  }
+  const initial = window.signalUser?.email?.[0]?.toUpperCase();
+  $('.avatar').classList.toggle('member', Boolean(initial));
+  if (initial) $('.avatar').textContent = initial;
+  else $('.avatar').innerHTML = icon('person');
+  const key = JSON.stringify([page, state.topic, query.value]);
+  if (key !== viewKey) visibleLimit = 20;
+  viewKey = key;
+  renderCards(list.slice(0, visibleLimit));
+  loadMore.hidden = list.length <= visibleLimit;
+  $('#latest').innerHTML = articles.filter(a => !pending(a)).slice(0, 4).map(a =>
+    `<button data-open="${a.id}"><span class="meta">${escapeText(a.publisher)} · ${timestamp(a)}</span><strong>${escapeText(a.title)}</strong></button>`).join('');
+  renderDetail();
+}
+
+let toastTimer;
+function notify(message) {
+  const toast = $('#status');
+  (detail.open ? detail : document.body).append(toast);
+  toast.textContent = message;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.textContent = ''; }, 2200);
+}
+
+async function toggleAction(action, id) {
+  const active = state[action].has(id);
+  const removing = state.page === action && active;
+  const current = removing && document.getElementById('title-' + id)?.closest('.card');
+  const next = current && (current.nextElementSibling || current.previousElementSibling);
+  let persisted = true;
+  if (syncAccount) {
+    await syncAccount({ action, id });
+    if (state[action].has(id) === active) {
+      notify($('#notice').textContent || 'Synchronisation en cours. Réessayez dans un instant.');
+      return;
+    }
+  } else {
+    if (active) state[action].delete(id);
+    else state[action].add(id);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({
+        role: state.role, liked: [...state.liked], saved: [...state.saved],
+      }));
+    } catch { persisted = false; }
+    render();
+  }
+  if (removing && !detail.open) (next?.querySelector(`[data-action="${action}"]`) || heading).focus();
+  const message = action === 'liked' ? (active ? 'Mention J’aime retirée' : 'J’aime')
+    : (active ? 'Retiré des favoris' : 'Ajouté aux favoris');
+  notify(persisted ? message : message + ' pour cette session.');
+}
+
+function shareUrl(a) {
+  return location.protocol === 'file:' ? a.url : location.origin + location.pathname + articleHash(a.id);
+}
+
+function showOptions(a) {
+  $('#origin').textContent = `${a.publisher} · ${disclosure(a)}`;
+  $('#original').href = a.url;
+  $('#copy').onclick = () => copyLink(a);
+  $('#copy-url').hidden = true;
+  $('#copy-url').value = shareUrl(a);
+  $('#copy-status').textContent = '';
+  if (!optionsMenu.open) optionsMenu.showModal();
+}
+
+async function copyLink(a) {
+  try {
+    await navigator.clipboard.writeText(shareUrl(a));
+    optionsMenu.close();
+    notify('Lien copié');
+  } catch {
+    showOptions(a);
+    $('#copy-url').hidden = false;
+    $('#copy-url').select();
+    $('#copy-status').textContent = 'Copiez ce lien pour le partager.';
+  }
+}
+
+async function share(a) {
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: a.title, url: shareUrl(a) });
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+  }
+  await copyLink(a);
+}
+
+profileMenu.addEventListener('close', () => {
+  document.querySelectorAll('[data-profile]').forEach(button => button.setAttribute('aria-expanded', 'false'));
+  $('#login').hidden = true;
+  $('#login').reset();
+  $('#account-message').textContent = '';
+});
+document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('click', event => {
+  if (event.target !== dialog) return;
+  const r = dialog.getBoundingClientRect();
+  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) {
+    if (dialog === detail) closeDetail();
+    else dialog.close();
+  }
+}));
+
+query.addEventListener('input', render);
+document.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const data = button.dataset;
+  if (button.hasAttribute('data-profile')) {
+    document.querySelectorAll('[data-profile]').forEach(node => node.setAttribute('aria-expanded', 'true'));
+    profileMenu.showModal();
+  } else if (button.hasAttribute('data-close')) {
+    button.closest('dialog').close();
+  } else if (data.topic) {
+    state.topic = data.topic;
+    render();
+    button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  } else if (data.page) {
+    if (profileMenu.open) profileMenu.close();
+    state.page = data.page;
+    state.topic = 'all';
+    if (data.page !== 'explore') query.value = '';
+    render();
+    $('.filters').scrollLeft = 0;
+    window.scrollTo(0, 0);
+    (data.page === 'explore' ? query : heading).focus({ preventScroll: true });
+  } else if (data.action) {
+    void toggleAction(data.action, data.id);
+  } else if (data.open) {
+    history.pushState({ fromFeed: true }, '', articleHash(data.open));
+    renderDetail();
+  } else if (data.options) {
+    showOptions(articleById(data.options));
+  } else if (data.share) {
+    void share(articleById(data.share));
+  } else if (data.slide) {
+    goToSlide(button.closest('.carousel').querySelector('.slides'), Number(data.slide));
+  }
+});
+render();

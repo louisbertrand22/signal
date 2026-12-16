@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 
 const db = createClient(PROJECT_URL, PUBLIC_KEY);
+const google = document.querySelector('#google-login');
 const account = document.querySelector('#account');
 const form = document.querySelector('#login');
 const member = document.querySelector('#member');
@@ -10,6 +11,8 @@ const accountMessage = document.querySelector('#account-message');
 const notice = document.querySelector('#notice');
 const merge = document.querySelector('#merge');
 const tables = { liked: 'likes', saved: 'bookmarks' };
+let authError = new URLSearchParams(location.hash.slice(1)).get('error')
+  || new URLSearchParams(location.search).get('error');
 let user;
 let generation = 0;
 let busy = false;
@@ -21,7 +24,6 @@ function deviceState() {
   return {
     liked: new Set(Array.isArray(data?.liked) ? data.liked : []),
     saved: new Set(Array.isArray(data?.saved) ? data.saved : []),
-    role: roleOptions.has(data?.role) ? data.role : 'CEO',
   };
 }
 
@@ -39,23 +41,22 @@ async function pages(query) {
 async function readFeed() {
   const rows = await pages(() => db.from('signal_feed').select('*')
     .order('date', { ascending: false }).order('id'));
-  if (!rows.length || rows.some(row => !/^[a-zA-Z0-9_-]+$/.test(row.id)
+  if (rows.some(row => !/^[a-zA-Z0-9_-]+$/.test(row.id)
+      || (row.published_at != null && !Number.isFinite(Date.parse(row.published_at)))
       || !Object.hasOwn(topics, row.topic) || !/^https:\/\//.test(row.url)
       || !/^\d{4}-\d{2}-\d{2}$/.test(row.date) || !Number.isFinite(Date.parse(row.date)))) {
     throw new Error('Fil indisponible');
   }
-  return rows;
+  // Keep the API compatible while an existing database is being migrated.
+  return rows.sort((a, b) => b.date.localeCompare(a.date)
+    || (Date.parse(b.published_at) || 0) - (Date.parse(a.published_at) || 0));
 }
 
 async function readProfile(id) {
   const interactions = table => pages(() => db.from(table).select('article_id')
     .eq('user_id', id).order('article_id'));
-  const [profile, likes, bookmarks] = await Promise.all([
-    db.from('profiles').select('preferred_role').eq('id', id).single().throwOnError(),
-    interactions('likes'), interactions('bookmarks'),
-  ]);
+  const [likes, bookmarks] = await Promise.all([interactions('likes'), interactions('bookmarks')]);
   return {
-    role: profile.data.preferred_role,
     liked: new Set(likes.map(row => row.article_id)),
     saved: new Set(bookmarks.map(row => row.article_id)),
   };
@@ -97,19 +98,15 @@ async function writeInteraction(action, ids, add, owner) {
   }
 }
 
-async function change({ role, action, id, importing }) {
+async function change({ action, id, importing }) {
   if (busy || !loaded || !user) return;
   busy = true;
-  document.querySelectorAll('[data-role], [data-action], #merge').forEach(button => button.disabled = true);
+  document.querySelectorAll('[data-action], #merge').forEach(button => button.disabled = true);
   const version = generation;
   const owner = user.id;
   notice.textContent = '';
   try {
-    if (role) {
-      await db.from('profiles').update({ preferred_role: role }).eq('id', owner)
-        .select('id').single().throwOnError();
-      if (version === generation) state.role = role;
-    } else if (importing) {
+    if (importing) {
       const local = deviceState();
       for (const key of Object.keys(tables)) {
         const ids = articles.filter(row => local[key].has(row.id)).map(row => row.id);
@@ -135,7 +132,7 @@ async function change({ role, action, id, importing }) {
     }
   } finally {
     busy = false;
-    document.querySelectorAll('[data-role], [data-action], #merge').forEach(button => button.disabled = false);
+    document.querySelectorAll('[data-action], #merge').forEach(button => button.disabled = false);
   }
 }
 
@@ -143,6 +140,8 @@ function sessionChanged(session) {
   const next = session?.user ?? null;
   if (next?.id === user?.id && user !== undefined) return;
   user = next;
+  window.signalUser = user;
+  google.disabled = false;
   if (account.open && user) account.close();
   document.querySelector('#profile-title').textContent = user ? 'Mon compte' : 'Mode invité';
   document.querySelector('#profile').setAttribute('aria-label', user ? 'Mon compte' : 'Profil, mode invité');
@@ -153,10 +152,53 @@ function sessionChanged(session) {
   member.hidden = !user;
   identity.textContent = user?.email ?? guestMessage;
   syncAccount = user ? change : null;
-  Object.assign(state, user ? { liked: new Set(), saved: new Set(), role: 'CEO' } : deviceState());
+  Object.assign(state, user ? { liked: new Set(), saved: new Set() } : deviceState());
+  if (!user && authError) {
+    history.replaceState(null, '', location.pathname);
+    accountMessage.textContent = authError === 'access_denied'
+      ? 'Connexion annulée. Vous pouvez réessayer ou utiliser votre e-mail.'
+      : 'Connexion impossible. Réessayez ou utilisez votre e-mail.';
+    authError = null;
+    if (!account.open) document.querySelector('#profile').click();
+  }
   render();
   void refresh();
 }
+
+google.addEventListener('click', async () => {
+  google.disabled = true;
+  accountMessage.textContent = 'Ouverture de Google…';
+  try {
+    // Supabase redirects to a raw error page when the provider is disabled.
+    // Read its public settings on each attempt so activation needs no new build.
+    const response = await fetch(new URL('/auth/v1/settings', PROJECT_URL), {
+      headers: { apikey: PUBLIC_KEY },
+      cache: 'no-store',
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok || !(await response.json()).external?.google) {
+      throw new Error('Google indisponible');
+    }
+    if (!account.open || user) {
+      google.disabled = false;
+      return;
+    }
+    const { error } = await db.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: location.origin + location.pathname },
+    });
+    if (error) throw error;
+  } catch {
+    accountMessage.textContent = 'Connexion Google indisponible. Réessayez ou utilisez votre e-mail.';
+    google.disabled = false;
+  }
+});
+window.addEventListener('pageshow', event => {
+  if (event.persisted) {
+    google.disabled = false;
+    accountMessage.textContent = '';
+  }
+});
 
 document.querySelectorAll('[data-auth]').forEach(button => {
   button.onclick = () => {
@@ -202,3 +244,45 @@ db.auth.onAuthStateChange((_event, session) => {
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && !busy && user !== undefined) void refresh();
 });
+
+// A burst of inserts in one collection transaction should trigger just one read.
+const retryMessage = 'Actualisation interrompue. Le dernier fil reste visible.';
+let feedTimer;
+let reading = false;
+function queueFeedUpdate() {
+  clearTimeout(feedTimer);
+  feedTimer = setTimeout(async () => {
+    if (document.hidden || user === undefined) return;
+    if (busy || reading) return queueFeedUpdate();
+    if (!loaded) return refresh();
+    const version = generation;
+    reading = true;
+    try {
+      const feed = await readFeed();
+      if (version !== generation) return;
+      if (busy) return queueFeedUpdate();
+      if (notice.textContent === retryMessage) notice.textContent = '';
+      if (JSON.stringify(feed) !== JSON.stringify(articles)) {
+        articles = feed;
+        updateMerge();
+        render();
+      }
+    } catch {
+      if (version === generation) notice.textContent = retryMessage;
+    } finally {
+      reading = false;
+    }
+  }, 600);
+}
+
+let live = false;
+db.channel('signal-news')
+  .on('postgres_changes', { event: '*', schema: 'public', table: 'ai_analysis' }, queueFeedUpdate)
+  .subscribe(status => {
+    live = status === 'SUBSCRIBED';
+    if (live) queueFeedUpdate();
+  });
+// Retry if a proxy blocks WebSockets or the publication is not configured.
+setInterval(() => {
+  if (!document.hidden && (!live || !loaded || notice.textContent === retryMessage)) queueFeedUpdate();
+}, 60_000);

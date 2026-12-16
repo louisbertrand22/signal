@@ -1,28 +1,38 @@
-# signal
-AURA TECH NEWS
+# Signal
 
-[Activer Supabase](supabase/README.md) — configuration GitHub et Vercel, import automatique du fil et tests des droits d’accès.
+[Signal](https://signal-chi-plum.vercel.app/) est un fil de veille tech en français pour les comités de direction. Chaque fiche présente l’annonce, l’éditeur, la date et, quand la source la précise, l’heure de Paris. Le décryptage distingue le fait annoncé, sa signification et les pistes d’action pour la stratégie, les finances, les opérations et l’informatique.
 
-[Ouvrir Signal](https://signal-chi-plum.vercel.app/). Vercel déploie automatiquement chaque push sur la branche `main` en production.
+Le fil propose des carrousels, une recherche, des filtres, des liens partageables, des mentions J’aime et des favoris. Le mode invité stocke les choix sur l’appareil. Après connexion par Google ou e-mail, les favoris sont privés et synchronisés par Supabase. L’import des choix invités est facultatif.
 
-Ouvrir `index.html` avec `feed.js` dans le même dossier pour le mode local. Sur Vercel, `npm run build` produit le site dans `dist/`. Avec les variables Supabase configurées, la connexion par e-mail permet de retrouver son angle CEO ou DSI, ses likes et ses favoris sur plusieurs appareils.
+## Publication
 
-## Veille automatisée
+Vercel construit le site à partir de `main`. Pour activer les comptes et le fil connecté, suivre le [guide Supabase et Google](supabase/README.md). Après la mise en service initiale, chaque nouvelle fiche arrive directement en base. Le navigateur écoute Supabase Realtime et utilise une vérification par minute quand la connexion temps réel est indisponible. Aucune publication de contenu ne nécessite de commit ou de nouveau build.
 
-Le workflow **Veille Signal** s’exécute à la minute 17 toutes les six heures UTC, manuellement depuis Actions ou après une modification du collecteur sur main. Par défaut, il écrit les nouvelles fiches dans `feed.js` et pousse sur main. Avec le secret `SUPABASE_DB_URL`, il écrit les cartes directement en base. Les minutes Actions et le cache dépendent des quotas du dépôt.
+Le workflow [Veille Signal](.github/workflows/veille.yml) s’exécute toutes les deux heures à la minute 17 UTC, sur demande et lors des modifications du collecteur sur main. Sans le secret GitHub `SUPABASE_DB_URL`, le workflow signale une erreur. Les délais et quotas de GitHub Actions s’appliquent.
 
-Les sources sont les flux officiels OpenAI, Google DeepMind, AWS et Microsoft Security ainsi que la page publique des modèles Anthropic. Le collecteur sélectionne au maximum une nouveauté par source et par cycle parmi les six publications les plus récentes des 60 derniers jours. Il déduplique par URL. Deux articles différents sur le même événement peuvent apparaître. Les annonces modèles sont identifiées par la source et des mots-clés.
+## Collecte et contrôle
 
-Qwen3 1.7B Q8 fonctionne sur CPU via llama.cpp. Il reçoit uniquement le titre, le fournisseur et l’extrait public. Le code fournit le lien et la date. Les cartes apparaissent automatiquement dans « À relire » après des contrôles de format et de langue. Cet onglet public apparaît dès qu’une carte attend une relecture. Après vérification, corriger la fiche puis passer `reviewed` à `true` dans la table `ai_analysis` en mode connecté ou dans `feed.js` en mode local. Une source indisponible produit un avertissement et les anciennes cartes restent disponibles.
+- Sources configurées dans `collect.py` et dans la table `sources` — OpenAI, Anthropic, Google DeepMind, AWS, Microsoft Security, Cloudflare, NVIDIA et Ars Technica.
+- Le collecteur retient les publications des trois derniers jours, écarte les liens déjà présents et traite jusqu’à huit nouveautés par cycle. Il donne un premier tour à chaque éditeur avant d’utiliser les places restantes. Deux articles différents peuvent traiter le même événement.
+- Qwen3 1.7B Q8 utilise le titre, le fournisseur et un extrait public de 1 600 caractères au maximum. Le code fournit l’URL et la date. Les illustrations locales dans `images/` sont générées avec ImageGen et choisies par sujet.
+- Un second passage du même modèle évalue la pertinence, la fidélité à l’extrait et l’utilité des impacts. Des contrôles de langue, de format et de chiffres complètent ce passage. Le modèle peut se tromper. Il ne recoupe pas les faits avec une autre source.
+- Les articles hors sujet sont écartés. Les synthèses acceptées (`ai_checked`) arrivent dans le fil. Les synthèses incertaines restent dans « À relire », un onglet public. Seule une relecture humaine doit passer `reviewed` à vrai. Les contenus mal formés sont ignorés et signalés dans les journaux.
 
 ## Exécution locale
 
-Utiliser Python 3.12 sur Ubuntu x64 ou Windows x64, depuis la racine du dépôt. Aucune clé API à configurer.
+Ouvrir `index.html` pour voir la version invitée, ou utiliser Node.js 22+, `npm ci`, `npm run build` et `python3 -m http.server 8080 --directory dist`. Sans les deux variables publiques de Supabase, le build reste en mode local.
+
+Avec Chrome installé, `npm test` vérifie la connexion Google simulée, l’import des favoris, leur persistance après rechargement et la déconnexion sans utiliser de compte réel.
+
+Avec Python 3.12 sur Ubuntu x64 ou Windows x64 (installer `tzdata` sous Windows), lancer les commandes depuis la racine.
 
 ```sh
-python collect.py --preview
-python collect.py --limit 1
-python collect.py
+python3 -m unittest discover -s tests
+python3 collect.py --preview
+python3 collect.py --limit 1
+python3 collect.py
 ```
 
-La première commande teste les flux seuls. Les suivantes génèrent respectivement une carte au maximum ou un cycle complet. Le premier traitement télécharge le [modèle Qwen](https://huggingface.co/Qwen/Qwen3-1.7B-GGUF) de 1,83 Go et [llama.cpp](https://github.com/ggml-org/llama.cpp/releases/tag/b13377) dans `.runtime/` et vérifie leurs empreintes SHA-256. Le serveur local écoute sur 127.0.0.1:18764 pendant le traitement. Lancer un seul collecteur à la fois.
+Le mode aperçu lit les flux sans lancer le modèle ni écrire. Sans URI de base, les deux dernières commandes modifient uniquement le fichier local `feed.js`. Régénérer alors l’import avec `python3 supabase/import_feed.py`. Avec `SUPABASE_DB_URL`, installer `psycopg[binary]==3.3.5` et utiliser une **base de test** pour les essais.
+
+La première génération télécharge [Qwen](https://huggingface.co/Qwen/Qwen3-1.7B-GGUF) (1,83 Go) et [llama.cpp](https://github.com/ggml-org/llama.cpp/releases/tag/b13377) dans `.runtime/` et vérifie leurs empreintes SHA-256. Un seul collecteur peut utiliser le port local 18764 à la fois.

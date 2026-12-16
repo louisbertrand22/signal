@@ -9,7 +9,9 @@ window.signalFeed = [
     "summary": "Brex teste Daybreak dans la sécurité des applications. Le Head of Trust partage ce que les ingénieurs ont appris sur la priorisation des alertes lors des premières revues.",
     "CEO": "Quel est l'objectif principal des revues de sécurité pour notre entreprise ?",
     "DSI": "Comment évaluer la fiabilité de Daybreak dans un environnement complexe ?",
-    "generated": true
+    "generated": true,
+    "meaning": "L’équipe évalue quelles alertes de sécurité examiner en priorité.",
+    "board": "Mesurer le temps de tri gagné et le nombre d’alertes importantes manquées."
   },
   {
     "id": "b9e09e746230010f2793",
@@ -22,58 +24,9 @@ window.signalFeed = [
     "CEO": "Quel serait le gain de temps pour nos équipes de support en utilisant cette fonctionnalité ?",
     "DSI": "Comment vérifier la fiabilité de la traduction dans des environnements de communication bruyants ?",
     "generated": true,
-    "reviewed": true
-  },
-  {
-    "id": "d479c9a88cf521215d7c",
-    "publisher": "Google DeepMind",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
-    "topic": "models",
-    "date": "2026-12-15",
-    "title": "Comment Gemini 4 accélère la recherche scientifique",
-    "summary": "Gemini 4 et Google Antigravity accélèrent la découverte dans les domaines de la physique quantique, de la biologie protéique et des simulations scientifiques.",
-    "CEO": "Quel est l'impact de Gemini 4 sur les délais de recherche pour nos projets scientifiques ?",
-    "DSI": "Comment évaluer l'efficacité des simulations en environnement de recherche complexe ?",
-    "generated": true
-  },
-  {
-    "id": "e86aae62215a24bc76a7",
-    "publisher": "OpenAI",
-    "url": "https://openai.com/index/dynamic-weird-machine-programming",
-    "topic": "cyber",
-    "date": "2026-12-15",
-    "title": "OpenAI étudie une faille HTTP/2 dans NGINX",
-    "summary": "OpenAI décrit une étude menée avec GPT-6 Cyber sur une vulnérabilité de NGINX et ses conséquences possibles.",
-    "CEO": "Quels services clients dépendent de cette infrastructure et quel serait le coût d’une interruption ?",
-    "DSI": "Quelles versions de NGINX utilisons-nous et quelles recommandations de l’éditeur s’appliquent à notre parc ?",
-    "generated": true,
-    "reviewed": true
-  },
-  {
-    "id": "6aa745407325e8c679d1",
-    "publisher": "Google DeepMind",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/",
-    "topic": "models",
-    "date": "2026-12-15",
-    "title": "Lyria 4 arrive dans Google Flow Music",
-    "summary": "Google annonce des fonctions de retouche audio, de séparation de pistes et de traduction des paroles dans Flow Music.",
-    "CEO": "Quel temps peut-on gagner sur les adaptations multilingues de nos campagnes ?",
-    "DSI": "Comment évaluer la qualité des pistes séparées avant leur intégration dans nos outils de montage ?",
-    "generated": true,
-    "reviewed": true
-  },
-  {
-    "id": "b56d6877563cbbc3d76b",
-    "publisher": "Google DeepMind",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
-    "topic": "models",
-    "date": "2026-12-15",
-    "title": "Google présente Lyria 4 pour retoucher des morceaux de musique",
-    "summary": "Google DeepMind annonce que son modèle musical permet de modifier des passages précis d’une composition.",
-    "CEO": "Combien de temps nos équipes créatives pourraient-elles gagner sur les retouches des bandes-son publicitaires ?",
-    "DSI": "Peut-on réimporter les passages modifiés dans nos outils de montage en conservant la synchronisation avec la vidéo ?",
-    "generated": true,
-    "reviewed": true
+    "reviewed": true,
+    "meaning": "Deux interlocuteurs peuvent échanger dans leur langue pendant un appel téléphonique.",
+    "board": "Comparer le coût par appel traduit à celui du recours à un interprète."
   },
   {
     "id": "5c98ca0221c1bb3d9010",
@@ -86,7 +39,10 @@ window.signalFeed = [
     "CEO": "Les économies de stockage compensent-elles les frais de lecture facturés à notre entreprise ?",
     "DSI": "Comment suivre les frais d’accès aux données partagées par projet dans notre compte AWS ?",
     "generated": true,
-    "reviewed": true
+    "reviewed": true,
+    "meaning": "Le détenteur des données peut laisser le coût des lectures à l’équipe qui les consulte.",
+    "board": "Affecter les frais de lecture aux projets et les comparer au coût d’une copie locale.",
+    "published_at": "2026-12-15T22:56:00+00:00"
   },
   {
     "id": "ff54bb598a14b0133036",
@@ -99,7 +55,73 @@ window.signalFeed = [
     "CEO": "Quel est l'avantage de l'approche Microsoft pour la sécurité des données sensibles dans les environnements cloud ?",
     "DSI": "Comment évaluer la sécurité des identités et des agents dans un environnement d'IA complexe ?",
     "generated": true,
-    "reviewed": true
+    "reviewed": true,
+    "meaning": "Ce classement fournit un repère pour sélectionner des outils à tester sur les usages IA de l’entreprise.",
+    "board": "Identifier les fonctions déjà couvertes par les licences de sécurité existantes.",
+    "published_at": "2026-12-15T19:15:00+00:00"
+  },
+  {
+    "id": "e86aae62215a24bc76a7",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/dynamic-weird-machine-programming",
+    "topic": "cyber",
+    "date": "2026-12-15",
+    "title": "OpenAI étudie une faille HTTP/2 dans NGINX",
+    "summary": "OpenAI décrit une étude menée avec GPT-6 Cyber sur une vulnérabilité de NGINX et ses conséquences possibles.",
+    "CEO": "Quels services clients dépendent de cette infrastructure et quel serait le coût d’une interruption ?",
+    "DSI": "Quelles versions de NGINX utilisons-nous et quelles recommandations de l’éditeur s’appliquent à notre parc ?",
+    "generated": true,
+    "reviewed": true,
+    "meaning": "Les équipes qui utilisent NGINX doivent déterminer si les configurations étudiées concernent leurs services.",
+    "board": "Chiffrer le coût d’une interruption et identifier les applications à traiter en priorité.",
+    "published_at": "2026-12-15T18:00:00+00:00"
+  },
+  {
+    "id": "6aa745407325e8c679d1",
+    "publisher": "Google DeepMind",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/",
+    "topic": "models",
+    "date": "2026-12-15",
+    "title": "Lyria 4 arrive dans Google Flow Music",
+    "summary": "Google annonce des fonctions de retouche audio, de séparation de pistes et de traduction des paroles dans Flow Music.",
+    "CEO": "Quel temps peut-on gagner sur les adaptations multilingues de nos campagnes ?",
+    "DSI": "Comment évaluer la qualité des pistes séparées avant leur intégration dans nos outils de montage ?",
+    "generated": true,
+    "reviewed": true,
+    "meaning": "Une équipe créative peut retravailler une piste ou adapter des paroles sans reprendre tout le morceau.",
+    "board": "Comparer le coût par version localisée, en incluant la vérification des droits.",
+    "published_at": "2026-12-15T18:00:00+00:00"
+  },
+  {
+    "id": "b56d6877563cbbc3d76b",
+    "publisher": "Google DeepMind",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+    "topic": "models",
+    "date": "2026-12-15",
+    "title": "Google présente Lyria 4 pour retoucher des morceaux de musique",
+    "summary": "Google DeepMind annonce que son modèle musical permet de modifier des passages précis d’une composition.",
+    "CEO": "Combien de temps nos équipes créatives pourraient-elles gagner sur les retouches des bandes-son publicitaires ?",
+    "DSI": "Peut-on réimporter les passages modifiés dans nos outils de montage en conservant la synchronisation avec la vidéo ?",
+    "generated": true,
+    "reviewed": true,
+    "meaning": "Un monteur peut cibler un passage à modifier et garder le reste de la composition.",
+    "board": "Mesurer le temps de retouche et le nombre de reprises avant validation.",
+    "published_at": "2026-12-15T18:00:00+00:00"
+  },
+  {
+    "id": "d479c9a88cf521215d7c",
+    "publisher": "Google DeepMind",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+    "topic": "models",
+    "date": "2026-12-15",
+    "title": "Comment Gemini 4 accélère la recherche scientifique",
+    "summary": "Gemini 4 et Google Antigravity accélèrent la découverte dans les domaines de la physique quantique, de la biologie protéique et des simulations scientifiques.",
+    "CEO": "Quel est l'impact de Gemini 4 sur les délais de recherche pour nos projets scientifiques ?",
+    "DSI": "Comment évaluer l'efficacité des simulations en environnement de recherche complexe ?",
+    "generated": true,
+    "meaning": "Les chercheurs peuvent s’appuyer sur ces outils pour explorer des hypothèses avant de les tester.",
+    "board": "Comparer les coûts de calcul et de validation par hypothèse étudiée.",
+    "published_at": "2026-12-15T17:30:00+00:00"
   },
   {
     "id": "mendix",
@@ -111,7 +133,9 @@ window.signalFeed = [
     "summary": "Les équipes pourront créer et modifier des applications Mendix via leurs outils d’IA habituels. La bêta publique est annoncée pour le 18 décembre.",
     "CEO": "Si vos équipes métiers créent déjà leurs propres applications, testez ce que cela change sur les délais de livraison et le coût de maintenance.",
     "DSI": "Sur un projet pilote, vérifiez que les applis créées par des agents passent par vos revues de code, tests et validations de mise en production.",
-    "url": "https://news.siemens.com/lt-lt/siemens-mendix-headless/"
+    "url": "https://news.siemens.com/lt-lt/siemens-mendix-headless/",
+    "meaning": "Le développement d’applications métier pourrait passer en partie par les assistants de code déjà utilisés en interne.",
+    "board": "Suivre sur un pilote le coût de maintenance et le temps de revue des changements proposés."
   },
   {
     "id": "dbe3e58ab6846be2558e",
@@ -124,7 +148,10 @@ window.signalFeed = [
     "CEO": "Quels fournisseurs de logiciels pourraient interrompre nos activités critiques en cas d’incident ?",
     "DSI": "Pour quels logiciels pouvons-nous retracer les mises à jour installées sur chaque poste ?",
     "generated": true,
-    "reviewed": true
+    "reviewed": true,
+    "meaning": "Une mise à jour fournie par un prestataire peut exposer plusieurs entreprises clientes à la fois.",
+    "board": "Estimer le coût de remise en service si un outil commun doit être isolé.",
+    "published_at": "2026-12-14T18:45:07+00:00"
   },
   {
     "id": "astra",
@@ -135,7 +162,9 @@ window.signalFeed = [
     "summary": "OpenAI annonce la disponibilité d’un modèle destiné aux tâches complexes de programmation, d’analyse et de recherche.",
     "CEO": "Mesurez le temps de relecture et de correction sur un processus coûteux avant d’augmenter votre budget IA.",
     "DSI": "Rejouez vos cas de test sur les deux versions et comparez la précision, le temps de réponse et le coût par résultat validé.",
-    "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
+    "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+    "meaning": "Les équipes utilisant l’API peuvent comparer ce modèle à celui qui traite déjà leurs dossiers complexes.",
+    "board": "Mesurer le coût par dossier validé, en comptant les nouvelles tentatives et la relecture."
   },
   {
     "id": "ibm-aws",
@@ -146,7 +175,9 @@ window.signalFeed = [
     "summary": "Le nouveau groupe commun accompagnera la modernisation de systèmes cœur de métier, le déploiement d’agents et la préparation aux risques post-quantiques.",
     "CEO": "Si une modernisation est prévue, demandez un premier projet chiffré sur un processus métier précis, avec un résultat mesurable.",
     "DSI": "Avant un pilote, cartographiez les accès de l’agent aux systèmes existants et clarifiez qui gère les incidents et les mises à jour.",
-    "url": "https://fr.newsroom.ibm.com/IBM-et-AWS-lancent-un-nouveau-groupe-dedie-a-la-transformation-afin-daider-les-entreprises-a-deployer-a-grande-echelle-des-agents-dIA-certifies-et-a-se-preparer-aux-Quantum-Risks"
+    "url": "https://fr.newsroom.ibm.com/IBM-et-AWS-lancent-un-nouveau-groupe-dedie-a-la-transformation-afin-daider-les-entreprises-a-deployer-a-grande-echelle-des-agents-dIA-certifies-et-a-se-preparer-aux-Quantum-Risks",
+    "meaning": "Les entreprises ayant des systèmes historiques peuvent envisager un accompagnement commun pour leurs projets de modernisation.",
+    "board": "Isoler les coûts de migration, d’exploitation et de sortie dans chaque proposition."
   },
   {
     "id": "zscaler",
@@ -157,7 +188,9 @@ window.signalFeed = [
     "summary": "L’éditeur présente des fonctions pour repérer les agents, contrôler leurs actions et reconstituer leur activité après un incident.",
     "CEO": "Pour les agents qui agissent sur des données clients, demandez qui peut rendre compte de leurs actions et intervenir si nécessaire.",
     "DSI": "Vérifiez sur un agent pilote si vos journaux permettent de relier chaque action à son identité, à l’outil utilisé et aux données consultées.",
-    "url": "https://ir.zscaler.com/news-releases/news-release-details/zscaler-unveils-new-innovations-secure-agentic-enterprise"
+    "url": "https://ir.zscaler.com/news-releases/news-release-details/zscaler-unveils-new-innovations-secure-agentic-enterprise",
+    "meaning": "Les équipes de contrôle pourraient retracer les actions des agents lorsqu’ils accèdent aux outils de l’entreprise.",
+    "board": "Comparer le temps d’investigation et le coût de conservation des journaux."
   },
   {
     "id": "gemini-live-4",
@@ -168,7 +201,9 @@ window.signalFeed = [
     "summary": "Google présente deux modèles audio, l’un dédié aux conversations et l’autre à la traduction en direct dans plus de 70 langues.",
     "CEO": "Pour un service client multilingue, mesurez combien de demandes peuvent être résolues dès le premier appel avec la traduction en direct.",
     "DSI": "Testez les délais de traduction et les erreurs sur les noms de produits, les montants et les numéros de commande dans vos langues prioritaires.",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+    "meaning": "Un centre de contact pourrait traiter davantage de demandes multilingues pendant l’appel.",
+    "board": "Mesurer le coût par demande résolue, y compris les appels transférés à un interprète."
   },
   {
     "id": "claude-52",
@@ -179,6 +214,8 @@ window.signalFeed = [
     "summary": "Anthropic présente deux modèles pour les tâches complexes en programmation, en finance et en sciences.",
     "CEO": "Sur vos analyses financières récurrentes, comparez le temps gagné sur la préparation au temps passé à vérifier les chiffres.",
     "DSI": "Vérifiez les conditions d’accès de chaque modèle avant de choisir celui à tester sur des corrections de code déjà validées par votre équipe.",
-    "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+    "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+    "meaning": "Les équipes peuvent évaluer les modèles sur des dossiers dont elles connaissent déjà la réponse attendue.",
+    "board": "Comparer les coûts d’utilisation et de contrôle humain sur un même lot de dossiers."
   }
 ];

@@ -65,18 +65,20 @@ def insert_cards(conn, cards, model=None):
         conn.execute("insert into public.sources (publisher) values (%s) on conflict do nothing",
                      (card["publisher"],))
         added = conn.execute("""
-            insert into public.articles (id, publisher, url, topic, published_on)
-            values (%(id)s, %(publisher)s, %(url)s, %(topic)s, %(date)s)
+            insert into public.articles (id, publisher, url, topic, published_on, published_at)
+            values (%(id)s, %(publisher)s, %(url)s, %(topic)s, %(date)s, %(published_at)s)
             on conflict do nothing returning id
-        """, card).fetchone()
+        """, {"published_at": None, **card}).fetchone()
         if not added:
             continue
         conn.execute("""
             insert into public.ai_analysis
-              (article_id, title, summary, impact_ceo, impact_dsi, generated, reviewed, model)
-            values (%s, %s, %s, %s, %s, %s, %s, %s)
+              (article_id, title, summary, impact_ceo, impact_dsi, generated, reviewed, model,
+               meaning, impact_board, ai_checked)
+            values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
         """, (card["id"], card["title"], card["summary"], card["CEO"], card["DSI"],
-              card.get("generated", False), card.get("reviewed", False), model))
+              card.get("generated", False), card.get("reviewed", False), model,
+              card.get("meaning"), card.get("board"), card.get("ai_checked", False)))
         total += 1
     return total
 
@@ -85,6 +87,27 @@ def prepare_collection(url, cards, feeds, preview):
     with connect(url) as conn:
         if not preview:
             initialize(conn)
+            if conn.execute("""
+                insert into public.signal_bootstrap (version) values (2)
+                on conflict do nothing returning version
+            """).fetchone():
+                conn.execute((MIGRATIONS / "20261216000300_live_feed.sql").read_text(encoding="utf-8"))
+                # Complete the legacy cards once, preserving any editorial changes in the database.
+                for card in cards:
+                    if card.get("published_at"):
+                        conn.execute("""
+                            update public.articles set published_at = %(published_at)s
+                            where id = %(id)s and url = %(url)s and published_on = %(date)s
+                              and published_at is null
+                        """, card)
+                    if card.get("meaning") and card.get("board"):
+                        conn.execute("""
+                            update public.ai_analysis
+                            set meaning = coalesce(meaning, %(meaning)s),
+                                impact_board = coalesce(impact_board, %(board)s)
+                            where article_id = %(id)s and title = %(title)s and summary = %(summary)s
+                              and (meaning is null or impact_board is null)
+                        """, card)
             first_run = conn.execute("""
                 insert into public.signal_bootstrap (version) values (1)
                 on conflict do nothing returning version

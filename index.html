@@ -1,438 +1,112 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#122b24">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Signal">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/signal-192.png">
-<title>Signal · Veille tech</title>
-<style>
-  :root {
-    color-scheme: light;
-    --ink: #172a22;
-    --muted: #52635a;
-    --paper: #f3f5ef;
-    --white: #fff;
-    --line: #dce5da;
-    --deep: #122b24;
-    --lime: #d6f58b;
-    --width: 580px;
-    font: 16px/1.5 system-ui, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html, body, .filters, #account {
-    scrollbar-width: none;
-    touch-action: pan-x pan-y;
-  }
-  ::-webkit-scrollbar { display: none; width: 0; height: 0; }
-  body { margin: 0; background: var(--paper); color: var(--ink); padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
-  button, a { -webkit-tap-highlight-color: transparent; }
-  button { font: inherit; color: inherit; cursor: pointer; }
-  :focus-visible { outline: 3px solid #27936c; outline-offset: 3px; }
-  .masthead { background: var(--deep); color: var(--white); padding-top: env(safe-area-inset-top); }
-  nav.bottom { left: 0; padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
-  .bar, main, .nav-inner { width: min(100%, var(--width)); margin-inline: auto; }
-  .bar {
-    min-height: 65px; padding: 8px 19px; display: flex; align-items: center;
-    justify-content: space-between; gap: 12px;
-  }
-  .brand { display: flex; align-items: center; gap: 9px; font-size: 24px; font-weight: 780; letter-spacing: -.06em; }
-  .mark {
-    display: grid; place-items: center; width: 30px; height: 30px;
-    background: var(--lime); color: var(--deep); border-radius: 9px;
-  }
-  .icon { width: 20px; height: 20px; display: inline-block; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-  .role { display: inline-flex; border: 1px solid #557067; border-radius: 30px; padding: 3px; }
-  .role button { min-width: 49px; min-height: 37px; border: 0; border-radius: 25px; padding: 0 9px; background: transparent; color: #e1ece4; font-size: .76rem; font-weight: 760; }
-  .role button[aria-pressed="true"] { background: var(--lime); color: var(--deep); }
-  main { padding: 23px 16px calc(88px + env(safe-area-inset-bottom)); }
-  .date { display: block; color: var(--muted); font-weight: 720; font-size: .7rem; letter-spacing: .13em; text-transform: uppercase; }
-  h1 { margin: 2px 0 5px; font: 500 clamp(2.7rem, 10vw, 3.65rem)/1 Georgia, serif; letter-spacing: -.065em; }
-  .filters { display: flex; gap: 7px; flex-wrap: wrap; margin: 16px 0 17px; }
-  .filters[hidden] { display: none; }
-  .filters button { min-height: 42px; border-radius: 25px; background: var(--white); border: 1px solid var(--line); padding: 0 11px; font-size: .77rem; font-weight: 670; }
-  .filters button[aria-pressed="true"] { background: var(--deep); border-color: var(--deep); color: var(--white); }
-  .filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 3px 16px; }
-  .filters button { flex: none; }
-  .category[data-topic="models"] { background: #ede7ff; color: #543c86; }
-  .channels { margin: -4px 0 16px; font-size: .83rem; }
-  .channels summary { cursor: pointer; font-weight: 650; color: #285138; padding: 9px 0; }
-  .channels div { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); }
-  .channels a { padding: 12px 0; color: #285138; }
-  .stories { display: grid; gap: 13px; }
-  .card { border-radius: 19px; background: var(--white); border: 1px solid var(--line); overflow: hidden; box-shadow: 0 5px 16px #132a2110; }
-  .feature {
-    height: clamp(94px, 26vw, 146px); position: relative; overflow: hidden;
-    background: radial-gradient(ellipse at 71% 75%, #4f7754, transparent 51%), linear-gradient(118deg, #173b2b, #214b3a 75%);
-  }
-  .feature::before {
-    content: ""; position: absolute; inset: 0; opacity: .43;
-    background-image: linear-gradient(90deg, #b4eab62b 1px, transparent 1px), linear-gradient(#b4eab62b 1px, transparent 1px);
-    background-size: 21px 21px; mask-image: linear-gradient(90deg, #000, transparent 90%);
-  }
-  .feature span {
-    position: absolute; width: 62%; height: 88%; top: 8%; left: 30%; border-radius: 50%;
-    border: 1px solid #d6f58ba1; transform: translateX(var(--offset)) rotate(-20deg);
-  }
-  .feature span:nth-child(3n) { border-color: #e5ffa2ee; }
-  .content { padding: 15px 16px 0; }
-  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; color: var(--muted); font-size: .75rem; min-height: 23px; }
-  .category { background: #e4efdf; color: #285138; font-weight: 760; padding: 2px 8px; border-radius: 20px; }
-  .category[data-topic="cloud"] { background: #e8ebfa; color: #394a82; }
-  .category[data-topic="cyber"] { background: #f8eadc; color: #7a411f; }
-  h2 { font: 600 clamp(1.63rem, 5.6vw, 2rem)/1.07 Georgia, serif; letter-spacing: -.036em; margin: 8px 0; text-wrap: pretty; }
-  .summary, .impact p { margin: 0; font-size: .9rem; line-height: 1.48; }
-  .summary { color: #39483e; }
-  .impact { margin-top: 13px; padding: 9px 11px; background: #edf4e9; border-radius: 10px; border-left: 3px solid #79a374; }
-  .impact strong { display: block; margin-bottom: 2px; color: #285138; font-size: .69rem; letter-spacing: .075em; text-transform: uppercase; }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 7px; min-height: 55px; }
-  .action { display: inline-flex; gap: 5px; align-items: center; justify-content: center; min-height: 44px; padding: 0 4px; background: transparent; border: 0; border-radius: 6px; font-weight: 650; font-size: .76rem; color: #44554b; }
-  .action .icon { width: 17px; height: 17px; }
-  .action[aria-pressed="true"] { color: #285a3b; }
-  .action[data-action="liked"][aria-pressed="true"] { color: #a32949; }
-  .action[aria-pressed="true"] .icon { fill: currentColor; }
-  .source { margin-left: auto; color: #285a3b; text-decoration: none; }
-  .source:hover { text-decoration: underline; }
-  .bottom { position: fixed; z-index: 1; bottom: 0; width: 100%; background: #fffffff5; border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
-  .nav-inner { display: grid; grid-template-columns: repeat(2, 1fr); padding: 5px 16px; gap: 8px; }
-  .nav-inner button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 45px; background: transparent; border: 0; border-radius: 12px; font-weight: 690; font-size: .84rem; color: var(--muted); }
-  .nav-inner button[aria-current="page"] { color: #224d36; background: #e8f1e4; }
-  .count { min-width: 21px; padding: 0 5px; border-radius: 20px; background: #dbe8d6; color: #224d36; font-size: .7rem; }
-  .count[hidden] { display: none; }
-  .empty { margin: 12px 0 0; padding: 23px 16px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; color: var(--muted); text-align: center; }
-  .bar > .role { margin-left: auto; }
-  #profile, #close-profile { display: grid; place-items: center; border-radius: 50%; width: 44px; height: 44px; flex: none; background: transparent; border: 1px solid #557067; }
-  #profile { color: var(--lime); }
-  #profile[aria-expanded="true"] { background: var(--lime); color: var(--deep); }
-  @media (max-width: 360px) {
-    .bar { padding-inline: 10px; gap: 5px; }
-    .brand { font-size: 21px; gap: 5px; }
-  }
-  body:has(dialog[open]) { overflow: hidden; }
-  #account {
-    position: fixed; inset: calc(70px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right), calc((100% - var(--width)) / 2 + 19px)) auto auto;
-    width: min(335px, 100% - 24px); max-height: calc(100dvh - 90px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-    padding: 16px 18px; margin: 0; border: 0; border-radius: 20px; color: var(--ink);
-    box-shadow: 0 15px 48px #0f251f33; font-size: .92rem;
-  }
-  #account::backdrop { background: #10261d59; }
-  .profile-head, .profile-row, .auth-actions { display: flex; align-items: center; gap: 10px; }
-  .profile-head { justify-content: space-between; }
-  #profile-title { margin: 0; font: bold 1.6rem Georgia, serif; }
-  #close-profile { border: none; background: var(--paper); font-size: 22px; }
-  #account p { margin: 6px 0 14px; font-size: .84rem; color: var(--muted); }
-  .profile-row { width: 100%; background: transparent; border: 0; border-top: 1px solid var(--line); padding: 14px 0; font-weight: 650; }
-  .profile-row span:last-child { margin-left: auto; color: var(--muted); font-size: .84rem; }
-  #preferences { padding-bottom: 14px; }
-  #preferences .role { background: var(--deep); }
-  #guest { border-top: 1px solid var(--line); padding-top: 14px; }
-  .auth-actions button, #login button, #member button { border-radius: 10px; padding: 11px 8px; background: var(--deep); color: white; border: none; font-weight: 650; font-size: .84rem; flex: 1; min-height: 44px; }
-  .auth-actions button + button { background: var(--lime); color: var(--deep); }
-  .auth-actions button:disabled { background: var(--paper); color: var(--muted); cursor: default; }
-  #guest #unavailable { margin: 10px 0 0; text-align: center; }
-  #login, #member button { margin-top: 12px; }
-  #notice { font-size: .86rem; margin-bottom: 12px; }
-  #account input { display: block; width: 100%; padding: 10px; margin: 4px 0 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 16px; }
-  #identity { overflow-wrap: anywhere; }
-  #notice:empty { display: none; }
-  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-  @media (min-width: 650px) {
-    main { padding-top: 32px; }
-    .content { padding: 18px 22px 2px; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Signal">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="signal-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Signal · Veille tech</title>
 </head>
 <body>
-<header class="masthead">
-  <div class="bar">
-    <div class="brand"><span class="mark" data-icon="signal"></span>Signal</div>
-    <div class="role" role="group" aria-label="Angle de lecture">
-      <button type="button" data-role="CEO" aria-pressed="true">CEO</button>
-      <button type="button" data-role="DSI" aria-pressed="false">DSI</button>
-    </div>
-    <button id="profile" type="button" aria-label="Profil, mode invité" aria-controls="account" aria-expanded="false" aria-haspopup="dialog" data-icon="person"></button>
+  <div class="layout">
+    <header class="masthead">
+      <button class="brand" data-page="feed" aria-label="Signal, retour au fil">
+        <span class="mark" data-icon="signal"></span>Signal
+      </button>
+      <button class="icon-button" id="search-button" data-page="explore" aria-label="Rechercher" data-icon="search"></button>
+      <button id="profile" data-profile aria-label="Profil, mode invité" aria-controls="account" aria-expanded="false" aria-haspopup="dialog">
+        <span class="avatar" data-icon="person"></span>
+      </button>
+    </header>
+    <main>
+      <h1 tabindex="-1" id="heading" class="sr-only">À la une</h1>
+      <label class="search" hidden>
+        <span data-icon="search"></span>
+        <input id="query" type="search" placeholder="Rechercher un sujet ou une source" aria-label="Rechercher un sujet ou une source">
+      </label>
+      <div class="filters" role="group" aria-label="Filtrer par sujet">
+        <button data-topic="all" aria-pressed="true">À la une</button>
+        <button data-topic="ai" aria-pressed="false">IA</button>
+        <button data-topic="cloud" aria-pressed="false">Cloud</button>
+        <button data-topic="cyber" aria-pressed="false">Cyber</button>
+        <button data-topic="tech" aria-pressed="false">Tech</button>
+        <button data-topic="models" aria-pressed="false">Modèles IA</button>
+        <button data-topic="pending" aria-pressed="false" hidden>À relire</button>
+      </div>
+      <div id="notice" role="status"></div>
+      <p id="results" role="status" hidden></p>
+      <section id="stories" aria-labelledby="heading"></section>
+      <button id="load-more" class="primary" hidden>Afficher plus d’actualités</button>
+      <noscript><p>Activez JavaScript pour afficher les articles et utiliser les favoris.</p></noscript>
+    </main>
+    <nav class="navigation" aria-label="Navigation principale">
+      <button data-page="feed" aria-current="page"><span data-icon="home"></span>Fil</button>
+      <button data-page="explore"><span data-icon="compass"></span>Explorer</button>
+      <button data-page="saved"><span data-icon="bookmark"></span>Favoris</button>
+      <button data-profile aria-haspopup="dialog" aria-controls="account" aria-expanded="false"><span data-icon="person"></span>Profil</button>
+    </nav>
+    <aside aria-labelledby="latest-heading">
+      <h2 id="latest-heading">Dernières actus</h2>
+      <div id="latest"></div>
+    </aside>
   </div>
-</header>
-  <dialog id="account" aria-labelledby="profile-title">
-    <div class="profile-head">
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="detail-bar">
+      <button class="icon-button" id="back" aria-label="Retour" data-icon="back" autofocus></button>
+      <strong>Décryptage</strong>
+      <div id="detail-actions"></div>
+    </div>
+    <article id="analysis"></article>
+  </dialog>
+  <dialog class="sheet" id="account" aria-labelledby="profile-title">
+    <div class="sheet-head">
       <h2 id="profile-title">Mode invité</h2>
-      <button id="close-profile" type="button" aria-label="Fermer le profil" autofocus>×</button>
+      <button class="icon-button" data-close aria-label="Fermer le profil" autofocus data-icon="close"></button>
     </div>
-    <p id="identity">Tes likes, tes favoris et tes préférences sont enregistrés uniquement sur cet appareil.</p>
-    <button type="button" class="profile-row" data-page="saved"><span data-icon="bookmark"></span>Mes favoris<span id="saved-total"></span></button>
-    <button type="button" class="profile-row" id="toggle-preferences" aria-controls="preferences" aria-expanded="false"><span data-icon="settings"></span>Mes préférences<span id="current-role"></span></button>
-    <div id="preferences" hidden>
-      <p>Choisis l’angle de lecture des impacts.</p>
-      <div class="role" role="group" aria-label="Angle de lecture préféré">
-        <button type="button" data-role="CEO">CEO</button>
-        <button type="button" data-role="DSI">DSI</button>
-      </div>
-    </div>
+    <p id="identity">Vos mentions J’aime et vos favoris sont enregistrés sur cet appareil.</p>
+    <button class="sheet-row" data-page="saved"><span data-icon="bookmark"></span>Mes favoris<span id="saved-total"></span></button>
+    <button class="sheet-row" data-page="liked"><span data-icon="heart"></span>Mes J’aime<span id="liked-total"></span></button>
     <div id="guest">
+      <p>Connectez-vous pour retrouver vos favoris sur tous vos appareils.</p>
+      <button class="primary" id="google-login" disabled><span data-icon="google"></span>Continuer avec Google</button>
       <div class="auth-actions">
-        <button type="button" data-auth="signin" disabled>Se connecter</button>
-        <button type="button" data-auth="signup" disabled>Créer un compte</button>
+        <button class="primary" data-auth="signin" disabled>Se connecter</button>
+        <button class="primary" data-auth="signup" disabled>Créer un compte</button>
       </div>
-      <p id="unavailable">La connexion et la création de compte seront bientôt disponibles.</p>
+      <p id="unavailable">La connexion est indisponible en mode local.</p>
     </div>
     <form id="login" hidden>
       <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
       <label>Mot de passe<input type="password" name="password" autocomplete="current-password" required></label>
-      <button type="submit">Connexion</button>
+      <button class="primary" type="submit">Connexion</button>
     </form>
     <div id="member" hidden>
-      <button id="merge" type="button" hidden>Ajouter mes likes et favoris de cet appareil</button>
-      <button id="logout" type="button">Se déconnecter</button>
+      <p>Vos favoris sont synchronisés avec votre compte.</p>
+      <button class="primary" id="merge" hidden>Ajouter mes likes et favoris de cet appareil</button>
+      <button class="sheet-row" id="logout"><span data-icon="logout"></span>Se déconnecter</button>
     </div>
     <div id="account-message" role="status"></div>
   </dialog>
-<main>
-  <div id="notice" role="status"></div>
-  <time class="date"></time>
-  <h1 tabindex="-1" id="heading">Le fil tech<span aria-hidden="true">.</span></h1>
-  <div class="filters" role="group" aria-label="Filtrer par sujet">
-    <button type="button" data-topic="all" aria-pressed="true">Tout</button>
-    <button type="button" data-topic="pending" aria-pressed="false" hidden>À relire</button>
-    <button type="button" data-topic="models" aria-pressed="false">Modèles IA</button>
-    <button type="button" data-topic="ai" aria-pressed="false">IA</button>
-    <button type="button" data-topic="cloud" aria-pressed="false">Cloud</button>
-    <button type="button" data-topic="cyber" aria-pressed="false">Cybersécurité</button>
-  </div>
-  <details class="channels" hidden>
-    <summary>Sources officielles</summary>
-    <div><a target="_blank" rel="noopener noreferrer" href="https://www.anthropic.com/news/models">Anthropic</a></div>
-    <div><a target="_blank" rel="noopener noreferrer" href="https://help.openai.com/en/articles/9624314-model-release-notes">OpenAI</a></div>
-    <div><a target="_blank" rel="noopener noreferrer" href="https://deepmind.google/models/gemini/">Google DeepMind</a></div>
-  </details>
-  <section class="stories" id="stories" aria-labelledby="heading"></section>
-  <div class="sr-only" role="status" id="status"></div>
-  <noscript><p>Activez JavaScript pour afficher les articles et utiliser les favoris.</p></noscript>
-</main>
-<nav class="bottom" aria-label="Navigation principale">
-  <div class="nav-inner">
-    <button type="button" data-page="feed" aria-current="page"><span data-icon="feed"></span>Le fil</button>
-    <button type="button" data-page="saved"><span data-icon="bookmark"></span>Enregistrés <span class="count" hidden></span></button>
-  </div>
-</nav>
-<script src="feed.js"></script>
-<script>
-  // Safari can override the viewport zoom limits for multi-touch gestures.
-  document.addEventListener('gesturestart', event => event.preventDefault(), { passive: false });
-  document.addEventListener('touchmove', event => {
-    if (event.touches.length > 1) event.preventDefault();
-  }, { passive: false });
-
-  const icons = {
-    person: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/>',
-    settings: '<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
-    signal: '<path d="M2 13h5l3-7 4 12 3-7h5"/>',
-    heart: '<path d="M20.8 4.7a5.3 5.3 0 0 0-7.5 0L12 6l-1.3-1.3a5.3 5.3 0 0 0-7.5 7.5l1.3 1.3 7.5 7.4 7.5-7.4 1.3-1.3a5.3 5.3 0 0 0 0-7.5Z"/>',
-    bookmark: '<path d="M6 4h12v17l-6-4-6 4z"/>',
-    feed: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8m-8 4h8m-8 3h5"/>',
-    arrow: '<path d="M7 17 17 7M7 7h10v10"/>',
-  };
-  const icon = (name) => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">${icons[name]}</svg>`;
-  document.querySelectorAll('[data-icon]').forEach((element) => {
-    element.innerHTML = icon(element.dataset.icon);
-  });
-
-  const topics = { ai: 'IA', models: 'Modèles IA', cloud: 'Cloud', cyber: 'Cybersécurité' };
-  let articles = window.signalFeed;
-  const reviewFilter = document.querySelector('button[data-topic="pending"]');
-  function escapeText(value) {
-    const node = document.createElement('span');
-    node.textContent = value;
-    return node.innerHTML;
-  }
-
-  const storageKey = 'signal-veille-v1';
-  let stored = {};
-  try { stored = JSON.parse(localStorage.getItem(storageKey)) ?? {}; } catch {}
-  const roleOptions = new Set(['CEO', 'DSI']);
-  const state = {
-    role: roleOptions.has(stored.role) ? stored.role : 'CEO',
-    liked: new Set(Array.isArray(stored.liked) ? stored.liked : []),
-    saved: new Set(Array.isArray(stored.saved) ? stored.saved : []),
-    page: 'feed',
-    topic: 'all',
-  };
-
-  const stories = document.querySelector('#stories');
-  const heading = document.querySelector('#heading');
-  const filters = document.querySelector('.filters');
-  const count = document.querySelector('.count');
-  const status = document.querySelector('#status');
-  const dateFormat = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-  const actionLabels = {
-    liked: ['J’aime', 'Aimé'],
-    saved: ['Enregistrer', 'Enregistré'],
-  };
-  function persist() {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify({
-        role: state.role, liked: [...state.liked], saved: [...state.saved],
-      }));
-      return true;
-    } catch { return false; }
-  }
-  function setAction(button, action, active) {
-    button.setAttribute('aria-pressed', active);
-    button.querySelector('span').textContent = actionLabels[action][Number(active)];
-  }
-  function actionButton(id, action, symbol) {
-    return `<button class="action" type="button" data-action="${action}" data-id="${id}">
-      ${icon(symbol)}<span></span></button>`;
-  }
-  function card(raw) {
-    const article = { ...raw };
-    for (const key of ['title','summary','CEO','DSI','publisher']) article[key] = escapeText(raw[key]).replaceAll('"', '&quot;');
-    article.url = escapeText(raw.url).replaceAll('"', '&quot;');
-    const offsets = [-54, -36, -18, 0, 18, 36, 54, 72];
-    const feature = raw === articles[0] && state.page === 'feed' && state.topic === 'all'
-      ? `<div class="feature" aria-hidden="true">${offsets.map((offset) => `<span style="--offset:${offset}px"></span>`).join('')}</div>` : '';
-    return `<article class="card" aria-labelledby="title-${article.id}">
-      ${feature}
-      <div class="content">
-        <div class="meta"><span class="category" data-topic="${article.topic}">${topics[article.topic]}</span>
-          <span>${article.publisher}</span><span aria-hidden="true">·</span>
-          <time datetime="${article.date}">${dateFormat.format(new Date(article.date))}</time>
-          ${article.generated ? (article.reviewed ? "<span>· IA relue</span>" : "<span>· IA à vérifier</span>") : ""}
-        </div>
-        <h2 id="title-${article.id}">${article.title}</h2>
-        <p class="summary">${article.summary}</p>
-        <div class="impact"><strong>Impact possible · ${state.role}</strong><p>${article[state.role]}</p></div>
-        <div class="actions">
-          ${actionButton(article.id, 'liked', 'heart')}
-          ${actionButton(article.id, 'saved', 'bookmark')}
-          <a class="action source" href="${article.url}" target="_blank" rel="noopener noreferrer"
-             aria-label="Lire la source de l’article chez ${article.publisher} (nouvel onglet)">Source ${icon('arrow')}</a>
-        </div>
-      </div>
-    </article>`;
-  }
-  function updateCount() {
-    document.querySelector('#saved-total').textContent = state.saved.size;
-    document.querySelector('#current-role').textContent = state.role;
-    count.textContent = state.saved.size;
-    count.hidden = state.saved.size === 0;
-  }
-  function render() {
-    const pending = articles.filter(article => article.generated && !article.reviewed);
-    reviewFilter.hidden = !pending.length;
-    reviewFilter.textContent = 'À relire (' + pending.length + ')';
-    if (!pending.length && state.topic === 'pending') state.topic = 'all';
-    const savedPage = state.page === 'saved';
-    const visible = articles.filter((article) => {
-      if (savedPage) return state.saved.has(article.id);
-      if (state.topic === 'pending') return article.generated && !article.reviewed;
-      if (article.generated && !article.reviewed) return false;
-      return state.topic === 'all' || article.topic === state.topic
-        || (state.topic === 'ai' && article.topic === 'models');
-    });
-    const stamp = document.querySelector('.date');
-    stamp.hidden = !visible.length;
-    if (visible.length) {
-      stamp.dateTime = visible[0].date;
-      stamp.textContent = 'Dernière actu · ' + new Date(stamp.dateTime).toLocaleDateString('fr-FR', {timeZone:'UTC',dateStyle:'long'});
-    }
-    heading.textContent = savedPage ? 'Enregistrés' : 'Le fil tech.';
-    filters.hidden = savedPage;
-    document.querySelector('.channels').hidden = savedPage || state.topic !== 'models';
-    document.querySelectorAll('button[data-role]').forEach((button) => {
-      button.setAttribute('aria-pressed', button.dataset.role === state.role);
-    });
-    document.querySelectorAll('button[data-topic]').forEach((button) => {
-      button.setAttribute('aria-pressed', button.dataset.topic === state.topic);
-    });
-    document.querySelectorAll('button[data-page]').forEach((button) => {
-      if (button.dataset.page === state.page) button.setAttribute('aria-current', 'page');
-      else button.removeAttribute('aria-current');
-    });
-    stories.innerHTML = visible.length ? visible.map(card).join('')
-      : '<p class="empty">Touchez « Enregistrer » sur une actu pour la retrouver ici.</p>';
-    stories.querySelectorAll('button[data-action]').forEach((button) => {
-      const { action, id } = button.dataset;
-      setAction(button, action, state[action].has(id));
-    });
-    updateCount();
-  }
-  let syncAccount;
-  const profileButton = document.querySelector('#profile');
-  const profileMenu = document.querySelector('#account');
-  const preferences = document.querySelector('#preferences');
-  const togglePreferences = document.querySelector('#toggle-preferences');
-  profileButton.addEventListener('click', () => {
-    profileButton.setAttribute('aria-expanded', 'true');
-    profileMenu.showModal();
-  });
-  document.querySelector('#close-profile').onclick = () => profileMenu.close();
-  profileMenu.addEventListener('click', event => {
-    if (event.target !== profileMenu) return;
-    const rect = profileMenu.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right ||
-        event.clientY < rect.top || event.clientY > rect.bottom) profileMenu.close();
-  });
-  profileMenu.addEventListener('close', () => {
-    profileButton.setAttribute('aria-expanded', 'false');
-    preferences.hidden = true;
-    togglePreferences.setAttribute('aria-expanded', 'false');
-    document.querySelector('#login').hidden = true;
-    document.querySelector('#login').reset();
-    document.querySelector('#account-message').textContent = '';
-  });
-  togglePreferences.onclick = () => {
-    preferences.hidden = !preferences.hidden;
-    togglePreferences.setAttribute('aria-expanded', String(!preferences.hidden));
-  };
-  document.addEventListener('click', async (event) => {
-    const button = event.target.closest('button');
-    if (!button) return;
-    const { role, topic, page, action, id } = button.dataset;
-    if (syncAccount && (role || action)) {
-      await syncAccount({ role, action, id });
-      return;
-    }
-    if (role) {
-      state.role = role;
-      persist();
-      render();
-      status.textContent = `Angle ${role} affiché.`;
-    } else if (topic) {
-      state.topic = topic;
-      render();
-    } else if (page) {
-      if (profileMenu.open) profileMenu.close();
-      state.page = page;
-      render();
-      window.scrollTo(0, 0);
-      heading.focus();
-    } else if (action) {
-      const active = !state[action].has(id);
-      if (active) state[action].add(id);
-      else state[action].delete(id);
-      const persisted = persist();
-      setAction(button, action, active);
-      updateCount();
-      if (action === 'saved' && state.page === 'saved' && !active) {
-        const nextButton = button.closest('article').nextElementSibling?.querySelector('[data-action="saved"]')
-          ?? button.closest('article').previousElementSibling?.querySelector('[data-action="saved"]');
-        const nextId = nextButton?.dataset.id;
-        render();
-        const nextFocus = nextId && stories.querySelector(`[data-action="saved"][data-id="${nextId}"]`);
-        (nextFocus || heading).focus();
-      }
-      const message = active ? actionLabels[action][1]
-        : (action === 'saved' ? 'Retiré des favoris' : 'Mention J’aime retirée');
-      status.textContent = persisted ? message : `${message} pour cette session.`;
-    }
-  });
-  render();
-</script>
+  <dialog class="sheet" id="options" aria-labelledby="options-title">
+    <div class="sheet-head">
+      <h2 id="options-title">Cette actualité</h2>
+      <button class="icon-button" data-close aria-label="Fermer" autofocus data-icon="close"></button>
+    </div>
+    <p id="origin"></p>
+    <a class="sheet-row" id="original" rel="noopener noreferrer" target="_blank"><span data-icon="external"></span>Lire la source</a>
+    <button class="sheet-row" id="copy"><span data-icon="link"></span>Copier le lien</button>
+    <input id="copy-url" aria-label="Lien à copier" readonly hidden>
+    <p id="copy-status" role="status"></p>
+  </dialog>
+  <div class="toast" id="status" role="status"></div>
+  <script src="feed.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

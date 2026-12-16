@@ -1,4 +1,4 @@
--- Run as postgres in a test database after both migrations.
+-- Run as postgres in a test database after the three migrations.
 begin;
 insert into auth.users (id) values
   ('00000000-0000-4000-8000-000000000001'),
@@ -30,6 +30,7 @@ begin
   assert (select count(*) from public.bookmarks) = 1;
   assert (select count(*) from public.likes) = 1;
   assert not has_column_privilege('public.ai_analysis', 'reviewed', 'update');
+  assert not has_column_privilege('public.ai_analysis', 'ai_checked', 'update');
   assert not has_column_privilege('public.likes', 'user_id', 'insert');
   assert not has_column_privilege('public.bookmarks', 'user_id', 'insert');
 end $$;
@@ -48,6 +49,11 @@ begin
 end $$;
 insert into public.likes (article_id) values ('signal-test');
 reset role;
+update public.ai_analysis set ai_checked = true where article_id = 'signal-test';
+do $$
+begin
+  assert exists (select from public.signal_feed where id = 'signal-test' and not pending and not reviewed);
+end $$;
 delete from auth.users where id = '00000000-0000-4000-8000-000000000001';
 do $$
 begin
