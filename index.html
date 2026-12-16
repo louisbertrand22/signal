@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#122b24">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -26,6 +26,11 @@
     font: 16px/1.5 system-ui, sans-serif;
   }
   * { box-sizing: border-box; }
+  html, body, .filters, #account {
+    scrollbar-width: none;
+    touch-action: pan-x pan-y;
+  }
+  ::-webkit-scrollbar { display: none; width: 0; height: 0; }
   body { margin: 0; background: var(--paper); color: var(--ink); padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
   button, a { -webkit-tap-highlight-color: transparent; }
   button { font: inherit; color: inherit; cursor: pointer; }
@@ -53,7 +58,7 @@
   .filters[hidden] { display: none; }
   .filters button { min-height: 42px; border-radius: 25px; background: var(--white); border: 1px solid var(--line); padding: 0 11px; font-size: .77rem; font-weight: 670; }
   .filters button[aria-pressed="true"] { background: var(--deep); border-color: var(--deep); color: var(--white); }
-  .filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 3px 16px; scrollbar-width: thin; }
+  .filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 3px 16px; }
   .filters button { flex: none; }
   .category[data-topic="models"] { background: #ede7ff; color: #543c86; }
   .channels { margin: -4px 0 16px; font-size: .83rem; }
@@ -217,6 +222,12 @@
 </nav>
 <script src="feed.js"></script>
 <script>
+  // Safari can override the viewport zoom limits for multi-touch gestures.
+  document.addEventListener('gesturestart', event => event.preventDefault(), { passive: false });
+  document.addEventListener('touchmove', event => {
+    if (event.touches.length > 1) event.preventDefault();
+  }, { passive: false });
+
   const icons = {
     person: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/>',
     settings: '<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
