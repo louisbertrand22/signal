@@ -1,6 +1,6 @@
 # Activer Supabase pour Signal
 
-Utiliser un projet Supabase dédié à Signal. Les deux parties fonctionnent actuellement avec le fichier local tant que leurs variables respectives sont absentes. Pour activer la base, utiliser le même projet Supabase des deux côtés.
+Les deux migrations initiales ont été appliquées au projet Signal le 16 décembre 2026 et les 15 premières cartes ont été importées. Utiliser le même projet Supabase pour Vercel et pour le collecteur. Le premier lancement connecté du collecteur effectue un rattrapage des nouvelles cartes de `feed.js` en préservant les fiches déjà en base.
 
 ## 1. Collecteur et initialisation automatique
 
