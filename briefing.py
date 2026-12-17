@@ -19,6 +19,7 @@ IMAGES = {
     "arstechnica.com": ("cdn.arstechnica.net/wp-content/uploads/",),
     "www.anthropic.com": ("assets.claude.com/",),
     "aws.amazon.com": ("aws.amazon.com/", "d1.awsstatic.com/"),
+    "www.lesnumeriques.com": ("cdn.lesnumeriques.com/optim/news/",),
     "therecord.media": ("cms.therecord.media/uploads/",),
     "spacenews.com": ("i0.wp.com/spacenews.com/wp-content/", "spacenews.com/wp-content/"),
     "www.apple.com": ("www.apple.com/newsroom/images/",),

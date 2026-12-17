@@ -166,10 +166,10 @@ def prepare_collection(url, cards, feeds, preview, since):
             """).fetchone()
             if first_run:
                 print("Cartes locales importées :", insert_cards(conn, cards))
-            backfill_coverage(conn)
             linked = [(row["id"], ref) for row in archive for ref in row.get("related", [])]
             add_references(conn, linked)
             remember_duplicates(conn, [(ref["url"].rstrip("/"), article_id) for article_id, ref in linked])
+            backfill_coverage(conn)
         active = dict(conn.execute("select publisher, feed_url from public.sources where enabled").fetchall())
         known = {row[0] for row in conn.execute("select rtrim(url, '/') from public.articles")}
         if conn.execute("select to_regclass('public.article_duplicates') is not null").fetchone()[0]:
@@ -207,8 +207,22 @@ def backfill_source_titles(url, titles):
 
 def backfill_coverage(conn):
     # Keep every saved ID and permalink when merging pre-existing coverage.
-    for ids in (["b56d6877563cbbc3d76b", "6aa745407325e8c679d1", "65243fa546e0dd39e442"],
-                ["db0dc8bb8f4891559202", "37b5fc12c111a42cd9c1"]):
+    groups = [
+        ["b56d6877563cbbc3d76b", "6aa745407325e8c679d1", "65243fa546e0dd39e442"],
+        ["db0dc8bb8f4891559202", "37b5fc12c111a42cd9c1"],
+        ["6cb439645477d8e78a43", "dd696fedf8d0b9c2bd26"],
+        ["858d9cb0c7851352832f", "3c21eefd68205009f49c", "c2b4a23540776c4389eb"],
+    ]
+    # A previous cycle can have published a link just before it was identified
+    # as a secondary source. Resolve those collisions without deleting a card.
+    groups.extend([parent, child] for parent, child in conn.execute("""
+        select d.article_id, a.id from public.article_duplicates d
+        join public.articles a on rtrim(a.url, '/') = d.source_url
+        join public.ai_analysis s on s.article_id = a.id
+        join public.ai_analysis p on p.article_id = d.article_id
+        where s.grouped_into is null and p.grouped_into is null and a.id <> d.article_id
+    """))
+    for ids in groups:
         rows = conn.execute("""
             select id,publisher,url,date,published_at,title,coverage from public.signal_feed where id = any(%s)
         """, (ids,)).fetchall()
@@ -262,6 +276,7 @@ def publish(url, cards, duplicates, additions=()):
         count = insert_cards(conn, cards, model="Qwen3-1.7B-Q8_0")
         add_references(conn, additions)
         remember_duplicates(conn, duplicates)
+        backfill_coverage(conn)
     print("Nouvelles cartes enregistrées dans Supabase :", count)
 
 

@@ -90,6 +90,15 @@ class EditorialTest(unittest.TestCase):
         with patch("collect.ask", return_value={"decision": "1"}):
             self.assertEqual(collect.check_duplicate(item, [other]), (None, False))
 
+    def test_recognize_a_repeat_from_another_cycle(self):
+        item = dict(self.apple, publisher="TechCrunch", headline="Google launches Titanium for cybersecurity")
+        prior = dict(id="old", title="Google unveils Titanium cybersecurity agent", publisher="CNBC Technology",
+                     summary="Google presents its new product.", date="2026-12-16")
+        with patch("collect.ask", return_value={"decision": "distinct"}):
+            self.assertEqual(collect.check_duplicate(item, [prior]), ("old", False))
+            self.assertEqual(collect.check_duplicate(dict(item, headline="Google launches Titanium beta"), [prior]),
+                             (None, False))
+
     def test_only_distinct_media_and_concordant_reports(self):
         a = dict(self.apple, publisher="WIRED")
         b = dict(self.apple, publisher="Ars Technica", url="https://arstechnica.com/test")

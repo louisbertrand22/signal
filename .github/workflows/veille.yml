@@ -59,6 +59,8 @@ jobs:
           NODE
 
   collect:
+    env:
+      ARCHIVES_ONLY: ${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, '[archives]') }}
     needs: slot
     if: needs.slot.outputs.collect == 'true'
     runs-on: ubuntu-24.04
@@ -86,14 +88,20 @@ jobs:
           fi
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests
-      - run: python collect.py
+      - name: Synchroniser les dossiers
+        run: |
+          if [ "$ARCHIVES_ONLY" = "true" ]; then
+            python collect.py --archives-only
+          else
+            python collect.py
+          fi
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
       - name: Enregistrer la réussite du créneau
-        if: needs.slot.outputs.record == 'true'
+        if: needs.slot.outputs.record == 'true' && env.ARCHIVES_ONLY != 'true'
         run: printf 'success\n' > "$RUNNER_TEMP/signal-collection.txt"
       - uses: actions/upload-artifact@v4
-        if: needs.slot.outputs.record == 'true'
+        if: needs.slot.outputs.record == 'true' && env.ARCHIVES_ONLY != 'true'
         with:
           name: ${{ needs.slot.outputs.marker }}
           path: ${{ runner.temp }}/signal-collection.txt

@@ -91,7 +91,7 @@ function safeLink(value) {
 }
 
 const imageHosts = new Set([
-  'cms.therecord.media', 'i0.wp.com', 'spacenews.com',
+  'cdn.lesnumeriques.com', 'cms.therecord.media', 'i0.wp.com', 'spacenews.com',
   'img.frandroid.com', 'img.numerama.com', 'yqintl.alicdn.com',
   'assets.bwbx.io', 'assets.claude.com', 'assets.new.siemens.com', 'aws.amazon.com',
   'blog.cloudflare.com', 'blogs.nvidia.com', 'cdn.arstechnica.net', 'cdn.vox-cdn.com',

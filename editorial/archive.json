@@ -1284,5 +1284,318 @@
       "critique": "Les résultats présentés par le fournisseur sont à reproduire, car accélérer la recherche peut réduire la pertinence de certaines réponses.",
       "messages": "Comparer les moteurs à qualité de résultat constante avant de migrer."
     }
+  },
+  {
+    "id": "0cc27810228e20feb4ff",
+    "url": "https://www.lesnumeriques.com/voiture/volkswagen-veut-utiliser-une-technologie-chinoise-dans-ses-voitures-commercialisees-en-europe-son-adoption-a-grande-echelle-pourrait-lui-faire-economiser-jusqu-a-5-milliards-d-euros-n269754.html",
+    "image_url": "https://cdn.lesnumeriques.com/optim/news/26/269754/ddda691c-volkswagen-veut-utiliser-une-technologie-chinoise-dans-ses-voitures-commercialisees-en-europe-son-adoption-a-grande-echelle-pourrait-lui-faire-economiser-jusqu-a-5-milliards-d-euros__1200_678__850-1311-6894-4484.webp",
+    "company": "Volkswagen",
+    "sector": "chips",
+    "fields": {
+      "titre": "Volkswagen envisagerait d’adapter à l’Europe une architecture développée avec Xpeng",
+      "faits": "Selon Les Numériques, Volkswagen étudierait une adaptation de son architecture électronique chinoise pour certains véhicules européens. Les économies évoquées restent une projection.",
+      "objectifs": "Réduire les coûts de conception en partageant davantage de composants entre marchés.",
+      "technologie": "L’architecture électronique organise les échanges entre calculateurs, capteurs et logiciels embarqués.",
+      "valeur": "Une base commune pourrait limiter les développements redondants pour les constructeurs et équipementiers.",
+      "si": "Recenser les interfaces à adapter et vérifier la compatibilité des mises à jour logicielles entre versions régionales.",
+      "metiers": "Le partage de composants pourrait modifier la répartition des achats entre fournisseurs européens et chinois.",
+      "strategie": "La pression sur les coûts rend attractive la réutilisation de développements réalisés pour la Chine.",
+      "critique": "La mutualisation promet des économies mais les adaptations réglementaires et industrielles pourraient en limiter l’ampleur.",
+      "messages": "Attendre une confirmation du constructeur et le coût complet de l’adaptation avant de retenir un gain.",
+      "nature": "Projet non confirmé"
+    }
+  },
+  {
+    "id": "190a24447bcffdce5c03",
+    "url": "https://arxiv.org/abs/2612.26529",
+    "image_url": null,
+    "company": "Research",
+    "sector": "cyber",
+    "fields": {
+      "titre": "Une revue questionne la fiabilité des classements de sécurité des agents IA",
+      "faits": "Une prépublication sur arXiv relève un faible accord entre les classements de sécurité d’agents produits par différents tests.",
+      "objectifs": "Expliquer pourquoi un bon classement dans un test se transpose mal à un autre contexte.",
+      "technologie": "Les auteurs comparent les rangs attribués aux systèmes. Une succession de décisions peut présenter des risques absents d’une tâche courte.",
+      "valeur": "Les acheteurs peuvent mieux cibler les essais qui reproduisent leurs propres processus.",
+      "si": "Rejouer les parcours métier complets avec plusieurs niveaux de droits et vérifier les décisions de l’agent à chaque étape.",
+      "metiers": "Les appels d’offres pourraient accorder moins de poids à un classement unique et davantage aux essais sur site.",
+      "strategie": "Le déploiement d’agents sur des tâches longues rend la pertinence des tests plus importante.",
+      "critique": "La comparaison met en lumière une limite des classements. Une prépublication doit encore être examinée de façon critique.",
+      "messages": "Demander des preuves sur les parcours réellement délégués avant d’ouvrir les accès.",
+      "entreprise": "La publication concerne les équipes qui évaluent les agents plutôt qu’une seule entreprise. Les auteurs recensent plus d’une centaine de tests revendiquant une mesure de la sécurité des agents."
+    }
+  },
+  {
+    "id": "2385353e2e92f2b18027",
+    "url": "https://www.alibabacloud.com/blog/alibabas-qoder-named-a-leader-in-forrester-ai-coding-report-earning-top-scores-in-11-criteria_603910",
+    "image_url": "https://yqintl.alicdn.com/bfe46cdbb280a4cfa6454beb76a102c2f534e4ef.png",
+    "company": "Alibaba Cloud",
+    "sector": "dev",
+    "fields": {
+      "titre": "Alibaba met en avant le classement de Qoder dans une étude Forrester",
+      "faits": "Alibaba Cloud rapporte que Qoder figure parmi les leaders de l’évaluation Forrester des plateformes de développement par agents au quatrième trimestre 2026.",
+      "objectifs": "Faire entrer Qoder dans les sélections d’outils des grandes équipes de développement.",
+      "technologie": "Un agent de programmation exploite le contexte du dépôt pour proposer des changements et peut s’appuyer sur les outils de test.",
+      "valeur": "Une entreprise peut utiliser l’étude pour sélectionner les produits à tester avec ses intégrateurs.",
+      "si": "Comparer la qualité des changements et les accès nécessaires sur un même dépôt de test.",
+      "metiers": "Les équipes achats pourraient évaluer la capacité à traiter une tâche entière au-delà de la simple suggestion de code.",
+      "strategie": "Alibaba cherche à se différencier auprès des entreprises qui industrialisent l’usage des assistants.",
+      "critique": "Le classement apporte un repère mais l’éditeur relaie sa propre performance. Les priorités de l’étude peuvent différer de celles du client.",
+      "messages": "Consulter la méthode de classement et comparer les résultats sur ses propres projets."
+    }
+  },
+  {
+    "id": "430b3490341a01c7ef70",
+    "url": "https://www.cnbc.com/2026/12/17/nyc-delivery-protection-act-amazon-delivery.html",
+    "image_url": "https://image.cnbcfm.com/api/v1/image/108372781-1791226106524-gettyimages-2217045008-cha_0008-enhanced-nr.jpeg?v=1791226134&w=1920&h=1080",
+    "company": "Amazon",
+    "sector": "delivery",
+    "fields": {
+      "titre": "New York prépare un vote sur l’organisation des livraisons contestée par Amazon",
+      "faits": "CNBC décrit le débat sur le Delivery Protection Act avant le vote du conseil municipal. Amazon s’oppose au projet qui vise les relations entre entrepôts et prestataires de livraison.",
+      "objectifs": "Les promoteurs veulent modifier l’encadrement de la livraison sous-traitée. Amazon défend son organisation actuelle.",
+      "technologie": "Les logiciels d’expédition répartissent les tournées entre prestataires et associent les colis à des preuves de livraison.",
+      "valeur": "Une meilleure traçabilité pourrait faciliter la résolution des litiges entre plateformes, prestataires et destinataires.",
+      "si": "Vérifier la capacité à identifier l’opérateur responsable de chaque tournée et à isoler les règles locales.",
+      "metiers": "Les contrats de livraison et les prix facturés aux clients pourraient évoluer si le cadre change.",
+      "strategie": "Le débat touche au modèle de sous-traitance sur lequel Amazon s’appuie pour livrer rapidement en zone dense.",
+      "critique": "Un encadrement plus précis peut clarifier les responsabilités mais augmenter les coûts. Les conséquences avancées par Amazon restent des scénarios.",
+      "messages": "Suivre le texte adopté et son calendrier avant de modifier les tarifs."
+    }
+  },
+  {
+    "id": "dd696fedf8d0b9c2bd26",
+    "url": "https://therecord.media/google-ai-overview-ftc",
+    "image_url": "https://cms.therecord.media/uploads/Google_b542600df9.jpg",
+    "company": "Google",
+    "sector": "ai",
+    "fields": {
+      "titre": "Google conclut un accord avec la FTC sur la recherche intégrant l’IA à l’école",
+      "faits": "The Record rapporte que Google accepte de payer un milliard de dollars et de laisser aux écoles la possibilité de ne pas utiliser la recherche intégrant l’IA.",
+      "objectifs": "Répondre aux préoccupations sur les comptes scolaires et les données des mineurs.",
+      "technologie": "Des réglages de compte déterminent si les résultats incluent des réponses générées par un modèle.",
+      "valeur": "Les établissements pourraient mieux adapter la recherche à leurs politiques éducatives.",
+      "si": "Vérifier la désactivation sur les comptes administrés et les appareils partagés.",
+      "metiers": "Les appels d’offres scolaires pourraient exiger des options de désactivation documentées.",
+      "strategie": "Les conditions d’accès en milieu scolaire pèsent sur l’adoption des outils de Google.",
+      "critique": "Le choix est élargi mais son effet dépend des paramètres effectivement disponibles pour chaque compte.",
+      "messages": "Contrôler le parcours complet depuis un compte élève."
+    }
+  },
+  {
+    "id": "f8534d67c10bfa4cea08",
+    "url": "https://pr.tsmc.com/english/news/3364",
+    "image_url": null,
+    "company": "TSMC",
+    "sector": "chips",
+    "fields": {
+      "titre": "TSMC annonce un projet d’usine au Texas",
+      "faits": "TSMC annonce son intention de construire et exploiter une usine de semi-conducteurs dans le comté de Brazos au Texas.",
+      "objectifs": "Étendre les capacités de fabrication aux États-Unis.",
+      "technologie": "Une usine de fabrication de puces transforme les plans des clients en circuits sur des plaques de silicium.",
+      "valeur": "Les clients pourraient disposer d’une implantation supplémentaire pour leurs composants.",
+      "si": "Suivre les dates de qualification par composant avant de modifier les prévisions.",
+      "metiers": "Les achats pourraient répartir les commandes entre plusieurs sites après qualification.",
+      "strategie": "Ce projet rapprocherait TSMC de clients américains et diversifierait ses implantations.",
+      "critique": "L’investissement soutient une capacité future mais les volumes disponibles restent à confirmer.",
+      "messages": "Distinguer le projet de construction des engagements de livraison."
+    }
+  },
+  {
+    "id": "1ae7c28e0d071987734a",
+    "url": "https://www.theinformation.com/briefings/databricks-valued-236-billion-passes-8-billion-revenue-pace",
+    "image_url": null,
+    "company": "Databricks",
+    "sector": "cloud",
+    "fields": {
+      "titre": "Databricks annonce une levée de quatre milliards de dollars",
+      "faits": "Selon The Information, Databricks a levé quatre milliards de dollars pour une valorisation de 236 milliards après investissement. L’opération réduit la pression pour entrer en Bourse.",
+      "objectifs": "Financer la croissance de l’entreprise tout en conservant une marge de choix sur son calendrier boursier.",
+      "technologie": "La plateforme regroupe stockage, organisation et analyse des données d’entreprise.",
+      "valeur": "Les clients pourraient bénéficier d’investissements supplémentaires dans les produits et les intégrations.",
+      "si": "Vérifier les conditions de réversibilité des données et la portabilité des traitements avant de prolonger les contrats.",
+      "metiers": "Les acheteurs de plateformes de données pourraient réexaminer leurs engagements de long terme.",
+      "strategie": "Un financement privé important peut donner à Databricks davantage de temps pour développer ses offres d’IA.",
+      "critique": "Les fonds renforcent les moyens disponibles mais la valorisation ne démontre ni rentabilité ni baisse des tarifs pour les clients.",
+      "messages": "Fonder le choix de plateforme sur les coûts d’exploitation et la feuille de route contractuelle.",
+      "entreprise": "Databricks développe une plateforme de traitement et d’analyse des données pour les entreprises. La valorisation rapportée de 236 milliards de dollars inclut les fonds nouvellement investis.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "23c29174a55229308de7",
+    "url": "https://www.apple.com/newsroom/2026/12/apple-home-collection-available-starting-today/",
+    "image_url": "https://www.apple.com/newsroom/images/2026/12/apple-home-collection-available-starting-today/tile/Apple-Home-Collection-LG-accessories-lp.jpg.og.jpg?202612171459",
+    "company": "Apple",
+    "sector": "mobile",
+    "fields": {
+      "titre": "Apple ouvre les ventes de premiers accessoires Home Collection",
+      "faits": "Apple annonce la disponibilité d’une sélection d’accessoires développés avec LG Electronics et Schneider Electric.",
+      "objectifs": "Développer une gamme cohérente d’équipements connectés avec ses partenaires industriels.",
+      "technologie": "Les accessoires communiquent avec les systèmes de pilotage du bâtiment pour recevoir des commandes et remonter leur état.",
+      "valeur": "Les utilisateurs pourraient simplifier le pilotage des équipements compatibles et les installateurs standardiser certaines configurations.",
+      "si": "Contrôler les compatibilités, le cloisonnement réseau et la durée de support de chaque référence.",
+      "metiers": "Les installateurs pourraient proposer des prestations de configuration et de maintenance communes à plusieurs marques.",
+      "strategie": "Apple cherche à étendre son écosystème logiciel aux équipements installés dans les bâtiments.",
+      "critique": "L’intégration peut faciliter l’usage mais les compatibilités et les conditions de maintenance varient selon les accessoires.",
+      "messages": "Vérifier chaque référence avant de standardiser les achats."
+    }
+  },
+  {
+    "id": "3c21eefd68205009f49c",
+    "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/",
+    "image_url": "https://techcrunch.com/wp-content/uploads/2026/06/gemini-app-GettyImages-2276204472.jpg?w=1024",
+    "company": "Google",
+    "sector": "cyber",
+    "fields": {
+      "titre": "Google présente Titanium pour l’analyse de cybersécurité",
+      "faits": "TechCrunch rapporte le lancement de Titanium. Google met en avant l’utilisation du modèle dans des travaux de recherche en sécurité.",
+      "objectifs": "Aider les équipes à examiner les risques logiciels.",
+      "technologie": "Le modèle traite des informations techniques et assiste les analystes dans leurs revues.",
+      "valeur": "Les équipes pourraient traiter plus rapidement certains dossiers techniques.",
+      "si": "Limiter les données partagées et confronter les résultats aux outils de supervision existants.",
+      "metiers": "Les équipes sécurité pourraient consacrer davantage de temps à la validation des alertes.",
+      "strategie": "Google étend sa famille Gemini à des tâches spécialisées de sécurité.",
+      "critique": "Les exemples de l’éditeur illustrent des possibilités mais la performance moyenne reste à établir.",
+      "messages": "Exiger une évaluation indépendante avant de confier des décisions sensibles au modèle."
+    }
+  },
+  {
+    "id": "43b0ac47f07d228555ac",
+    "url": "https://www.alibabacloud.com/blog/alibaba-unveils-happyoyster-1-5-world-model-and-qwen-audio-3-1-live-voice-model_603892",
+    "image_url": "https://yqintl.alicdn.com/dfb494eb95f1e524c7362a4d56b9a73ad551f202.jpeg",
+    "company": "Alibaba Cloud",
+    "sector": "ai",
+    "fields": {
+      "titre": "Alibaba dévoile HappyOyster 1.5 et Qwen Audio 3.1 Live",
+      "faits": "Alibaba présente une évolution de son modèle de monde interactif et un modèle vocal pour les échanges en direct.",
+      "objectifs": "Permettre aux utilisateurs de guider une scène par écrit et de converser avec moins de pauses.",
+      "technologie": "HappyOyster traite des consignes textuelles pendant l’interaction. Qwen Audio traite les flux de parole au fil du dialogue.",
+      "valeur": "Des studios pourraient préparer des démonstrations interactives et des éditeurs adapter leurs interfaces vocales.",
+      "si": "Mesurer les délais de réponse et vérifier les droits sur les médias et les enregistrements.",
+      "metiers": "Les équipes de formation pourraient créer des simulations dont le déroulement change pendant la séance.",
+      "strategie": "Alibaba cherche à étendre ses modèles aux usages qui demandent des réponses immédiates.",
+      "critique": "Le contrôle en direct ouvre de nouveaux usages mais la stabilité et les coûts sous charge restent à tester.",
+      "messages": "Comparer séparément la cohérence des scènes et la qualité des échanges vocaux."
+    }
+  },
+  {
+    "id": "82c960500bae17b2a702",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+    "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-live-duplex-1-and-gemini-live-1-bundle.width-1300_xoCI79j.png",
+    "company": "Google",
+    "sector": "ai",
+    "fields": {
+      "titre": "Google dévoile Gemini Live 1 et Gemini Live Duplex 1",
+      "faits": "Google présente deux modèles de conversation audio et vidéo, dont une version capable d’écouter et de répondre simultanément.",
+      "objectifs": "Réduire les pauses et faciliter les interruptions dans les conversations avec un assistant.",
+      "technologie": "Le mode duplex maintient le traitement de l’entrée audio pendant la restitution de la réponse.",
+      "valeur": "Les services clients pourraient mieux gérer les interruptions et reformulations des appelants.",
+      "si": "Mesurer la latence et la reconnaissance de la parole lorsque plusieurs interlocuteurs parlent en même temps.",
+      "metiers": "Le centre de contact pourrait automatiser certaines demandes orales plus complexes.",
+      "strategie": "Google se positionne sur les interfaces vocales où la fluidité conditionne l’adoption.",
+      "critique": "Le dialogue paraît plus naturel mais une interruption mal comprise peut modifier la demande enregistrée.",
+      "messages": "Tester des conversations réelles avec hésitations et reprises avant de généraliser."
+    }
+  },
+  {
+    "id": "c0a2bc366fa1e4fb4196",
+    "url": "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/",
+    "image_url": "https://techcrunch.com/wp-content/uploads/2026/10/php-web-bug-padlock-2300746159.jpg?resize=1200,800",
+    "company": "Cyera",
+    "sector": "cyber",
+    "fields": {
+      "titre": "Cyera lève un milliard de dollars pour développer ses activités de cybersécurité",
+      "faits": "TechCrunch rapporte un financement d’un milliard de dollars pour Cyera, valorisée vingt milliards après l’opération.",
+      "objectifs": "Accroître les moyens de l’entreprise sur le marché du contrôle des agents.",
+      "technologie": "Les outils de Cyera permettent de suivre les actions des agents et de soumettre certaines décisions à approbation.",
+      "valeur": "Les clients peuvent centraliser des décisions sensibles prises dans plusieurs applications.",
+      "si": "Vérifier la couverture des agents tiers et le comportement de la plateforme en cas de panne du service d’approbation.",
+      "metiers": "La validation des opérations autonomes pourrait devenir une responsabilité partagée entre équipes métier et sécurité.",
+      "strategie": "La croissance des agents crée une demande pour des contrôles communs aux différentes applications.",
+      "critique": "La levée de fonds élargit les moyens de développement mais la valorisation ne mesure pas l’efficacité des contrôles.",
+      "messages": "Comparer la couverture réelle des actions à risque avant de retenir un fournisseur.",
+      "entreprise": "Cyera commercialise des logiciels de protection des données et de supervision des actions des agents. TechCrunch rapporte une valorisation de vingt milliards de dollars."
+    }
+  },
+  {
+    "id": "c2b4a23540776c4389eb",
+    "url": "https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html",
+    "image_url": "https://image.cnbcfm.com/api/v1/image/108369828-1790713419578-gettyimages-2297250675-AFP_C9Q83W9.jpeg?v=1793017658&w=1920&h=1080",
+    "company": "Google",
+    "sector": "cyber",
+    "fields": {
+      "titre": "Google réserve l’accès direct à Titanium à un groupe de partenaires",
+      "faits": "CNBC rapporte que Google prévoit de limiter l’accès direct au modèle et de proposer des fonctions à ses clients via sa filiale de cybersécurité.",
+      "objectifs": "Encadrer l’accès à un modèle spécialisé.",
+      "technologie": "Les utilisateurs peuvent recevoir des résultats via une application de sécurité sans accéder directement au modèle.",
+      "valeur": "Les partenaires sélectionnés peuvent tester les fonctions dans un environnement contrôlé.",
+      "si": "Vérifier le périmètre des fonctions accessibles via les contrats existants.",
+      "metiers": "La distribution pourrait renforcer le rôle des fournisseurs de sécurité intégrés.",
+      "strategie": "Google associe les capacités de Gemini à ses offres de protection cloud.",
+      "critique": "La diffusion contrôlée limite certains risques mais complique la comparaison indépendante du modèle.",
+      "messages": "Distinguer accès direct au modèle et disponibilité d’une fonction intégrée."
+    }
+  },
+  {
+    "id": "c493ceb3c8f92aa2d9bc",
+    "url": "https://techcrunch.com/2026/12/16/uc-berkeley-professor-launches-platform-to-help-academics-protect-and-publish-their-work-in-the-ai-age/",
+    "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/Valency-founder-Joshua-Bloom.jpg?resize=1200,916",
+    "company": "Valency",
+    "sector": "ai",
+    "fields": {
+      "titre": "Valency propose une plateforme de publication scientifique adaptée aux usages de l’IA",
+      "faits": "TechCrunch décrit le lancement de Valency par Joshua Bloom, professeur à Berkeley. La plateforme veut aider les chercheurs à publier leurs travaux tout en limitant les accès indésirables.",
+      "objectifs": "Concilier assistance à la rédaction et maîtrise de la diffusion des travaux.",
+      "technologie": "La plateforme organise le dépôt et la publication des contenus. La protection précise contre la collecte automatisée doit être vérifiée.",
+      "valeur": "Les laboratoires et coauteurs pourraient coordonner les versions et mieux contrôler le moment de diffusion.",
+      "si": "Vérifier les accès aux brouillons, la politique d’entraînement des modèles et les possibilités d’export.",
+      "metiers": "Les établissements pourraient revoir leurs pratiques de partage avant publication.",
+      "strategie": "La concurrence pour exploiter les travaux scientifiques augmente la valeur de la maîtrise des accès.",
+      "critique": "Un espace de travail partagé simplifie le suivi mais aucune promesse de confidentialité ne dispense d’un contrôle contractuel.",
+      "messages": "Tester le service avec des travaux déjà publics avant d’y confier des manuscrits sensibles.",
+      "entreprise": "Valency est une jeune entreprise créée par Joshua Bloom pour outiller la publication académique. Le nombre d’utilisateurs et les revenus ne sont pas précisés dans les éléments disponibles."
+    }
+  },
+  {
+    "id": "cf427f988965fe4f79ce",
+    "url": "https://techcrunch.com/2026/12/16/cognition-acquires-zellic-its-second-cyber-acquisition-in-as-many-months/",
+    "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/Screenshot-2026-12-16-at-12.38.12-PM.jpg?resize=1200,809",
+    "company": "Cognition",
+    "sector": "dev",
+    "fields": {
+      "titre": "Cognition rachète la société de sécurité Zellic",
+      "faits": "Selon TechCrunch, le créateur de Devin annonce une deuxième acquisition dans la cybersécurité en deux mois. Le rachat de Zellic inclut V12.",
+      "objectifs": "Renforcer les capacités de sécurité de ses outils de développement.",
+      "technologie": "Les contrôles de sécurité peuvent intervenir lors de la production et de la revue du code avant livraison.",
+      "valeur": "Les équipes pourraient mieux relier les alertes à la modification qui les a provoquées.",
+      "si": "Comparer les constats à ceux d’une revue indépendante sur les projets pilotes.",
+      "metiers": "Les entreprises pourraient acheter ensemble l’assistance au développement et une partie des contrôles.",
+      "strategie": "Cognition élargit son offre à mesure que le volume de code généré augmente les besoins de vérification.",
+      "critique": "Un outil intégré raccourcit le parcours de revue mais une même suite peut présenter des angles morts communs.",
+      "messages": "Conserver une validation indépendante pour les changements critiques.",
+      "entreprise": "Cognition développe l’agent de programmation Devin. Zellic est spécialisée dans la sécurité, notamment des projets liés aux cryptomonnaies. Le prix de la transaction reste inconnu."
+    }
+  },
+  {
+    "id": "f84e85a74b183b0497cb",
+    "url": "https://www.cnbc.com/2026/12/16/ai-bill-of-rights-hakeem-jeffries.html",
+    "image_url": "https://image.cnbcfm.com/api/v1/image/108554433-17950251292026-11-18t173113z_1495664332_rc2gqoaucb06_rtrmadp_0_usa-congress-democrats.jpeg?v=1795026680&w=1920&h=1080",
+    "company": "US",
+    "sector": "ai",
+    "fields": {
+      "titre": "Hakeem Jeffries présente les priorités démocrates sur l’encadrement de l’IA",
+      "faits": "CNBC rapporte la publication d’un cadre de priorités par les démocrates de la Chambre des représentants. Le texte ne fixe pas de nouvelles obligations en vigueur.",
+      "objectifs": "Orienter les prochains travaux du Congrès américain sur l’IA.",
+      "technologie": "Le sujet porte sur la gouvernance des systèmes d’IA et les décisions qu’ils assistent. Aucun nouveau modèle technique n’est annoncé.",
+      "valeur": "Les entreprises et prestataires peuvent anticiper les sujets de discussion avec les donneurs d’ordre.",
+      "si": "Tenir un inventaire des usages et identifier les responsables des décisions sensibles.",
+      "metiers": "Les achats et les équipes de conformité pourraient renforcer leurs demandes de documentation aux fournisseurs.",
+      "strategie": "La publication vise à préparer les débats de la prochaine session du Congrès.",
+      "critique": "Un cadre public aide à anticiper les discussions mais les propositions peuvent changer avant tout vote.",
+      "messages": "Suivre les projets de loi concrets avant de transformer ces priorités en contraintes opérationnelles.",
+      "entreprise": "Le texte émane d’une commission démocrate mise en place en 2025. Il concerne les entreprises qui développent ou utilisent des systèmes d’IA aux États-Unis.",
+      "nature": "Proposition politique"
+    }
   }
 ]

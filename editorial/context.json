@@ -111,6 +111,14 @@
     "Tesla": [
       "Tesla fabrique des véhicules électriques et développe des services de mobilité autonome. Le constructeur a livré plus de 1,63 million de véhicules en 2025, toutes catégories confondues.",
       "https://ir.tesla.com/press-release/tesla-fourth-quarter-2025-production-deliveries-deployments"
+    ],
+    "Volkswagen": [
+      "Volkswagen conçoit et commercialise des véhicules sous plusieurs marques. Le groupe a livré environ 8,68 millions de voitures particulières et véhicules utilitaires légers en 2025.",
+      "https://annualreport2025.volkswagen-group.com/group-management-report/business-development/deliveries.html"
+    ],
+    "Amazon": [
+      "Amazon opère une place de marché, des services logistiques et des infrastructures cloud. Son chiffre d’affaires consolidé en 2025 atteignait 716,9 milliards de dollars.",
+      "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/"
     ]
   },
   "sectors": {
@@ -191,6 +199,12 @@
       "https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/autonomous-vehicle-programs/autonomous-vehicle-program-permits-issued",
       "Les autorisations détaillées par le régulateur californien distinguent depuis plusieurs années les essais, les pilotes de transport et le déploiement commercial. La demande actuelle de Tesla se situe encore au stade des essais.",
       "https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/autonomous-vehicle-programs/autonomous-vehicle-program-permits-issued"
+    ],
+    "delivery": [
+      "USPS a traité environ 6,84 milliards d’envois dans la catégorie colis et expéditions en 2025. Les distributeurs arbitrent entre leur propre réseau, les sous-traitants de proximité et les transporteurs comme USPS, UPS ou FedEx.",
+      "https://about.usps.com/newsroom/national-releases/2025/1114-usps-reports-fiscal-year-2025-results.pdf#page=2",
+      "Chez USPS, ce volume est passé de 7,25 milliards en 2024 à 6,84 milliards en 2025. Le débat de 2026 à New York porte sur les conditions de sous-traitance dans le dernier kilomètre.",
+      "https://about.usps.com/newsroom/national-releases/2025/1114-usps-reports-fiscal-year-2025-results.pdf#page=2"
     ]
   }
 }

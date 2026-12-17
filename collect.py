@@ -248,8 +248,16 @@ def check_duplicate(article, recent):
     }
     decision = ask(DUPLICATE_CHECK, document, ("decision",),
                    choices=("distinct", "incertain", *options), timeout=45)["decision"]
-    if decision == "distinct":
-        return None, False
+    if decision in ("distinct", "incertain"):
+        # Sparse translated headlines often omit the publisher or product.
+        # Compare the event and dated excerpt too, even across collection cycles.
+        for match in shortlist:
+            if match["publisher"] == article["publisher"]:
+                continue
+            other = dict(headline=match["title"], excerpt=match["summary"], date=match["date"])
+            if same_event(article, other):
+                return match["id"], False
+        return None, decision == "incertain"
     if decision in options:
         match = options[decision]
         # An obvious difference in product versions must survive a model false positive.
@@ -311,7 +319,8 @@ def event_signature(item):
     for label, pattern in (
             ("investment", r"expand|plant|foundry|buildout|\bfab\b|usine|fabrication|construct\w*|invest\w*"),
             ("supply", r"memory|mémoire|supply|fourniture|partnership|partenariat"),
-            ("release", r"unveil|introduc|dévoile|présente|launch|lance"),
+            ("release", r"unveil|introduc|dévoile|présente|launch|lance|announces?|rolls out"),
+            ("settlement", r"settlement|fine|amende|accord avec|pénalité|pay.*billion"),
             ("purchase", r"acquire|acquisition|rachat|rachète|buyout")):
         if re.search(pattern, text, re.I):
             events.add(label)
@@ -324,11 +333,25 @@ def same_event(left, right):
         return True
     names, events, versions = event_signature(left)
     other_names, other_events, other_versions = event_signature(right)
-    if versions != other_versions or not (events & other_events & {"investment", "supply", "purchase"}):
+    if versions != other_versions or not (events & other_events):
         return False
     if abs((datetime.fromisoformat(left["date"]) - datetime.fromisoformat(right["date"])).days) > 1:
         return False
     shared = names & other_names
+    if not (events & other_events & {"investment", "supply", "purchase"}):
+        # A release alone is weak evidence. Require a distinctive common product
+        # and a common company, and reject mismatched release stages or numbers.
+        labels = (left["headline"], right["headline"])
+        digits = [set(re.findall(r"\b\d+(?:\.\d+)?\b", label)) for label in labels]
+        stages = [set(re.findall(r"\b(beta|preview|pilot|bêta|pilote|retired|shutdown)\b", label.lower()))
+                  for label in labels]
+        if digits[0] != digits[1] or stages[0] != stages[1]:
+            return False
+        shared -= set("its new model technology model ai tech platform product announce announced unveils launches "
+                      "gemini major software security cyber google microsoft amazon apple cloud reports company".split())
+        if not shared or len(names & other_names) < 2:
+            return False
+        return overlap(*labels) >= .45
     return len(shared) >= 2 and overlap(left["headline"], right["headline"]) >= .32
 
 
@@ -368,7 +391,7 @@ def find_coverage(item, pool, assigned, model):
     return selected, checks
 
 
-def update(limit, preview):
+def update(limit, preview, *, archives_only=False):
     cards = json.loads(OUTPUT.read_text(encoding="utf-8").removeprefix(PREFIX).strip().removesuffix(";"))
     database_url = os.environ.pop("SUPABASE_DB_URL", "").strip()
     sources = FEEDS
@@ -381,6 +404,9 @@ def update(limit, preview):
     if database_url:
         import database
         sources, known, recent, missing_titles = database.prepare_collection(database_url, cards, FEEDS, preview, since)
+        if archives_only:
+            print("Archives synchronisées dans Supabase")
+            return
         if not sources:
             print("Aucune source active")
             return
@@ -513,7 +539,11 @@ def wait_for_model(server):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--preview", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--preview", action="store_true")
+    mode.add_argument("--archives-only", action="store_true", help="Appliquer les corrections sans relancer le modèle")
     parser.add_argument("--limit", type=int, default=8, choices=range(1, 13))
     args = parser.parse_args()
-    update(args.limit, args.preview)
+    if args.archives_only and not os.getenv("SUPABASE_DB_URL", "").strip():
+        parser.error("--archives-only requiert SUPABASE_DB_URL")
+    update(args.limit, args.preview, archives_only=args.archives_only)

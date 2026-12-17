@@ -8,7 +8,7 @@ Le fil propose des carrousels, une recherche, des filtres, des liens partageable
 
 Vercel construit le site à partir de `main`. Pour activer les comptes et le fil connecté, suivre le [guide Supabase et Google](supabase/README.md). Après la mise en service initiale, chaque nouvelle fiche arrive directement en base. Le navigateur écoute Supabase Realtime et utilise une vérification par minute quand la connexion temps réel est indisponible. Aucune publication de contenu ne nécessite de commit ou de nouveau build.
 
-Le workflow [Veille Signal](.github/workflows/veille.yml) vérifie toutes les vingt minutes si la collecte du créneau de deux heures a réussi. Le créneau commence à la minute 17 des heures paires en UTC. Les lancements manuels et les modifications du collecteur sur main déclenchent également la collecte. Sans le secret GitHub `SUPABASE_DB_URL`, le workflow signale une erreur. Les délais et quotas de GitHub Actions s’appliquent.
+Le workflow [Veille Signal](.github/workflows/veille.yml) vérifie toutes les vingt minutes si la collecte du créneau de deux heures a réussi. Le créneau commence à la minute 17 des heures paires en UTC. Les lancements manuels et les modifications du collecteur sur main déclenchent également la collecte. Sans le secret GitHub `SUPABASE_DB_URL`, le workflow signale une erreur. Les délais et quotas de GitHub Actions s’appliquent. Pour publier des corrections sans lancer un nouveau lot, le préfixe de commit `[archives]` active `python collect.py --archives-only` sur les push concernés. Cette synchronisation ne marque jamais un créneau de veille comme traité.
 
 ## Collecte et contrôle
 
