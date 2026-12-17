@@ -3,6 +3,9 @@
 const $ = selector => document.querySelector(selector);
 const icons = {
   signal: '<path d="M2 13h4l3-9 5 16 3-10 2 3h3"/>',
+  moon: '<path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+  sort: '<path d="M4 5h11M4 11h7M4 17h4M17 9v11m-4-4 4 4 4-4"/>',
   search: '<circle cx="10.5" cy="10.5" r="8"/><path d="m16.5 16.5 5 5"/>',
   person: '<circle cx="12" cy="7.5" r="4.5"/><path d="M4 21a8 7 0 0 1 16 0"/>',
   home: '<path d="M3 10 12 2l9 8v11h-7v-7h-4v7H3z"/>',
@@ -28,6 +31,21 @@ const icons = {
 const icon = name => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">${icons[name]}</svg>`;
 document.querySelectorAll('[data-icon]').forEach(node => node.innerHTML = icon(node.dataset.icon));
 
+function renderTheme() {
+  applyTheme();
+  const dark = document.documentElement.dataset.theme === 'dark';
+  $('#theme').innerHTML = icon(dark ? 'sun' : 'moon');
+  $('#theme').title = dark ? 'Passer en mode clair' : 'Passer en mode sombre';
+  $('#theme').setAttribute('aria-pressed', dark);
+}
+$('#theme').onclick = () => {
+  themePreference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('signal-theme', themePreference); } catch {}
+  renderTheme();
+};
+systemDark.addEventListener('change', renderTheme);
+renderTheme();
+
 // Keep the original guest key and preference so older installations can import their choices.
 const storageKey = 'signal-veille-v1';
 const roleOptions = new Set(['CEO', 'DSI']);
@@ -41,6 +59,18 @@ const state = {
 };
 let articles = window.signalFeed.map(displayArticle);
 let syncAccount;
+let refreshRanking;
+let likeCounts = new Map();
+let rankingStatus = 'Classement indisponible en mode local.';
+let sortLikes = false;
+try { sortLikes = localStorage.getItem('signal-sort') === 'likes'; } catch {}
+const rankingActive = () => ['feed', 'explore'].includes(state.page) && (state.topic === 'popular' || sortLikes);
+$('#sort-likes').onclick = () => {
+  sortLikes = !sortLikes;
+  try { localStorage.setItem('signal-sort', sortLikes ? 'likes' : 'default'); } catch {}
+  render();
+  if (sortLikes) refreshRanking?.();
+};
 const topics = { ai: 'IA', models: 'Modèles IA', cloud: 'Cloud', cyber: 'Cybersécurité', tech: 'Tech' };
 const stories = $('#stories');
 const heading = $('#heading');
@@ -176,7 +206,7 @@ function disclosure(a) {
 }
 
 function publisher(a, expanded = false) {
-  const logo = { OpenAI: 'openai', Google: 'google', 'Google DeepMind': 'google' }[a.publisher];
+  const logo = { OpenAI: 'openai', Google: 'google', 'Google Blog': 'google', 'Google DeepMind': 'google' }[a.publisher];
   const initials = a.publisher.split(/\s+/).slice(0, 2).map(word => word[0]).join('');
   const mark = logo ? icon(logo) : escapeText(a.publisher.length <= 3 ? a.publisher : initials);
   return `<a class="publisher" href="${escapeText(a.url)}" target="_blank" rel="noopener noreferrer">
@@ -224,7 +254,7 @@ function card(a, first) {
       ${summary && summary !== a.title ? `<p class="summary">${escapeText(summary)}</p>` : ''}
       <button class="more" data-open="${a.id}"><span>Lire le décryptage</span>${icon('arrow')}</button>
       ${a.sourceOnly && !a.brief?.messages ? `<a class="more" href="${escapeText(a.url)}" target="_blank" rel="noopener noreferrer"><span>Lire la source</span>${icon('external')}</a>` : ''}
-      <div class="actions">${actionButton(a.id, 'liked')}${shareButton(a.id, 'share')}${actionButton(a.id, 'saved')}</div>
+      <div class="actions">${actionButton(a.id, 'liked')}<span class="like-count"></span>${shareButton(a.id, 'share')}${actionButton(a.id, 'saved')}</div>
     </div>
   </article>`;
 }
@@ -329,15 +359,20 @@ detail.addEventListener('cancel', event => {
 function visibleArticles() {
   if (['saved', 'liked'].includes(state.page)) return articles.filter(a => state[state.page].has(a.id));
   const terms = state.page === 'explore' ? simplify(query.value.trim()).split(/\s+/).filter(Boolean) : [];
-  return articles.filter(a => {
+  const filtered = articles.filter(a => {
     if (a.grouped_into && articleById(a.grouped_into)) return false;
-    if (state.topic !== 'all' && a.topic !== state.topic && !(state.topic === 'ai' && a.topic === 'models')) return false;
+    if (state.topic === 'popular') {
+      if (!likeCounts.has(a.id)) return false;
+    } else if (state.topic !== 'all' && a.topic !== state.topic && !(state.topic === 'ai' && a.topic === 'models')) return false;
     if (!terms.length) return true;
     const fields = [a.title, a.source_title, a.summary, a.publisher, a.meaning, a.CEO, a.board, a.DSI, topics[a.topic],
       ...sections.map(([key]) => a.brief?.[key]), ...(a.coverage?.sources || []).map(row => row.publisher)];
     const searchable = simplify(fields.join(' '));
     return terms.every(term => searchable.includes(term));
   });
+  // Stable sort preserves editorial order for ties and articles without votes.
+  if (rankingActive()) filtered.sort((a, b) => (likeCounts.get(b.id) || 0) - (likeCounts.get(a.id) || 0));
+  return filtered;
 }
 
 function updateActions(root) {
@@ -350,9 +385,16 @@ function updateActions(root) {
 // Preserve open carousels, focus and scroll position when the feed refreshes in the background.
 function renderCards(list) {
   const existing = new Map([...stories.querySelectorAll('.card')].map(node => [node.dataset.id, node]));
-  const anchor = window.scrollY > 0 && [...existing.values()].find(node => node.getBoundingClientRect().bottom > 0);
+  const anchor = stories.getBoundingClientRect().top < 0
+    && [...existing.values()].find(node => node.getBoundingClientRect().bottom > 0);
   const before = anchor && anchor.getBoundingClientRect().top;
   if (!list.length) {
+    if (state.topic === 'popular' && !query.value.trim()) {
+      stories.innerHTML = rankingStatus ? '' : `<div class="empty">${icon('heart')}
+        <h2>Les plus aimées</h2><p>Aucune actualité n’a encore reçu de J’aime.</p>
+        <p>Les J’aime des comptes connectés alimentent ce classement.</p></div>`;
+      return;
+    }
     const message = {
       liked: 'Les actualités que vous aimez apparaîtront ici.',
       saved: 'Touchez le marque-page sous une actualité pour la retrouver ici.',
@@ -373,6 +415,8 @@ function renderCards(list) {
       node.signature = signature;
     }
     existing.delete(a.id);
+    const count = rankingActive() && likeCounts.get(a.id);
+    node.querySelector('.like-count').textContent = count ? count.toLocaleString('fr-FR') + ' J’aime' : '';
     const current = stories.children[index];
     if (current !== node) stories.insertBefore(node, current || null);
   });
@@ -391,10 +435,14 @@ loadMore.onclick = () => {
 
 function render() {
   const page = state.page;
-  heading.textContent = { feed: 'À la une', explore: 'Explorer', saved: 'Mes favoris', liked: 'Mes J’aime' }[page];
+  heading.textContent = { feed: state.topic === 'popular' ? 'Les plus aimées' : 'À la une', explore: 'Explorer', saved: 'Mes favoris', liked: 'Mes J’aime' }[page];
   heading.classList.toggle('sr-only', page === 'feed');
   $('.search').hidden = page !== 'explore';
   $('.filters').hidden = page === 'saved' || page === 'liked';
+  $('#sort-likes').hidden = $('.filters').hidden || state.topic === 'popular';
+  $('#sort-likes').setAttribute('aria-pressed', sortLikes);
+  $('#ranking-status').hidden = !rankingActive() || !rankingStatus;
+  $('#ranking-status').textContent = rankingStatus;
   $('[data-topic="all"]').textContent = page === 'explore' ? 'Tout' : 'À la une';
   document.querySelectorAll('[data-topic]').forEach(button => button.setAttribute('aria-pressed', button.dataset.topic === state.topic));
   document.querySelectorAll('.navigation [data-page]').forEach(button => {
@@ -525,6 +573,7 @@ document.addEventListener('click', event => {
   } else if (data.topic) {
     state.topic = data.topic;
     render();
+    if (rankingActive()) refreshRanking?.();
     button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   } else if (data.page) {
     if (profileMenu.open) profileMenu.close();
@@ -532,6 +581,7 @@ document.addEventListener('click', event => {
     state.topic = 'all';
     if (data.page !== 'explore') query.value = '';
     render();
+    if (rankingActive()) refreshRanking?.();
     $('.filters').scrollLeft = 0;
     window.scrollTo(0, 0);
     (data.page === 'explore' ? query : heading).focus({ preventScroll: true });

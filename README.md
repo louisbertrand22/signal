@@ -4,6 +4,10 @@
 
 Le fil propose des carrousels, une recherche, des filtres, des liens partageables, des mentions J’aime et des favoris. Le mode invité stocke les choix sur l’appareil. Après connexion par Google ou e-mail, les favoris sont privés et synchronisés par Supabase. L’import des choix invités est facultatif.
 
+Le thème suit celui de l’appareil jusqu’au premier choix manuel. Le navigateur mémorise le thème et le tri « Plus aimées d’abord ». Ce tri conserve les articles sans vote à la suite et respecte l’ordre éditorial à égalité. La rubrique « Les plus aimées » affiche uniquement les articles ayant reçu au moins une mention.
+
+La fonction Supabase `signal_like_counts()` renvoie les totaux cumulés par actualité, sans identifiant de compte. Chaque compte apporte au maximum une voix, y compris si plusieurs sources ont été regroupées. Les mentions des invités participent après import. Le classement visible est actualisé à chaque modification du lecteur connecté et toutes les minutes.
+
 ## Publication
 
 Vercel construit le site à partir de `main`. Pour activer les comptes et le fil connecté, suivre le [guide Supabase et Google](supabase/README.md). Après la mise en service initiale, chaque nouvelle fiche arrive directement en base. Le navigateur écoute Supabase Realtime et utilise une vérification par minute quand la connexion temps réel est indisponible. Aucune publication de contenu ne nécessite de commit ou de nouveau build.

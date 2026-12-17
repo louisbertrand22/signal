@@ -3,7 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#edf5f0">
+  <script>
+    const systemDark = matchMedia('(prefers-color-scheme: dark)');
+    let themePreference;
+    try { themePreference = localStorage.getItem('signal-theme'); } catch {}
+    function applyTheme() {
+      const dark = themePreference ? themePreference === 'dark' : systemDark.matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.querySelector('[name="theme-color"]').content = dark ? '#081612' : '#edf5f0';
+    }
+    applyTheme();
+  </script>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Signal">
@@ -19,6 +30,7 @@
       <button class="brand" data-page="feed" aria-label="Signal, retour au fil">
         <span class="mark" data-icon="signal"></span>Signal
       </button>
+      <button class="icon-button" id="theme" aria-label="Mode sombre"></button>
       <button class="icon-button" id="search-button" data-page="explore" aria-label="Rechercher" data-icon="search"></button>
       <button id="profile" data-profile aria-label="Profil, mode invité" aria-controls="account" aria-expanded="false" aria-haspopup="dialog">
         <span class="avatar" data-icon="person"></span>
@@ -32,6 +44,7 @@
       </label>
       <div class="filters" role="group" aria-label="Filtrer par sujet">
         <button data-topic="all" aria-pressed="true">À la une</button>
+        <button data-topic="popular" aria-pressed="false"><span data-icon="heart"></span>Les plus aimées</button>
         <button data-topic="ai" aria-pressed="false">IA</button>
         <button data-topic="cloud" aria-pressed="false">Cloud</button>
         <button data-topic="cyber" aria-pressed="false">Cyber</button>
@@ -39,7 +52,11 @@
         <button data-topic="models" aria-pressed="false">Modèles IA</button>
       </div>
       <div id="notice" role="status"></div>
-      <details id="watch" hidden><summary>État de la veille</summary><div></div></details>
+      <div class="feed-tools">
+        <button id="sort-likes" aria-pressed="false"><span data-icon="sort"></span>Plus aimées d’abord</button>
+        <details id="watch" hidden><summary>État de la veille</summary><div></div></details>
+      </div>
+      <p id="ranking-status" role="status" hidden></p>
       <p id="results" role="status" hidden></p>
       <section id="stories" aria-labelledby="heading"></section>
       <button id="load-more" class="primary" hidden>Afficher plus d’actualités</button>

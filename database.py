@@ -140,6 +140,11 @@ def prepare_collection(url, cards, feeds, preview, since):
                           and a.url = %s and s.brief->>'origin' = 'archive' and not (s.brief ? 'titre')
                     """, [(Jsonb({"titre": row["brief"]["titre"]}), row["id"], row["url"])
                           for row in cards + briefing.archives() if (row.get("brief") or {}).get("titre")])
+            if conn.execute("""
+                insert into public.signal_bootstrap (version) values (7)
+                on conflict do nothing returning version
+            """).fetchone():
+                conn.execute((MIGRATIONS / "20261217000300_like_counts.sql").read_text(encoding="utf-8"))
             # Reconcile late arrivals and editorial corrections in one statement. Never
             # replace an existing archive entry or a human review with generated prose.
             archive = briefing.archives()

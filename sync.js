@@ -38,6 +38,24 @@ async function pages(query) {
   }
 }
 
+// Only fetch the public aggregate while the ranking is in use.
+let rankingRequest = 0;
+rankingStatus = 'Chargement du classement…';
+refreshRanking = async () => {
+  if (!rankingActive()) return;
+  const request = ++rankingRequest;
+  try {
+    const rows = await pages(() => db.rpc('signal_like_counts').order('article_id'));
+    if (request !== rankingRequest) return;
+    likeCounts = new Map(rows.filter(row => row.like_count > 0).map(row => [row.article_id, row.like_count]));
+    rankingStatus = '';
+  } catch {
+    if (request !== rankingRequest) return;
+    rankingStatus = 'Classement temporairement indisponible. Nouvelle tentative dans une minute.';
+  }
+  if (rankingActive()) render();
+};
+
 async function readFeed() {
   const rows = await pages(() => db.from('signal_feed').select('*')
     .order('date', { ascending: false }).order('id'));
@@ -79,6 +97,7 @@ async function refresh() {
     articles = feed;
     if (profile) Object.assign(state, profile);
     loaded = true;
+    void refreshRanking();
     notice.textContent = '';
     updateMerge();
     render();
@@ -121,6 +140,7 @@ async function change({ action, id, importing }) {
       if (version !== generation) return;
       if (add) state[action].add(id);
       else state[action].delete(id);
+      if (action === 'liked') void refreshRanking();
     }
     if (version === generation) {
       updateMerge();
@@ -265,6 +285,7 @@ function queueFeedUpdate() {
       if (notice.textContent === retryMessage) notice.textContent = '';
       if (JSON.stringify(feed) !== JSON.stringify(articles)) {
         articles = feed;
+        void refreshRanking();
         updateMerge();
         render();
       }
@@ -285,6 +306,7 @@ db.channel('signal-news')
   });
 // Retry if a proxy blocks WebSockets or the publication is not configured.
 setInterval(() => {
+  if (!document.hidden) void refreshRanking();
   if (!document.hidden && (!live || !loaded || notice.textContent === retryMessage)) queueFeedUpdate();
 }, 60_000);
 

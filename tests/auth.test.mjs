@@ -32,6 +32,9 @@ test('Google activation, cancellation, guest import and private bookmarks', asyn
     title: 'Titre IA à masquer', summary: 'Résumé IA à masquer', ai_checked: false,
   };
   const saved = new Set();
+  const liked = new Set();
+  let sourceLikes = 0;
+  let rankingOffline = false;
   const errors = [];
   let googleEnabled = false;
   let oauth;
@@ -68,15 +71,22 @@ test('Google activation, cancellation, guest import and private bookmarks', asyn
     if (path === '/rest/v1/signal_watch') return route.fulfill({ json: [{
       checked_at: '2026-12-16T18:46:05Z', report: { publisher: 'X', url: 'https://x.com', note: 'Inaccessible', total: 0 },
     }] });
-    if (path === '/rest/v1/likes') return route.fulfill({ json: [] });
-    if (path === '/rest/v1/bookmarks') {
+    if (path === '/rest/v1/rpc/signal_like_counts') {
+      if (rankingOffline) return route.fulfill({ status: 403, json: {} });
+      return route.fulfill({ json: [
+        { article_id: 'source', like_count: sourceLikes },
+        { article_id: 'live', like_count: Number(liked.has('live')) },
+      ].filter(row => row.like_count) });
+    }
+    if (path === '/rest/v1/bookmarks' || path === '/rest/v1/likes') {
+      const reactions = path.endsWith('likes') ? liked : saved;
       if (req.method() === 'POST') {
-        for (const row of req.postDataJSON()) saved.add(row.article_id);
+        for (const row of req.postDataJSON()) reactions.add(row.article_id);
       }
       if (req.method() === 'DELETE' && url.searchParams.get('user_id') === 'eq.' + user.id) {
-        saved.delete(url.searchParams.get('article_id').slice(4, -1).replaceAll('"', ''));
+        reactions.delete(url.searchParams.get('article_id').slice(4, -1).replaceAll('"', ''));
       }
-      return route.fulfill({ json: [...saved].map(article_id => ({ article_id })) });
+      return route.fulfill({ json: [...reactions].map(article_id => ({ article_id })) });
     }
     errors.push(path);
     return route.abort();
@@ -85,7 +95,22 @@ test('Google activation, cancellation, guest import and private bookmarks', asyn
   await page.goto(origin + '#error=access_denied&error_description=Cancelled');
   await page.getByText(/Connexion annulée/).waitFor();
   await page.locator('#account [data-close]').click();
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.locator('html[data-theme=dark]').waitFor();
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.locator('html[data-theme=light]').waitFor();
+  await page.locator('#theme').click();
+  assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
   const card = page.locator('.card[data-id="live"]');
+  const popular = page.locator('[data-topic=popular]');
+  const home = page.locator('[data-topic=all]');
+  const sort = page.locator('#sort-likes');
+  await card.locator('[data-action=liked]').click();
+  await popular.click();
+  await page.getByText(/Aucune actualité n’a encore/).waitFor();
+  assert.equal(await page.locator('.card').count(), 0);
+  assert.equal(liked.size, 0);
+  await home.click();
   assert.match(await card.innerText(), /19 h 46/);
   const source = page.locator('.card[data-id="source"]');
   assert.match(await source.innerText(), /Original source headline/);
@@ -127,8 +152,36 @@ test('Google activation, cancellation, guest import and private bookmarks', asyn
   await page.locator('#merge').click();
   await page.locator('#merge').waitFor({ state: 'hidden' });
   assert(saved.has('live'));
+  assert(liked.has('live'));
   await page.reload();
   await card.locator('[data-action=saved][aria-pressed=true]').waitFor();
+  assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+  await popular.click();
+  await card.getByText('1 J’aime').waitFor();
+  assert.equal(await page.locator('.card').count(), 1);
+  await card.locator('[data-action=liked]').click();
+  await page.getByText(/Aucune actualité n’a encore/).waitFor();
+  await home.click();
+  sourceLikes = 3;
+  await sort.click();
+  await source.getByText('3 J’aime').waitFor();
+  const order = () => page.locator('.card').evaluateAll(nodes => nodes.map(n => n.dataset.id));
+  assert.deepEqual(await order(), ['source', 'live']);
+  await card.locator('[data-action=liked]').click();
+  await card.getByText('1 J’aime').waitFor();
+  await popular.click();
+  assert.deepEqual(await order(), ['source', 'live']);
+  await page.reload();
+  await source.getByText('3 J’aime').waitFor();
+  assert.equal(await sort.getAttribute('aria-pressed'), 'true');
+  assert.deepEqual(await order(), ['source', 'live']);
+  await sort.click();
+  assert.deepEqual(await order(), ['live', 'source']);
+  rankingOffline = true;
+  await popular.click();
+  await page.getByText(/Classement temporairement indisponible/).waitFor();
+  rankingOffline = false;
+  await home.click();
   await page.locator('.navigation [data-page=saved]').click();
   await card.locator('[data-action=saved]').click();
   await card.waitFor({ state: 'hidden' });
