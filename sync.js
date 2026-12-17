@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 
 const db = createClient(PROJECT_URL, PUBLIC_KEY);
-const google = document.querySelector('#google-login');
+const microsoft = document.querySelector('#microsoft-login');
 const account = document.querySelector('#account');
 const form = document.querySelector('#login');
 const member = document.querySelector('#member');
@@ -162,7 +162,7 @@ function sessionChanged(session) {
   if (next?.id === user?.id && user !== undefined) return;
   user = next;
   window.signalUser = user;
-  google.disabled = false;
+  microsoft.disabled = false;
   if (account.open && user) account.close();
   document.querySelector('#profile-title').textContent = user ? 'Mon compte' : 'Mode invité';
   document.querySelector('#profile').setAttribute('aria-label', user ? 'Mon compte' : 'Profil, mode invité');
@@ -186,9 +186,9 @@ function sessionChanged(session) {
   void refresh();
 }
 
-google.addEventListener('click', async () => {
-  google.disabled = true;
-  accountMessage.textContent = 'Ouverture de Google…';
+microsoft.addEventListener('click', async () => {
+  microsoft.disabled = true;
+  accountMessage.textContent = 'Ouverture de Microsoft…';
   try {
     // Supabase redirects to a raw error page when the provider is disabled.
     // Read its public settings on each attempt so activation needs no new build.
@@ -197,26 +197,26 @@ google.addEventListener('click', async () => {
       cache: 'no-store',
       signal: AbortSignal.timeout(8000),
     });
-    if (!response.ok || !(await response.json()).external?.google) {
-      throw new Error('Google indisponible');
+    if (!response.ok || !(await response.json()).external?.azure) {
+      throw new Error('Microsoft indisponible');
     }
     if (!account.open || user) {
-      google.disabled = false;
+      microsoft.disabled = false;
       return;
     }
     const { error } = await db.auth.signInWithOAuth({
-      provider: 'google',
-      options: { redirectTo: location.origin + location.pathname },
+      provider: 'azure',
+      options: { scopes: 'email', redirectTo: location.origin + location.pathname },
     });
     if (error) throw error;
   } catch {
-    accountMessage.textContent = 'Connexion Google indisponible. Réessayez ou utilisez votre e-mail.';
-    google.disabled = false;
+    accountMessage.textContent = 'Connexion Microsoft EPITA indisponible. Réessayez ou utilisez votre e-mail.';
+    microsoft.disabled = false;
   }
 });
 window.addEventListener('pageshow', event => {
   if (event.persisted) {
-    google.disabled = false;
+    microsoft.disabled = false;
     accountMessage.textContent = '';
   }
 });

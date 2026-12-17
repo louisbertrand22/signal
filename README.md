@@ -2,7 +2,7 @@
 
 [Signal](https://signal-chi-plum.vercel.app/) est un fil de veille tech en français pour les comités de direction. Chaque fiche présente l’annonce, l’éditeur, la date et, quand la source la précise, l’heure de Paris. Le décryptage distingue le fait annoncé, sa signification et les pistes d’action pour la stratégie, les finances, les opérations et l’informatique.
 
-Le fil propose des carrousels, une recherche, des filtres, des liens partageables, des mentions J’aime et des favoris. Le mode invité stocke les choix sur l’appareil. Après connexion par Google ou e-mail, les favoris sont privés et synchronisés par Supabase. L’import des choix invités est facultatif.
+Le fil propose des carrousels, une recherche, des filtres, des liens partageables, des mentions J’aime et des favoris. Le mode invité stocke les choix sur l’appareil. Après connexion avec un compte Microsoft EPITA ou par e-mail, les favoris sont privés et synchronisés par Supabase. L’import des choix invités est facultatif.
 
 Le thème suit celui de l’appareil jusqu’au premier choix manuel. Le navigateur mémorise le thème et le tri « Plus aimées d’abord ». Ce tri conserve les articles sans vote à la suite et respecte l’ordre éditorial à égalité. La rubrique « Les plus aimées » affiche uniquement les articles ayant reçu au moins une mention.
 
@@ -10,7 +10,7 @@ La fonction Supabase `signal_like_counts()` renvoie les totaux cumulés par actu
 
 ## Publication
 
-Vercel construit le site à partir de `main`. Pour activer les comptes et le fil connecté, suivre le [guide Supabase et Google](supabase/README.md). Après la mise en service initiale, chaque nouvelle fiche arrive directement en base. Le navigateur écoute Supabase Realtime et utilise une vérification par minute quand la connexion temps réel est indisponible. Aucune publication de contenu ne nécessite de commit ou de nouveau build.
+Vercel construit le site à partir de `main`. Le guide de configuration couvre les comptes, la connexion Microsoft EPITA et le fil connecté. Après la mise en service initiale, chaque nouvelle fiche arrive directement en base. Le navigateur écoute Supabase Realtime et utilise une vérification par minute quand la connexion temps réel est indisponible. Aucune publication de contenu ne nécessite de commit ou de nouveau build. [Guide Supabase](supabase/README.md)
 
 Le workflow [Veille Signal](.github/workflows/veille.yml) vérifie toutes les vingt minutes si la collecte du créneau de deux heures a réussi. Le créneau commence à la minute 17 des heures paires en UTC. Les lancements manuels et les modifications du collecteur sur main déclenchent également la collecte. Sans le secret GitHub `SUPABASE_DB_URL`, le workflow signale une erreur. Les délais et quotas de GitHub Actions s’appliquent. Pour publier des corrections sans lancer un nouveau lot, le préfixe de commit `[archives]` active `python collect.py --archives-only` sur les push concernés. Cette synchronisation ne marque jamais un créneau de veille comme traité.
 
@@ -29,7 +29,7 @@ Les huit connecteurs initiaux de `collect.py`, le registre `sources.tsv` et les 
 
 Ouvrir `index.html` pour voir la version invitée, ou utiliser Node.js 22+, `npm ci`, `npm run build` et `python3 -m http.server 8080 --directory dist`. Sans les deux variables publiques de Supabase, le build reste en mode local.
 
-Avec Chrome installé, `npm test` vérifie la connexion Google simulée, l’import des favoris, leur persistance après rechargement et la déconnexion sans utiliser de compte réel.
+Avec Chrome installé, `npm test` vérifie la connexion Microsoft EPITA simulée, l’import des favoris, leur persistance après rechargement et la déconnexion.
 
 Avec Python 3.12 sur Ubuntu x64 ou Windows x64 (installer `tzdata` sous Windows), lancer les commandes depuis la racine.
 

@@ -33,18 +33,19 @@ Dans [Vercel → Signal → Settings → Environment Variables](https://vercel.c
 
 Les deux valeurs sont intégrées au JavaScript public. Le build refuse une configuration partielle ou une clé secrète. Pour tester localement, définir ces variables dans le terminal, lancer `npm ci`, `npm run build` puis `python -m http.server 8080 --directory dist`. Sans ces variables le build génère la version locale.
 
-## 3. Connexion Google
+## 3. Connexion Microsoft EPITA
 
-1. Dans [Google Cloud](https://console.cloud.google.com/auth/clients), configurer l’écran de consentement et créer un client OAuth de type **Application Web**. Si le projet est en mode test, ajouter les comptes de test autorisés.
-2. Ajouter l’origine JavaScript `https://signal-chi-plum.vercel.app`. Pour l’URI de redirection autorisée, copier exactement l’adresse de retour donnée par **Supabase → Authentication → Providers → Google**, de la forme `https://REFERENCE.supabase.co/auth/v1/callback`.
-3. Dans ce même écran Supabase, activer Google, saisir l’identifiant et le secret du client Google puis enregistrer. Le secret reste dans Supabase. Ne jamais le placer dans le dépôt, le JavaScript ou les variables publiques Vercel.
-4. Dans **Authentication → URL Configuration**, autoriser le retour vers `https://signal-chi-plum.vercel.app/` et, pour les essais locaux, `http://localhost:8080/`. Le client demande uniquement la connexion Google. Les favoris restent dans la table `bookmarks`.
+1. Dans le tenant EPITA, inscrire Signal dans **Microsoft Entra ID → App registrations**. Sélectionner **Accounts in this organizational directory only (Single tenant)**. Si les droits d’inscription ou la politique de consentement du tenant l’exigent, demander l’intervention d’un administrateur EPITA. [Inscription d’une application Microsoft Entra](https://learn.microsoft.com/entra/identity-platform/quickstart-register-app)
+2. Dans **Authentication** pour l’application Entra, ajouter une plateforme **Web**. Copier exactement l’URI fournie par **Supabase → Authentication → Providers → Azure**, de la forme `https://REFERENCE.supabase.co/auth/v1/callback`.
+3. Dans le manifeste Entra, ajouter les claims facultatifs `email` et `xms_edov` au jeton d’identité et `xms_edov` au jeton d’accès. Supabase utilise `xms_edov` pour vérifier le domaine de l’adresse renvoyée par Microsoft. [Configuration des claims Azure dans Supabase](https://supabase.com/docs/guides/auth/social-sign-in/auth-azure#guarding-against-unverified-email-domains)
+4. Dans **Certificates & secrets**, créer un secret client et noter sa date d’expiration. Dans **Supabase → Authentication → Providers → Azure**, renseigner l’**Application (client) ID**, la **valeur** du secret client et **Azure Tenant URL** avec `https://login.microsoftonline.com/<Directory (tenant) ID>`. Enregistrer et activer le fournisseur seulement avec l’identifiant du tenant EPITA. Conserver la valeur du secret dans Supabase.
+5. Dans **Supabase → Authentication → URL Configuration**, autoriser le retour vers `https://signal-chi-plum.vercel.app/` et, pour les essais locaux, `http://localhost:8080/`. Le bouton de Signal utilise le fournisseur Azure et demande le scope `email`.
 
-Voir le [guide officiel Supabase pour Google](https://supabase.com/docs/guides/auth/social-sign-in/auth-google).
+Le tenant EPITA contrôle l’accès par Microsoft. Signal accepte également les comptes par e-mail.
 
 ## 4. Vérifier le parcours
 
-Enregistrer un article en mode invité. Ouvrir Profil, choisir « Continuer avec Google » et vérifier le retour sur Signal avec la bonne adresse. Tester également l’inscription par e-mail. Dans **Mon compte**, le bouton d’import apparaît si le navigateur contient des likes ou favoris absents du compte. L’import ajoute les choix locaux de cet appareil, et conserve la copie invitée après déconnexion. Les modifications suivantes sont enregistrées en base. Tester depuis un second navigateur avec le même compte, puis avec un autre compte pour vérifier l’isolation.
+Enregistrer un article en mode invité. Ouvrir Profil, choisir « Continuer avec Microsoft EPITA » et vérifier le retour sur Signal avec un compte EPITA. Tester le refus avec un compte Microsoft personnel, puis l’inscription par e-mail. Dans **Mon compte**, le bouton d’import apparaît si le navigateur contient des likes ou favoris absents du compte. L’import ajoute les choix locaux de cet appareil, et conserve la copie invitée après déconnexion. Les modifications suivantes sont enregistrées en base. Tester depuis un second navigateur avec le même compte, puis avec un autre compte pour vérifier l’isolation.
 
 Le fil est rechargé à l’ouverture et au retour sur l’onglet. Une écriture dans `ai_analysis` déclenche une actualisation via Realtime. Si la connexion temps réel est indisponible, le navigateur vérifie le fil toutes les minutes lorsque l’onglet est visible. En cas d’indisponibilité, le dernier fil affiché ou le fichier embarqué reste visible et les écritures connectées sont suspendues. Le fichier embarqué est une copie de secours datant du dernier déploiement.
 

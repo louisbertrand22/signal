@@ -4,8 +4,8 @@ import { test } from 'node:test';
 import { build } from 'esbuild';
 import { chromium } from 'playwright-core';
 
-// All requests stay in Playwright. No real Google account or Supabase project is used.
-test('Google activation, cancellation, guest import and private bookmarks', async t => {
+// Playwright mocks the Microsoft and Supabase authentication flow.
+test('Microsoft EPITA activation, cancellation, guest import and private bookmarks', async t => {
   const origin = 'https://signal.test/';
   const project = 'https://demo.supabase.co';
   const user = { id: '11111111-2222-4333-8444-555555555555', email: 'lucie@example.org' };
@@ -36,7 +36,7 @@ test('Google activation, cancellation, guest import and private bookmarks', asyn
   let sourceLikes = 0;
   let rankingOffline = false;
   const errors = [];
-  let googleEnabled = false;
+  let azureEnabled = false;
   let oauth;
   const browser = await chromium.launch({ channel: 'chrome' });
   t.after(() => browser.close());
@@ -59,7 +59,7 @@ test('Google activation, cancellation, guest import and private bookmarks', asyn
       return route.abort();
     }
     if (url.origin !== project) return route.abort();
-    if (path === '/auth/v1/settings') return route.fulfill({ json: { external: { google: googleEnabled } } });
+    if (path === '/auth/v1/settings') return route.fulfill({ json: { external: { azure: azureEnabled } } });
     if (path === '/auth/v1/authorize') {
       oauth = url;
       const callback = origin + '#access_token=' + token + '&refresh_token=demo&token_type=bearer&expires_in=3600';
@@ -145,13 +145,15 @@ test('Google activation, cancellation, guest import and private bookmarks', asyn
   await page.locator('#back').click();
   await card.locator('[data-action=saved]').click();
   await page.locator('#profile').click();
-  await page.locator('#google-login').click();
-  await page.getByText(/Connexion Google indisponible/).waitFor();
+  const microsoftLogin = page.getByRole('button', { name: 'Continuer avec Microsoft EPITA' });
+  await microsoftLogin.click();
+  await page.getByText(/Connexion Microsoft EPITA indisponible/).waitFor();
   assert.equal(oauth, undefined);
-  googleEnabled = true;
-  await page.locator('#google-login').click();
+  azureEnabled = true;
+  await microsoftLogin.click();
   await page.waitForFunction(() => window.signalUser?.email === 'lucie@example.org');
-  assert.equal(oauth.searchParams.get('provider'), 'google');
+  assert.equal(oauth.searchParams.get('provider'), 'azure');
+  assert.equal(oauth.searchParams.get('scopes'), 'email');
   assert.equal(oauth.searchParams.get('redirect_to'), origin);
   await page.locator('#profile').click();
   await page.locator('#merge').click();

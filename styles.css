@@ -246,8 +246,7 @@ dialog::backdrop { background: #07180f69; backdrop-filter: blur(3px); }
 .auth-actions { margin-block: 10px 16px; }
 .auth-actions button { padding: 10px 4px; font-size: .91rem; }
 .auth-actions button + button { color: #003e2b; background: var(--lime); }
-#google-login { color: #092b24; background: #fff; border: 1px solid var(--line); }
-#google-login .icon { width: 20px; height: 20px; stroke: none; }
+#microsoft-login { color: #092b24; background: #fff; border: 1px solid var(--line); }
 #load-more { width: calc(100% - 32px); margin: 20px 16px; }
 #merge { margin-bottom: 16px; }
 .toast { position: fixed; z-index: 2; pointer-events: none; bottom: calc(var(--nav) + 10px); left: 50%; transform: translateX(-50%); padding: 10px 16px; border-radius: 16px; background: var(--selected); color: var(--selected-text); font-size: .9rem; width: max-content; max-width: 90%; }
