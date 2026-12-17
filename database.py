@@ -83,7 +83,7 @@ def insert_cards(conn, cards, model=None):
     return total
 
 
-def prepare_collection(url, cards, feeds, preview):
+def prepare_collection(url, cards, feeds, preview, since):
     with connect(url) as conn:
         if not preview:
             initialize(conn)
@@ -114,16 +114,40 @@ def prepare_collection(url, cards, feeds, preview):
             """).fetchone()
             if first_run:
                 print("Cartes locales importées :", insert_cards(conn, cards))
+            if conn.execute("""
+                insert into public.signal_bootstrap (version) values (3)
+                on conflict do nothing returning version
+            """).fetchone():
+                conn.execute((MIGRATIONS / "20261216000400_article_duplicates.sql").read_text(encoding="utf-8"))
         active = dict(conn.execute("select publisher, feed_url from public.sources where enabled").fetchall())
         known = {row[0] for row in conn.execute("select rtrim(url, '/') from public.articles")}
+        if conn.execute("select to_regclass('public.article_duplicates') is not null").fetchone()[0]:
+            known.update(row[0] for row in conn.execute(
+                "select source_url from public.article_duplicates"))
+        recent = []
+        if not preview:
+            recent = [dict(id=id_, publisher=publisher, date=day.isoformat(), title=title, summary=summary)
+                      for id_, publisher, day, title, summary in conn.execute("""
+                          select a.id, a.publisher, a.published_on, ai.title, ai.summary
+                          from public.articles a join public.ai_analysis ai on ai.article_id = a.id
+                          where a.published_on >= %s::date and (ai.reviewed or ai.ai_checked)
+                          order by a.published_on desc, a.id
+                      """, (since,))]
     # Retain the publisher/domain allowlist and parser associated with each feed.
     sources = [source for source in feeds if active.get(source[0]) == source[2]]
     for publisher in active.keys() - {source[0] for source in sources}:
         print("Source sans connecteur compatible :", publisher)
-    return sources, known
+    return sources, known, recent
 
 
-def publish(url, cards):
+def publish(url, cards, duplicates):
     with connect(url) as conn:
         count = insert_cards(conn, cards, model="Qwen3-1.7B-Q8_0")
+        if duplicates:
+            with conn.cursor() as cursor:
+                cursor.executemany("""
+                    insert into public.article_duplicates (source_url, article_id)
+                    select %s, id from public.articles where id = %s
+                    on conflict (source_url) do nothing
+                """, duplicates)
     print("Nouvelles cartes enregistrées dans Supabase :", count)
