@@ -25,8 +25,6 @@ const icons = {
   link: '<path d="m10 14 4-4m-6 1-3 3a4 4 0 0 0 6 6l4-4m1-3 3-3a4 4 0 0 0-6-6L9 8"/>',
   logout: '<path d="M10 3H4v18h6m-1-9h12m-5-5 5 5-5 5"/>',
   google: '<path fill="#4285f4" d="M22.6 12.2c0-.8-.1-1.5-.2-2.2H12v4.3h6a5.3 5.3 0 0 1-2.2 3.3v2.8h3.6a11 11 0 0 0 3.2-8.2"/><path fill="#34a853" d="M12 23c3 0 5.5-1 7.4-2.6l-3.6-2.8A6.6 6.6 0 0 1 5.7 14H2v2.9A11 11 0 0 0 12 23"/><path fill="#fbbc05" d="M5.7 14a7 7 0 0 1 0-4V7H2a11 11 0 0 0 0 10z"/><path fill="#ea4335" d="M12 5.3c1.7 0 3.1.6 4.2 1.7l3.2-3.1A11 11 0 0 0 2 7l3.7 3A6.6 6.6 0 0 1 12 5.3"/>',
-  openai: Array.from({ length: 6 }, (_, i) =>
-    `<path transform="rotate(${60 * i} 12 12)" d="M15.82 3.7A5.2 5.2 0 0 0 6.3 6.6V11.69L17.62 18.23"/>`).join(''),
 };
 const icon = name => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">${icons[name]}</svg>`;
 document.querySelectorAll('[data-icon]').forEach(node => node.innerHTML = icon(node.dataset.icon));
@@ -140,7 +138,11 @@ function artwork(a) {
 
 document.addEventListener('error', event => {
   const img = event.target;
-  if (img instanceof HTMLImageElement && img.matches('.slide img, .cover')) {
+  if (!(img instanceof HTMLImageElement)) return;
+  if (img.matches('.emblem img')) {
+    failedImages.add(img.getAttribute('src'));
+    img.replaceWith(img.dataset.initials);
+  } else if (img.matches('.slide img, .cover')) {
     failedImages.add(img.src);
     (img.closest('.carousel') || img).remove();
   }
@@ -205,12 +207,102 @@ function disclosure(a) {
   return 'Source originale';
 }
 
+const publisherLogos = {
+  'AMD': 'amd.png',
+  'ASML': 'asml.ico',
+  'AWS Blogs': 'aws.png',
+  'AWS': 'aws.png',
+  'Ahead of AI': 'aheadofai.png',
+  'Alibaba Cloud': 'alibaba.png',
+  'Anthropic News': 'anthropic.ico',
+  'Anthropic': 'anthropic.ico',
+  'Apple': 'apple.ico',
+  'Ars Technica': 'ars.ico',
+  'Artificial Analysis': 'artificialanalysis.ico',
+  'Benedict Evans': 'ben.png',
+  'BioPharma Dive': 'biopharma.ico',
+  'Bloomberg Technology': 'bloomberg.ico',
+  'Brian Krebs': 'krebs.ico',
+  'CNBC Technology': 'cnbc.png',
+  'Cloudflare': 'cloudflare.png',
+  'DeepMind': 'deepmind.ico',
+  'DeepSeek': 'deepseek.png',
+  'ESA': 'esa.png',
+  'Financial Times': 'ft.png',
+  'Frandroid': 'frandroid.jpg',
+  'GitHub Trending': 'github.ico',
+  'Google Blog': 'google.ico',
+  'Google DeepMind': 'deepmind.ico',
+  'Google Research': 'google.ico',
+  'Google Scholar': 'scholar.ico',
+  'Google': 'google.ico',
+  'Hacker News': 'hn.ico',
+  'Hugging Face Papers': 'huggingface.png',
+  'Hugging Face': 'huggingface.png',
+  'IBM': 'ibm.ico',
+  'ICLR': 'iclr.png',
+  'ICML': 'icml.png',
+  'IEEE Spectrum': 'ieee.png',
+  'Intel': 'intel.ico',
+  'Interconnects': 'interconnects.png',
+  'Jeff Geerling': 'geerling.ico',
+  'LMArena': 'lmarena.ico',
+  'Latent Space': 'latentspace.png',
+  'Le Monde Pixels': 'lemonde.png',
+  'Les Numériques': 'lesnumeriques.ico',
+  'Les Échos': 'lesechos.jpg',
+  'L’Usine Digitale': 'usinedigitale.png',
+  'MIT CSAIL': 'csail.ico',
+  'MIT Technology Review': 'technologyreview.png',
+  'Maddyness': 'maddyness.png',
+  'Meta AI': 'meta.jpg',
+  'Microsoft Research': 'microsoft.ico',
+  'Microsoft Security': 'microsoft.ico',
+  'Microsoft': 'microsoft.ico',
+  'Mistral AI': 'mistral.ico',
+  'NVIDIA': 'nvidia.ico',
+  'Nature': 'nature.png',
+  'NeurIPS': 'neurips.png',
+  'Next': 'next.png',
+  'Numerama': 'numerama.ico',
+  'One Useful Thing': 'onething.jpg',
+  'OpenAI': 'openai.ico',
+  'Product Hunt': 'producthunt.png',
+  'Qwen': 'qwen.ico',
+  'Reuters': 'reuters.ico',
+  'Science': 'science.png',
+  'SemiAnalysis': 'semianalysis.png',
+  'Siemens': 'siemens.png',
+  'Simon Willison': 'simonw.ico',
+  'SpaceNews': 'spacenews.png',
+  'Stanford HAI': 'stanford.png',
+  'Stratechery': 'stratechery.ico',
+  'TLDR': 'tldr.png',
+  'TSMC': 'tsmc.png',
+  'TechCrunch': 'techcrunch.webp',
+  'Techmeme': 'techmeme.ico',
+  'The Batch': 'thebatch.ico',
+  'The Decoder': 'decoder.ico',
+  'The Information': 'information.png',
+  'The Pragmatic Engineer': 'pragmatic.png',
+  'The Record': 'therecord.ico',
+  'The Verge': 'theverge.ico',
+  'Troy Hunt': 'troy.png',
+  'Utility Dive': 'utility.ico',
+  'WIRED': 'wired.ico',
+  'Zscaler': 'zscaler.png',
+  'arXiv': 'arxiv.png',
+  'xAI': 'xai.ico',
+};
+
 function publisher(a, expanded = false) {
-  const logo = { OpenAI: 'openai', Google: 'google', 'Google Blog': 'google', 'Google DeepMind': 'google' }[a.publisher];
-  const initials = a.publisher.split(/\s+/).slice(0, 2).map(word => word[0]).join('');
-  const mark = logo ? icon(logo) : escapeText(a.publisher.length <= 3 ? a.publisher : initials);
+  const logo = Object.hasOwn(publisherLogos, a.publisher) && 'logos/' + publisherLogos[a.publisher];
+  const initials = escapeText(a.publisher.length <= 3 ? a.publisher
+    : a.publisher.split(/\s+/).slice(0, 2).map(word => word[0]).join(''));
+  const mark = logo && !failedImages.has(logo)
+    ? `<img src="${logo}" alt="" data-initials="${initials}" decoding="async">` : initials;
   return `<a class="publisher" href="${escapeText(a.url)}" target="_blank" rel="noopener noreferrer">
-    <span class="emblem${logo ? ' brand-icon ' + logo : ''}" aria-hidden="true">${mark}</span>
+    <span class="emblem" aria-hidden="true">${mark}</span>
     <span><strong>${escapeText(a.publisher)}</strong><span class="meta">${timestamp(a, expanded)}</span></span>
     <span class="sr-only">Lire la source dans un nouvel onglet</span>${expanded ? icon('external') : ''}
   </a>`;

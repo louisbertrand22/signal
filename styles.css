@@ -133,9 +133,11 @@ main { min-width: 0; padding-bottom: var(--nav); }
 .byline .icon-button { margin-right: -9px; }
 .publisher { min-width: 0; }
 .emblem { flex: none; width: 42px; height: 42px; display: grid; place-items: center; font-weight: 800; border-radius: 50%; font-size: .95rem; letter-spacing: -.05em; color: var(--forest); background: var(--soft); border: 1px solid var(--line); }
-.emblem.brand-icon { background: white; color: #092b24; }
-.emblem.google .icon { stroke: none; }
-.emblem .icon { width: 80%; height: 80%; }
+.emblem:has(img) { background: white; overflow: hidden; }
+.emblem img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; padding: 4px; }
+.emblem img:is([src$="/aws.png"], [src$="/techcrunch.webp"], [src$="/cloudflare.png"], [src$="/lemonde.png"],
+  [src$="/ft.png"], [src$="/cnbc.png"], [src$="/therecord.ico"], [src$="/frandroid.jpg"], [src$="/siemens.png"],
+  [src$="/anthropic.ico"], [src$="/apple.ico"], [src$="/ars.ico"], [src$="/bloomberg.ico"]) { padding: 0; }
 .publisher strong { display: block; font-size: 1.04rem; letter-spacing: -.035em; font-weight: 730; line-height: 1.2; }
 .meta, .disclosure { display: block; color: var(--muted); font-size: .85rem; margin-top: 2px; }
 .pending { color: #854602; }
@@ -186,6 +188,15 @@ main { min-width: 0; padding-bottom: var(--nav); }
 }
 .navigation [aria-current] .icon { fill: currentColor; }
 .navigation [data-page=explore][aria-current] .icon path { fill: white; stroke: white; }
+@media (max-width: 849px) {
+  .navigation {
+    background: linear-gradient(132deg, #ffffff9e, #f8fff86b 44%, #ffffff8a);
+    -webkit-backdrop-filter: blur(12px) saturate(185%); backdrop-filter: blur(12px) saturate(185%);
+  }
+  [data-theme=dark] .navigation { background: linear-gradient(132deg, #21382fa8, #051a167d 44%, #122a2399); }
+  .navigation button:not([aria-current]) { text-shadow: 0 1px 3px var(--paper); }
+  .navigation button[aria-current] { background: linear-gradient(152deg, #d6ff62ed, #b6fa08d9); }
+}
 aside { display: none; }
 
 html:has(dialog[open]) { overflow: hidden; }

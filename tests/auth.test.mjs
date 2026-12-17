@@ -18,7 +18,7 @@ test('Google activation, cancellation, guest import and private bookmarks', asyn
   });
   const html = (await readFile('index.html', 'utf8')).replace('</body>', '<script src="sync.js"></script></body>');
   const article = {
-    id: 'live', title: 'Une actu de test', publisher: 'Signal', topic: 'tech',
+    id: 'live', title: 'Une actu de test', publisher: 'Alibaba Cloud', topic: 'tech',
     date: '2026-12-16', published_at: '2026-12-16T18:46:05Z', url: 'https://example.org/news',
     generated: true, reviewed: false, ai_checked: true, summary: 'Test',
     image_url: 'https://cdn.arstechnica.net/broken.jpg',
@@ -28,7 +28,7 @@ test('Google activation, cancellation, guest import and private bookmarks', asyn
     })) },
   };
   const sourceCard = {
-    ...article, id: 'source', brief: null, coverage: null, image_url: null, source_title: 'Original source headline',
+    ...article, id: 'source', publisher: 'AWS', brief: null, coverage: null, image_url: null, source_title: 'Original source headline',
     title: 'Titre IA à masquer', summary: 'Résumé IA à masquer', ai_checked: false,
   };
   const saved = new Set();
@@ -51,6 +51,8 @@ test('Google activation, cancellation, guest import and private bookmarks', asyn
     if (url.origin === new URL(origin).origin) {
       if (path === '/') return route.fulfill({ contentType: 'text/html', body: html });
       if (path === '/sync.js') return route.fulfill({ contentType: 'text/javascript', body: outputFiles[0].text });
+      if (path === '/logos/aws.png') return route.abort();
+      if (/^\/logos\/[a-z]+\.(png|ico|webp|jpg)$/.test(path)) return route.fulfill({ path: path.slice(1) });
       if (/^\/(app\.js|feed\.js|styles\.css|images\/\w+\.webp)$/.test(path)) {
         return route.fulfill({ path: path.slice(1) });
       }
@@ -113,6 +115,8 @@ test('Google activation, cancellation, guest import and private bookmarks', asyn
   await home.click();
   assert.match(await card.innerText(), /19 h 46/);
   const source = page.locator('.card[data-id="source"]');
+  await card.locator('.emblem img[src="logos/alibaba.png"]').evaluate(img => img.decode());
+  await source.locator('.emblem').filter({ hasText: /^AWS$/ }).waitFor();
   assert.match(await source.innerText(), /Original source headline/);
   assert.doesNotMatch(await source.innerText(), /IA à masquer|Voir les impacts/);
   assert.equal(await source.getByRole('link', { name: 'Lire la source', exact: true }).getAttribute('href'), sourceCard.url);
@@ -132,6 +136,7 @@ test('Google activation, cancellation, guest import and private bookmarks', asyn
   assert.equal(await card.locator('.sources a').last().getAttribute('href'), 'https://example.org/1');
   await card.getByText('Lire le décryptage').click();
   await page.locator('.brief').waitFor();
+  await page.locator('#analysis .emblem img[src="logos/alibaba.png"]').evaluate(img => img.decode());
   assert.equal(await page.locator('.brief details').count(), 12);
   await page.getByText('Tout ouvrir').click();
   assert.equal(await page.locator('.brief details[open]').count(), 12);
