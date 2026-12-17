@@ -14,7 +14,8 @@
       "metiers": "Un infogérant pourrait intégrer plus de comptes avec la même équipe.",
       "strategie": "À mesure que les clients multiplient leurs comptes, AWS a intérêt à standardiser la délégation dans sa propre plateforme.",
       "critique": "Une demande unique simplifie le suivi mais une autorisation trop large étend les conséquences d’une erreur.",
-      "messages": "Tester d’abord la sortie d’un prestataire et la révocation de ses droits."
+      "messages": "Tester d’abord la sortie d’un prestataire et la révocation de ses droits.",
+      "titre": "AWS unifie la délégation d’accès entre organisations"
     }
   },
   {
@@ -32,7 +33,8 @@
       "metiers": "Un éditeur pourrait négocier la fréquence de collecte selon la valeur de chaque rubrique.",
       "strategie": "Cloudflare peut valoriser sa position entre robots et éditeurs à mesure que la recherche IA se développe.",
       "critique": "Moins de requêtes allège la charge mais un signal manqué peut laisser un ancien prix en ligne.",
-      "messages": "Suivre conjointement le coût des visites et le délai d’indexation."
+      "messages": "Suivre conjointement le coût des visites et le délai d’indexation.",
+      "titre": "Les robots du Web téléchargent souvent les mêmes pages"
     }
   },
   {
@@ -50,7 +52,8 @@
       "metiers": "Le support pourrait réduire les interventions sur les postes distants.",
       "strategie": "AWS cherche à servir des sites éloignés depuis les infrastructures déjà déployées.",
       "critique": "Le trajet longue distance peut s’améliorer mais une mauvaise connexion locale reste pénalisante.",
-      "messages": "Tester depuis les sites les plus lents avant de revoir l’hébergement."
+      "messages": "Tester depuis les sites les plus lents avant de revoir l’hébergement.",
+      "titre": "AWS modifie le trajet réseau des applications WorkSpaces"
     }
   },
   {
@@ -68,7 +71,8 @@
       "metiers": "Le service client pourrait traiter davantage de demandes sans transfert au back-office.",
       "strategie": "L’accès aux données réelles conditionne le passage des agents du dialogue à l’action.",
       "critique": "La mutualisation évite du code spécifique mais une panne d’authentification peut interrompre plusieurs parcours.",
-      "messages": "Prévoir une reprise manuelle si la connexion au dossier client échoue."
+      "messages": "Prévoir une reprise manuelle si la connexion au dossier client échoue.",
+      "titre": "Amazon Connect simplifie l’accès aux données métier avec OAuth"
     }
   },
   {
@@ -86,7 +90,8 @@
       "metiers": "Les métiers devront réserver une fenêtre compatible avec leurs échéances de traitement.",
       "strategie": "En suivant les versions communautaires, AWS défend l’intérêt d’un moteur administré.",
       "critique": "Une mise à jour réduit l’exposition aux défauts connus mais peut modifier les temps de réponse.",
-      "messages": "Planifier par branche et mesurer les régressions avant la généralisation."
+      "messages": "Planifier par branche et mesurer les régressions avant la généralisation.",
+      "titre": "AWS déploie quatre mises à jour de MariaDB dans RDS"
     }
   },
   {
@@ -104,7 +109,8 @@
       "metiers": "Les organismes payeurs doivent estimer le coût du parcours complet, examens complémentaires inclus.",
       "strategie": "L’autorisation peut faciliter les discussions de GRAIL avec les réseaux de soins et financeurs.",
       "critique": "L’accès élargi est une possibilité. Les faux positifs, les cas manqués et l’incertitude sur le bénéfice clinique restent déterminants.",
-      "messages": "Distinguer l’autorisation rapportée, les performances du test et le bénéfice démontré."
+      "messages": "Distinguer l’autorisation rapportée, les performances du test et le bénéfice démontré.",
+      "titre": "Galleri reçoit le feu vert américain malgré les réserves d’experts"
     }
   },
   {
@@ -122,7 +128,8 @@
       "metiers": "Les achats pourraient renégocier les délais si des livraisons supplémentaires se concrétisent.",
       "strategie": "La demande de calcul donne du poids aux discussions sur les exportations.",
       "critique": "Un rapprochement ouvrirait des débouchés mais ce compte rendu ne garantit aucune licence ni quantité.",
-      "messages": "Conserver plusieurs scénarios de capacité jusqu’à confirmation des livraisons."
+      "messages": "Conserver plusieurs scénarios de capacité jusqu’à confirmation des livraisons.",
+      "titre": "Pékin évoque un accord de coopération avec Washington sur les puces"
     }
   },
   {
@@ -140,7 +147,8 @@
       "metiers": "Une reprise plus simple peut réduire le délai d’interruption convenu avec les clients.",
       "strategie": "AWS facilite les migrations internes à mesure que les entreprises séparent leurs environnements.",
       "critique": "Moins d’étapes réduit les manipulations mais une clé inaccessible peut encore bloquer toute reprise.",
-      "messages": "Chronométrer un exercice complet de restauration entre comptes."
+      "messages": "Chronométrer un exercice complet de restauration entre comptes.",
+      "titre": "AWS simplifie la restauration des bases chiffrées entre comptes"
     }
   },
   {
@@ -158,7 +166,8 @@
       "metiers": "Les équipes de commerce en ligne pourraient identifier plus vite les goulets lors des pics.",
       "strategie": "AWS renforce son offre de cache administré en suivant les évolutions du projet libre.",
       "critique": "Le diagnostic devient plus direct mais des fonctions récentes peuvent compliquer un retour à une version antérieure.",
-      "messages": "Mesurer la latence des requêtes les plus lentes avant de migrer."
+      "messages": "Mesurer la latence des requêtes les plus lentes avant de migrer.",
+      "titre": "Valkey 9.2 arrive dans Amazon ElastiCache"
     }
   },
   {
@@ -176,7 +185,8 @@
       "metiers": "Les équipes juridiques pourraient revoir la préparation des dossiers avec leurs prestataires.",
       "strategie": "La diffusion des assistants grand public déplace la question de la confidentialité vers les usages individuels.",
       "critique": "L’aide à la lecture est accessible mais le partage peut entrer en conflit avec des restrictions. La décision reste en discussion.",
-      "messages": "Vérifier les conditions de partage des pièces avant toute transmission."
+      "messages": "Vérifier les conditions de partage des pièces avant toute transmission.",
+      "titre": "Un litige avec Airbnb soulève la question du partage de pièces avec ChatGPT"
     }
   },
   {
@@ -194,7 +204,8 @@
       "metiers": "Une acquisition pourrait ouvrir plus vite les services communs aux nouvelles équipes.",
       "strategie": "AWS réduit un frein aux regroupements de comptes lors des fusions.",
       "critique": "La coexistence facilite la transition mais augmente le nombre de règles à tenir à jour.",
-      "messages": "Désigner un responsable pour chaque annuaire et tester les départs."
+      "messages": "Désigner un responsable pour chaque annuaire et tester les départs.",
+      "titre": "AWS accepte trois fournisseurs d’identité dans une même instance"
     }
   },
   {
@@ -212,7 +223,8 @@
       "metiers": "Les équipes RH doivent protéger leur marque employeur contre les usurpations.",
       "strategie": "La facilité de diffusion internationale rend la coordination entre plateformes plus importante.",
       "critique": "Le recoupement aide à identifier des campagnes, avec un risque de bloquer des recruteurs légitimes.",
-      "messages": "Donner aux candidats un moyen indépendant de vérifier une offre."
+      "messages": "Donner aux candidats un moyen indépendant de vérifier une offre.",
+      "titre": "Des plateformes détectent une campagne russe de recrutement militaire"
     }
   },
   {
@@ -230,7 +242,8 @@
       "metiers": "La facturation à la visite pourrait évoluer vers des indicateurs de conversion vérifiée.",
       "strategie": "Cloudflare valorise ses observations réseau tandis que les robots modifient les volumes facturés.",
       "critique": "La taille de l’échantillon est utile mais sa répartition ne représente pas nécessairement celle de chaque site.",
-      "messages": "Recalculer le coût par visite humaine avant d’augmenter le budget d’hébergement."
+      "messages": "Recalculer le coût par visite humaine avant d’augmenter le budget d’hébergement.",
+      "titre": "Les robots deviennent majoritaires dans les requêtes HTML observées par Cloudflare"
     }
   },
   {
@@ -248,7 +261,8 @@
       "metiers": "L’intégration de partenaires peut demander moins de procédures manuelles de rotation.",
       "strategie": "Cloudflare cherche à rendre ses fonctions hébergées plus adaptées aux traitements sensibles.",
       "critique": "Le jeton est mieux isolé mais une application mal autorisée pourrait toujours provoquer une action indésirable.",
-      "messages": "Contrôler les opérations possibles autant que la confidentialité du jeton."
+      "messages": "Contrôler les opérations possibles autant que la confidentialité du jeton.",
+      "titre": "Cloudflare isole les jetons d’accès du code des Workers"
     }
   },
   {
@@ -266,7 +280,8 @@
       "metiers": "Les achats peuvent mettre en concurrence davantage de configurations pour un même service.",
       "strategie": "La disponibilité régionale aide AWS à retenir les charges déjà hébergées à Stockholm.",
       "critique": "Une alternative supplémentaire élargit le choix mais les résultats varient selon le logiciel et les engagements tarifaires.",
-      "messages": "Comparer le coût par traitement terminé sur la charge réelle."
+      "messages": "Comparer le coût par traitement terminé sur la charge réelle.",
+      "titre": "Les instances M8a d’Amazon arrivent à Stockholm"
     }
   },
   {
@@ -284,7 +299,8 @@
       "metiers": "La refacturation par service pourrait suivre des quotas plus fins.",
       "strategie": "AWS répond au besoin de mutualisation des grands parcs de fichiers.",
       "critique": "Moins de systèmes simplifie l’exploitation mais une panne peut toucher davantage de clients.",
-      "messages": "Dimensionner la consolidation selon la tolérance aux interruptions."
+      "messages": "Dimensionner la consolidation selon la tolérance aux interruptions.",
+      "titre": "AWS relève les limites de volumes et de quotas sur FSx"
     }
   },
   {
@@ -302,7 +318,8 @@
       "metiers": "Les achats éducatifs pourraient faire de la désactivation une condition contractuelle.",
       "strategie": "La confiance des écoles conditionne la diffusion de Gemini auprès des élèves.",
       "critique": "Le contrôle supplémentaire aide les familles mais sa portée dépend des services et comptes concernés.",
-      "messages": "Vérifier le parcours d’un élève avec les options réellement disponibles."
+      "messages": "Vérifier le parcours d’un élève avec les options réellement disponibles.",
+      "titre": "Google conclut un accord avec la FTC sur l’IA et les données des mineurs"
     }
   },
   {
@@ -320,7 +337,8 @@
       "metiers": "Les achats peuvent réexaminer les licences de consolidation existantes.",
       "strategie": "Une porte d’entrée moins chère pourrait favoriser l’adoption des options payantes.",
       "critique": "Le socle est inclus mais les services qui alimentent les alertes et les options avancées peuvent rester payants.",
-      "messages": "Comparer le coût complet à couverture identique."
+      "messages": "Comparer le coût complet à couverture identique.",
+      "titre": "AWS inclut les fonctions de base de Security Hub sans supplément"
     }
   },
   {
@@ -338,7 +356,8 @@
       "metiers": "Les achats audiovisuels pourraient exiger une démonstration sur leurs propres contenus.",
       "strategie": "Le poids commercial des classements rend la représentativité des tests stratégique.",
       "critique": "Un réglage ciblé peut corriger un défaut réel. Une référence dans le code ne prouve pas une manipulation intentionnelle.",
-      "messages": "Reproduire le résultat avec des contenus différents de la mire publique."
+      "messages": "Reproduire le résultat avec des contenus différents de la mire publique.",
+      "titre": "RTINGS interroge LG sur les performances de ses téléviseurs en test"
     }
   },
   {
@@ -357,7 +376,8 @@
       "strategie": "Le recul relatif des débouchés civils laisse une place à un prestataire spécialisé si la demande se regroupe.",
       "critique": "Une clientèle scientifique diversifie les recettes mais les cycles longs rendent le financement incertain.",
       "messages": "Chercher des engagements clients fermes avant de dimensionner la flotte.",
-      "entreprise": "Créée en janvier 2026 par Lauren Lyons, Lore Space vise les missions scientifiques dans l’espace lointain. Les revenus et les commandes fermes ne sont pas précisés."
+      "entreprise": "Créée en janvier 2026 par Lauren Lyons, Lore Space vise les missions scientifiques dans l’espace lointain. Les revenus et les commandes fermes ne sont pas précisés.",
+      "titre": "Lore Space mise sur les missions scientifiques lointaines"
     }
   },
   {
@@ -375,7 +395,8 @@
       "metiers": "Les parcours de commande pourraient proposer des corrections ciblées à l’utilisateur.",
       "strategie": "La compatibilité avec les habitudes PostgreSQL abaisse un obstacle à la migration vers DSQL.",
       "critique": "La reprise est plus fine mais un retour en base n’annule pas un paiement externe déjà exécuté.",
-      "messages": "Définir explicitement les étapes qui doivent rester indivisibles."
+      "messages": "Définir explicitement les étapes qui doivent rester indivisibles.",
+      "titre": "Aurora DSQL autorise les retours partiels dans une transaction"
     }
   },
   {
@@ -393,7 +414,8 @@
       "metiers": "Les équipes financières pourraient refacturer le stockage selon les profils de charge.",
       "strategie": "AWS cherche à garder les traitements exigeants dans son service administré.",
       "critique": "Le réglage fin évite certains surdimensionnements mais multiplie les configurations à maintenir.",
-      "messages": "Distinguer manque de débit et excès de petites opérations avant d’acheter plus de capacité."
+      "messages": "Distinguer manque de débit et excès de petites opérations avant d’acheter plus de capacité.",
+      "titre": "AWS ouvre le réglage des performances de stockage dans ECS"
     }
   },
   {
@@ -411,7 +433,8 @@
       "metiers": "Le support pourrait corréler les incidents de plusieurs plateformes avec un outil commun.",
       "strategie": "La diffusion d’OpenTelemetry incite AWS à faciliter les architectures mixtes.",
       "critique": "Le format ouvert simplifie l’intégration mais le transfert et la conservation des données restent à chiffrer.",
-      "messages": "Mesurer le coût par événement livré et les pertes en cas de panne."
+      "messages": "Mesurer le coût par événement livré et les pertes en cas de panne.",
+      "titre": "CloudWatch transmet directement les journaux au format OpenTelemetry"
     }
   },
   {
@@ -429,7 +452,8 @@
       "metiers": "Les budgets de formation pourraient cibler les processus où la qualité progresse.",
       "strategie": "OpenAI a intérêt à développer les usages chez ses clients existants à mesure que l’équipement se diffuse.",
       "critique": "L’étude documente des comportements réels mais un volume élevé peut aussi refléter des reprises ou des essais infructueux.",
-      "messages": "Fixer un objectif métier avant de suivre la consommation d’IA."
+      "messages": "Fixer un objectif métier avant de suivre la consommation d’IA.",
+      "titre": "Selon OpenAI, l’écart d’usage de l’IA se creuse entre les entreprises"
     }
   },
   {
@@ -447,7 +471,8 @@
       "metiers": "La formation des chercheurs pourrait accorder plus de place à la vérification des résultats intermédiaires.",
       "strategie": "Mieux comprendre les usages scientifiques peut orienter les prochains outils spécialisés de Google.",
       "critique": "Le volume donne une vue détaillée mais les utilisateurs observés ne représentent pas toutes les disciplines.",
-      "messages": "Évaluer ensemble le temps économisé et la reproductibilité."
+      "messages": "Évaluer ensemble le temps économisé et la reproductibilité.",
+      "titre": "Une étude de Google et du MIT examine les usages scientifiques de l’IA"
     }
   },
   {
@@ -466,7 +491,8 @@
       "strategie": "La hausse signalée depuis novembre accroît la pression des élus pour mutualiser les ressources.",
       "critique": "Une coordination accrue facilite la planification mais une demande politique ne garantit aucun financement.",
       "messages": "Distinguer les moyens demandés des crédits effectivement engagés.",
-      "entreprise": "Les 103 signataires sont des élus du Texas. Les acteurs économiques exposés sont les éleveurs, les transformateurs et les distributeurs."
+      "entreprise": "Les 103 signataires sont des élus du Texas. Les acteurs économiques exposés sont les éleveurs, les transformateurs et les distributeurs.",
+      "titre": "Des élus texans demandent une réponse fédérale pour protéger les élevages"
     }
   },
   {
@@ -484,7 +510,8 @@
       "metiers": "La compétence rare pourrait devenir la capacité d’arbitrer entre plusieurs propositions plausibles.",
       "strategie": "Le débat se déplace vers le coût de la vérification à mesure que produire des réponses devient facile.",
       "critique": "La thèse pointe un coût souvent oublié mais l’essai ne le quantifie pas par profession.",
-      "messages": "Inclure le temps de relecture dans le calcul de rentabilité."
+      "messages": "Inclure le temps de relecture dans le calcul de rentabilité.",
+      "titre": "Le coût de la vérification des conseils de l’IA en débat"
     }
   },
   {
@@ -502,7 +529,8 @@
       "metiers": "Les responsables techniques pourraient concentrer les revues sur les paiements et fonctions critiques.",
       "strategie": "Le volume de changements d’une place de marché rend l’attente avant validation coûteuse.",
       "critique": "L’automatisation réduit les files mais une mauvaise classification peut laisser passer un défaut grave.",
-      "messages": "Mesurer les défauts en production par niveau de risque."
+      "messages": "Mesurer les défauts en production par niveau de risque.",
+      "titre": "Meesho confie à l’IA la revue des modifications de code à faible risque"
     }
   },
   {
@@ -520,7 +548,8 @@
       "metiers": "Les commandes de maquettes pourraient devenir plus courtes et plus itératives.",
       "strategie": "Google tente de se différencier par la précision des retouches.",
       "critique": "Une démonstration de flexibilité ne renseigne ni sur la qualité finale ni sur les droits de diffusion.",
-      "messages": "Comparer sur une commande réelle les révisions nécessaires avant livraison."
+      "messages": "Comparer sur une commande réelle les révisions nécessaires avant livraison.",
+      "titre": "Lyria 4 donne plus de contrôle aux créateurs de musique, selon Google"
     }
   },
   {
@@ -539,7 +568,8 @@
       "strategie": "L’essor des marchés prédictifs ravive la concurrence entre différents cadres de supervision.",
       "critique": "Une offre commune simplifierait la distribution mais le litige laisse une incertitude sur son périmètre.",
       "messages": "Préparer des scénarios territoriaux sans présumer de la décision.",
-      "entreprise": "La CFTC est le régulateur fédéral américain des marchés de dérivés. Le recours de 24 États vise sa compétence sur certains contrats et concerne les plateformes de prédiction."
+      "entreprise": "La CFTC est le régulateur fédéral américain des marchés de dérivés. Le recours de 24 États vise sa compétence sur certains contrats et concerne les plateformes de prédiction.",
+      "titre": "Aux États-Unis, 24 États contestent une règle sur les paris sportifs"
     }
   },
   {
@@ -558,7 +588,8 @@
       "strategie": "La concurrence pour les équipements fragilise l’avantage économique de l’hébergement en propre.",
       "critique": "L’autonomie technique protège la maîtrise des données mais expose la fondation au prix des composants.",
       "messages": "Évaluer séparément le coût des équipements et celui du trafic.",
-      "entreprise": "La Wikimedia Foundation, organisation à but non lucratif, héberge Wikipédia et ses autres projets sur environ 2 500 serveurs en propre."
+      "entreprise": "La Wikimedia Foundation, organisation à but non lucratif, héberge Wikipédia et ses autres projets sur environ 2 500 serveurs en propre.",
+      "titre": "Les achats de matériel de Wikimedia atteignent 13 millions de dollars"
     }
   },
   {
@@ -576,7 +607,8 @@
       "metiers": "Le contrôle humain pourrait devenir un critère d’achat des modèles.",
       "strategie": "Cette prise de position répond aux inquiétudes sur le contrôle de la recherche automatisée.",
       "critique": "L’engagement clarifie une intention mais son respect demande des preuves indépendantes.",
-      "messages": "Distinguer politique déclarée et contrôles vérifiables."
+      "messages": "Distinguer politique déclarée et contrôles vérifiables.",
+      "titre": "OpenAI expose ses limites à l’automatisation de la recherche"
     }
   },
   {
@@ -594,7 +626,8 @@
       "metiers": "Les assureurs pourraient développer une expertise spécifique sur les agents autonomes.",
       "strategie": "L’autonomie croissante pose la question de la répartition des pertes potentielles.",
       "critique": "Une prime peut récompenser la prévention mais le manque de données rend les pertes rares difficiles à tarifer.",
-      "messages": "Il s’agit d’une piste de réflexion dont l’assurabilité reste à établir."
+      "messages": "Il s’agit d’une piste de réflexion dont l’assurabilité reste à établir.",
+      "titre": "Des assureurs pourraient-ils évaluer les risques des agents IA en laboratoire ?"
     }
   },
   {
@@ -612,7 +645,8 @@
       "metiers": "Les achats et responsables de la protection des données devront examiner les écarts avec leurs contrats.",
       "strategie": "Cloudflare adapte son cadre commercial aux nouvelles fonctions de détection automatisée.",
       "critique": "Des conditions plus lisibles facilitent la revue mais les clauses négociées peuvent différer du texte standard.",
-      "messages": "Identifier la version du contrat applicable avant la date annoncée."
+      "messages": "Identifier la version du contrat applicable avant la date annoncée.",
+      "titre": "Cloudflare révise ses contrats et sa politique de confidentialité"
     }
   },
   {
@@ -630,7 +664,8 @@
       "metiers": "La frontière entre conception et développement pourrait évoluer pour les modifications simples.",
       "strategie": "CodeRabbit peut rapprocher les retours des utilisateurs du code livré.",
       "critique": "Le cas illustre un parcours individuel et ne démontre aucun gain moyen pour une équipe complète.",
-      "messages": "Mesurer le délai jusqu’à validation, en incluant les corrections demandées."
+      "messages": "Mesurer le délai jusqu’à validation, en incluant les corrections demandées.",
+      "titre": "Chez CodeRabbit, un designer livre une modification avec Codex"
     }
   },
   {
@@ -648,7 +683,8 @@
       "metiers": "Les équipes métier pourraient devenir responsables des critères d’acceptation.",
       "strategie": "NVIDIA a intérêt à ce que les projets de calcul continuent malgré l’incertitude sur les modèles.",
       "critique": "Des tests réutilisables réduisent la dépendance mais leur maintenance a un coût et le fournisseur vend l’infrastructure.",
-      "messages": "Financer d’abord des tests capables d’éclairer une décision de changement de modèle."
+      "messages": "Financer d’abord des tests capables d’éclairer une décision de changement de modèle.",
+      "titre": "NVIDIA recommande d’investir dans les tests des modèles d’IA"
     }
   },
   {
@@ -666,7 +702,8 @@
       "metiers": "Les campagnes saisonnières pourraient faire participer le public à la création des contenus.",
       "strategie": "OpenAI présente ses outils aux familles pendant une période de forte attention.",
       "critique": "L’interactivité peut attirer les visiteurs mais l’usage par des mineurs exige une attention particulière.",
-      "messages": "Tester la modération et le parcours familial avant une opération similaire."
+      "messages": "Tester la modération et le parcours familial avant une opération similaire.",
+      "titre": "OpenAI et le NORAD proposent trois activités créatives pour les fêtes"
     }
   },
   {
@@ -684,7 +721,8 @@
       "metiers": "Les équipes produit et réseau devront synchroniser les changements de protocole.",
       "strategie": "Cloudflare étend son offre au-delà des applications Web classiques.",
       "critique": "La personnalisation affine le filtrage mais une erreur peut aussi bloquer de vrais utilisateurs.",
-      "messages": "Mesurer les refus légitimes pendant les pics avant de généraliser."
+      "messages": "Mesurer les refus légitimes pendant les pics avant de généraliser.",
+      "titre": "Cloudflare ouvre sa protection programmable des flux réseau à tous ses clients éligibles"
     }
   },
   {
@@ -703,7 +741,8 @@
       "strategie": "Après ChatGPT Enterprise, MIXI étend les assistants au travail de production.",
       "critique": "Un prototype rapide démontre une possibilité mais sa fiabilité à grande échelle reste à vérifier.",
       "messages": "Désigner un responsable technique avant de diffuser un prototype.",
-      "entreprise": "Le groupe japonais MIXI édite des jeux mobiles et des services numériques et conçoit le robot Romi. Les essais présentés portent notamment sur des tests de jeu. Aucun chiffre d’affaires communiqué dans cette étude."
+      "entreprise": "Le groupe japonais MIXI édite des jeux mobiles et des services numériques et conçoit le robot Romi. Les essais présentés portent notamment sur des tests de jeu. Aucun chiffre d’affaires communiqué dans cette étude.",
+      "titre": "MIXI teste ses jeux mobiles avec Codex"
     }
   },
   {
@@ -722,7 +761,8 @@
       "strategie": "Ollive cherche à se placer entre exploitants d’agents et assureurs à mesure que les responsabilités se fragmentent.",
       "critique": "Un écart détecté facilite l’audit mais le contrôle ne garantit ni indemnisation ni exhaustivité.",
       "messages": "Distinguer preuve technique, responsabilité et garantie effectivement souscrite.",
-      "entreprise": "Ollive AI développe des outils de contrôle des risques liés aux agents, notamment pour la santé et le droit aux États-Unis. Sa taille et son chiffre d’affaires ne sont pas précisés."
+      "entreprise": "Ollive AI développe des outils de contrôle des risques liés aux agents, notamment pour la santé et le droit aux États-Unis. Sa taille et son chiffre d’affaires ne sont pas précisés.",
+      "titre": "Ollive AI suit les écarts des agents IA pour documenter les litiges"
     }
   },
   {
@@ -740,7 +780,173 @@
       "metiers": "Le support pourrait accompagner un utilisateur directement dans ses logiciels.",
       "strategie": "Le bureau donne à OpenAI accès à des tâches encore absentes des interfaces programmables.",
       "critique": "La couverture applicative est large mais une erreur de clic ou une fenêtre confidentielle peut avoir un coût.",
-      "messages": "Tester sur un poste isolé avec des données fictives."
+      "messages": "Tester sur un poste isolé avec des données fictives.",
+      "titre": "Skydive permet à ChatGPT de piloter un Mac"
+    }
+  },
+  {
+    "id": "01c0ecb41d5f0e6ee712",
+    "url": "https://arstechnica.com/science/2026/12/science-corp-is-making-a-living-brain-implant/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2266497868-2560x1440.jpg",
+    "company": "Science Corp.",
+    "sector": "neuro",
+    "fields": {
+      "faits": "Ars Technica décrit un projet d’implant associant cellules vivantes et électronique chez Science Corp. Le dispositif destiné à la maladie de Parkinson reste en développement.",
+      "objectifs": "Explorer une autre manière de répondre aux symptômes moteurs.",
+      "technologie": "Le projet associe une composante biologique à un dispositif électronique. La source ne présente pas de bénéfice clinique établi chez les patients.",
+      "valeur": "Pour les partenaires de recherche, le projet ouvre une piste de comparaison avec les interfaces entièrement électroniques.",
+      "si": "Distinguer les données expérimentales et cliniques, contrôler les accès et garantir la traçabilité des versions du dispositif.",
+      "metiers": "Les fabricants de dispositifs et partenaires cliniques pourraient devoir coordonner des compétences aujourd’hui séparées.",
+      "strategie": "Science Corp. se différencie des concurrents centrés sur la communication en visant une autre indication.",
+      "critique": "La combinaison de deux approches élargit les possibilités de recherche mais complique la démonstration de sécurité et d’efficacité.",
+      "messages": "Pour une décision de partenariat, distinguer la maturité de la recherche des perspectives commerciales.",
+      "entreprise": "Science Corp., créée en 2021 par Max Hodak, développe des interfaces cerveau-machine. Ars Technica indique que la société a levé plus de 900 millions de dollars depuis sa création.",
+      "secteur": "Science Corp. et Neuralink s’adressent à des besoins différents. Les fabricants doivent associer laboratoires, établissements et financeurs avant commercialisation. Les 900 millions de dollars cités concernent le financement de Science Corp. La taille du marché visé reste inconnue.",
+      "historique": "En 2024, le GAO américain soulignait les défis de confidentialité et de gouvernance des interfaces cerveau-machine. Le projet décrit en 2026 porte aussi sur la maîtrise d’un dispositif associant électronique et vivant.",
+      "references": {
+        "historique": "https://www.gao.gov/products/gao-25-106952",
+        "secteur": "https://arstechnica.com/science/2026/12/science-corp-is-making-a-living-brain-implant/"
+      },
+      "titre": "Science Corp. développe un implant cérébral biohybride"
+    }
+  },
+  {
+    "id": "9b550e3fb1ddce7f832e",
+    "url": "https://arstechnica.com/space/2026/12/esa-member-states-approve-1-of-funding-required-for-human-spaceflight-program/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/More_power_first_Ariane_6_with_four_boosters_launched-2-1152x648-1797461382.jpg",
+    "company": "ESA",
+    "sector": "space",
+    "fields": {
+      "faits": "Les États membres de l’ESA autorisent une réaffectation de 260 millions d’euros. Environ 100 millions seraient consacrés aux études d’un véhicule habité. La décision sur le programme complet est attendue en 2028.",
+      "objectifs": "Évaluer la possibilité d’un accès européen autonome au vol habité.",
+      "technologie": "Les études portent sur le véhicule, la sécurité de l’équipage et la compatibilité avec un lanceur européen.",
+      "valeur": "Les industriels peuvent comparer plusieurs concepts avant de s’engager dans une production lourde.",
+      "si": "Définir des formats de simulation partagés entre les équipes et tracer les versions des exigences de sécurité.",
+      "metiers": "Les fournisseurs pourraient obtenir des contrats d’étude sans garantie de production ultérieure.",
+      "strategie": "L’Europe cherche à préserver une option d’autonomie avant de décider du financement du programme.",
+      "critique": "Les études réduisent les incertitudes techniques mais l’enveloppe résulte d’une réaffectation de crédits existants.",
+      "messages": "Séparer les études financées des perspectives de commandes à partir de 2028.",
+      "entreprise": "L’Agence spatiale européenne coordonne les programmes spatiaux de ses 23 États membres. Elle répartit l’évaluation de ce projet entre plusieurs équipes industrielles européennes.",
+      "titre": "L’ESA finance les premières études d’un véhicule spatial habité européen"
+    }
+  },
+  {
+    "id": "a9e79e8ade0e86345d99",
+    "url": "https://openai.com/business/customer-stories/perfectted",
+    "image_url": "https://images.ctfassets.net/kftzwdyauwt9/3kRSpMssDsj2roQwcMpnCp/6398dae8b98033ed84cfaf6a7ec747de/PerfectTed-SEO.png?w=1600&h=900&fit=fill",
+    "company": "PerfectTed",
+    "sector": "ai",
+    "fields": {
+      "faits": "Dans une étude publiée par OpenAI, PerfectTed décrit des usages de ChatGPT, de Codex et de l’API pour ses campagnes et ses événements.",
+      "objectifs": "Réaliser davantage de maquettes et de tâches de coordination en interne.",
+      "technologie": "Une idée décrite à l’oral est transformée en propositions visuelles puis en fichiers pour l’impression d’un décor.",
+      "valeur": "Les équipes peuvent montrer plus tôt un prototype aux distributeurs et fournisseurs.",
+      "si": "Valider les fichiers avant fabrication et encadrer l’accès aux documents de campagne.",
+      "metiers": "Les prestataires externes pourraient intervenir plus tard, sur les versions prêtes à produire.",
+      "strategie": "PerfectTed cherche à soutenir sa distribution internationale avec une équipe réduite.",
+      "critique": "La marque attribue des gains de temps aux outils, mais cette étude publiée par le fournisseur ne comporte pas de groupe de comparaison.",
+      "messages": "Comparer le délai de campagne complet et le coût des corrections avant de généraliser.",
+      "entreprise": "PerfectTed vend du matcha et des boissons prêtes à consommer. La marque indique être présente dans plus de 50 000 points de vente dans plus de 50 pays.",
+      "titre": "PerfectTed utilise l’IA pour préparer ses campagnes et ses événements"
+    }
+  },
+  {
+    "id": "cdd6332d9fef4dced80f",
+    "url": "https://arstechnica.com/ai/2026/12/open-models-had-a-moment-this-year-heres-what-you-need-to-know-about-them/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/open-models-year-2026-1152x648.jpg",
+    "company": null,
+    "sector": "ai",
+    "fields": {
+      "faits": "Ars Technica revient sur la diffusion en 2026 des modèles à poids ouverts et les différences avec le logiciel libre.",
+      "objectifs": "Clarifier les droits réels et le coût des solutions accessibles aux entreprises.",
+      "technologie": "Les poids sont les paramètres appris par le modèle. Leur téléchargement ne donne pas forcément accès aux données d’entraînement ni à tous les droits de modification.",
+      "valeur": "Les intégrateurs peuvent adapter certains modèles et proposer un hébergement choisi par le client.",
+      "si": "Vérifier la licence de chaque version, le coût des serveurs, les mises à jour et les contrôles de sécurité.",
+      "metiers": "Un éditeur pourrait passer d’une facturation à la requête à une prestation d’exploitation et de maintenance.",
+      "strategie": "La multiplication des agents et des appels aux modèles rend les coûts variables plus visibles.",
+      "critique": "L’hébergement interne donne davantage de contrôle mais transfère des responsabilités techniques à l’entreprise.",
+      "messages": "Comparer licence, qualité et coût complet sur la même charge de travail.",
+      "entreprise": "L’article compare des modèles à poids ouverts aux offres propriétaires, notamment celles d’OpenAI et d’Anthropic. OpenAI développe les modèles GPT, ChatGPT et des outils pour développeurs. Son rapport de 2025 recense plus d’un million d’entreprises clientes, tous produits confondus.",
+      "references": {
+        "entreprise": "https://openai.com/business/guides-and-resources/the-state-of-enterprise-ai-2025-report/"
+      },
+      "titre": "Modèles à poids ouverts et logiciels libres, quelles différences ?"
+    }
+  },
+  {
+    "id": "52a611d3e9a7a343ef22",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/dynamodb-caching-eusc/",
+    "image_url": null,
+    "company": "AWS",
+    "sector": "cloud",
+    "fields": {
+      "faits": "AWS rend la mise en cache de DynamoDB avec ElastiCache Serverless pour Valkey disponible dans son cloud souverain européen en Allemagne.",
+      "objectifs": "Accélérer les lectures répétées des applications hébergées dans cette région.",
+      "technologie": "Un cache conserve les données fréquemment lues en mémoire pour éviter de solliciter la base à chaque requête.",
+      "valeur": "Un éditeur peut réduire les attentes des utilisateurs lorsque plusieurs consultations portent sur les mêmes données.",
+      "si": "Définir les règles de rafraîchissement et mesurer le taux de réponses périmées après une modification.",
+      "metiers": "Les équipes peuvent différencier les parcours acceptant un léger décalage et ceux qui nécessitent les dernières données.",
+      "strategie": "AWS étoffe les services disponibles dans une région destinée aux clients ayant des contraintes de localisation.",
+      "critique": "Le cache peut accélérer les lectures mais il ajoute une dépense et une copie de données à gouverner.",
+      "messages": "Comparer les temps de réponse et les exigences de fraîcheur pour chaque usage.",
+      "titre": "AWS étend le cache DynamoDB à son cloud souverain européen"
+    }
+  },
+  {
+    "id": "6491331f1b4466f21e99",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/private-ca-synchronous-issuance/",
+    "image_url": null,
+    "company": "AWS",
+    "sector": "cyber",
+    "fields": {
+      "faits": "AWS Private CA peut délivrer un certificat et sa chaîne dans une réponse unique. AWS relève aussi les capacités de traitement des demandes.",
+      "objectifs": "Simplifier la délivrance de certificats lors des pics de connexion et des déploiements.",
+      "technologie": "Le client reçoit le certificat dans la réponse initiale au lieu de demander régulièrement si le traitement est terminé.",
+      "valeur": "Les intégrateurs peuvent simplifier le démarrage des équipements et des applications des clients.",
+      "si": "Contrôler les délais d’attente, les reprises après erreur et les quotas effectifs lors des renouvellements simultanés.",
+      "metiers": "Les opérations de renouvellement d’un parc pourraient nécessiter moins de coordination manuelle.",
+      "strategie": "L’automatisation des infrastructures multiplie les identités de services à gérer rapidement.",
+      "critique": "La réponse directe simplifie le code mais une panne du service d’émission peut toujours bloquer un déploiement.",
+      "messages": "Tester un renouvellement en masse avec une indisponibilité simulée du service.",
+      "titre": "AWS simplifie la délivrance de certificats privés"
+    }
+  },
+  {
+    "id": "94a2cf5b91bcc0813d44",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-time-off-api/",
+    "image_url": null,
+    "company": "AWS",
+    "sector": "cloud",
+    "fields": {
+      "faits": "Amazon Connect Customer ouvre des interfaces de gestion des demandes et soldes de congés des conseillers.",
+      "objectifs": "Relier le centre de contact au logiciel de ressources humaines.",
+      "technologie": "Les interfaces permettent à un outil autorisé de consulter ou modifier les demandes et les soldes.",
+      "valeur": "Les conseillers pourraient suivre leurs absences sans ressaisie par les responsables.",
+      "si": "Définir quel outil fait autorité sur les soldes et tester les conflits entre deux modifications.",
+      "metiers": "Les responsables du planning pourraient anticiper plus tôt les besoins de remplacement.",
+      "strategie": "AWS élargit Connect aux processus administratifs des centres de contact.",
+      "critique": "L’intégration réduit la ressaisie mais des règles de calcul différentes peuvent créer des écarts entre outils.",
+      "messages": "Désigner le système de référence avant d’autoriser les mises à jour croisées.",
+      "titre": "Amazon Connect ouvre ses interfaces de gestion des congés aux logiciels RH"
+    }
+  },
+  {
+    "id": "fc8d78442ffc0922d55e",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-time-off-event-stream/",
+    "image_url": null,
+    "company": "AWS",
+    "sector": "cloud",
+    "fields": {
+      "faits": "Amazon Connect Customer propose un flux d’événements pour suivre les changements de statut des demandes de congés.",
+      "objectifs": "Informer les logiciels RH des changements sans consultation permanente.",
+      "technologie": "Chaque création ou décision génère un événement qu’une application abonnée peut traiter.",
+      "valeur": "Les plannings peuvent refléter plus rapidement les absences approuvées et les équipes adapter la couverture téléphonique.",
+      "si": "Prévoir le traitement des événements reçus deux fois, en retard ou dans le désordre.",
+      "metiers": "Le centre de contact pourrait passer de rapprochements périodiques à une actualisation continue des disponibilités.",
+      "strategie": "AWS complète ses interfaces de gestion des absences par une transmission automatique des changements.",
+      "critique": "Les notifications réduisent le délai de synchronisation mais un message perdu peut laisser un planning incohérent.",
+      "messages": "Associer les notifications à une vérification périodique des soldes et statuts.",
+      "titre": "Amazon Connect transmet les changements de congés en temps réel"
     }
   }
 ]

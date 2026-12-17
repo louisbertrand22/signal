@@ -129,7 +129,19 @@ def prepare_collection(url, cards, feeds, preview, since):
                 on conflict do nothing returning version
             """).fetchone():
                 conn.execute((MIGRATIONS / "20261217000200_briefs.sql").read_text(encoding="utf-8"))
-                # Backfill existing rows only. Keep editorial overrides, IDs and bookmarks.
+            if conn.execute("""
+                insert into public.signal_bootstrap (version) values (6)
+                on conflict do nothing returning version
+            """).fetchone():
+                with conn.cursor() as cursor:
+                    cursor.executemany("""
+                        update public.ai_analysis s set brief = s.brief || %s
+                        from public.articles a where a.id = s.article_id and s.article_id = %s
+                          and a.url = %s and s.brief->>'origin' = 'archive' and not (s.brief ? 'titre')
+                    """, [(Jsonb({"titre": row["brief"]["titre"]}), row["id"], row["url"])
+                          for row in cards + briefing.archives() if (row.get("brief") or {}).get("titre")])
+            # A previous collector can finish after the schema upgrade. Check for late arrivals too.
+            if conn.execute("select exists(select from public.ai_analysis where brief is null)").fetchone()[0]:
                 with conn.cursor() as cursor:
                     cursor.executemany("""
                         update public.ai_analysis s
@@ -138,7 +150,6 @@ def prepare_collection(url, cards, feeds, preview, since):
                         where a.id = s.article_id and a.id = %s and a.url = %s and s.brief is null
                     """, [(Jsonb(row["brief"]), row.get("image_url"), row["id"], row["url"])
                           for row in cards + briefing.archives() if row.get("brief")])
-                backfill_coverage(conn)
             # Enrol newly configured feeds once. Never re-enable a disabled source.
             with conn.cursor() as cursor:
                 cursor.executemany("""
@@ -151,6 +162,7 @@ def prepare_collection(url, cards, feeds, preview, since):
             """).fetchone()
             if first_run:
                 print("Cartes locales importées :", insert_cards(conn, cards))
+            backfill_coverage(conn)
         active = dict(conn.execute("select publisher, feed_url from public.sources where enabled").fetchall())
         known = {row[0] for row in conn.execute("select rtrim(url, '/') from public.articles")}
         if conn.execute("select to_regclass('public.article_duplicates') is not null").fetchone()[0]:

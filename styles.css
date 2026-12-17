@@ -218,3 +218,6 @@ summary::-webkit-details-marker { display: none; }
 #watch > div { max-height: 52dvh; overflow-y: auto; overscroll-behavior: contain; padding: 10px 0; }
 #watch a { display: block; }
 #watch p { margin: 6px 0 12px; }
+.original-title { margin-top: 12px; font-size: .87rem; color: var(--muted); }
+.original-title summary { cursor: pointer; }
+.original-title p { margin: 6px 0; }

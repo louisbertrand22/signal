@@ -31,7 +31,8 @@ window.signalFeed = [
         "secteur": "https://www.verizon.com/business/resources/Tb76/reports/2025-dbir-data-breach-investigations-report.pdf#page=15",
         "historique": "https://www.verizon.com/business/resources/T789/reports/2024-dbir-data-breach-investigations-report.pdf#page=8"
       },
-      "origin": "archive"
+      "origin": "archive",
+      "titre": "Brex teste Daybreak pour classer les alertes de sécurité"
     },
     "image_url": "https://images.ctfassets.net/kftzwdyauwt9/7omwz5toXEEIoR80XCUdPR/10f86cf2d5f268d2e521761b6064b08b/Brex-Focus-SEO.png?w=1600&h=900&fit=fill"
   },
@@ -295,7 +296,8 @@ window.signalFeed = [
         "secteur": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
         "historique": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2"
       },
-      "origin": "archive"
+      "origin": "archive",
+      "titre": "Google présente les usages de Gemini 4 dans les simulations scientifiques"
     },
     "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/accelerating-science__header__16x9.width-1300.png"
   },

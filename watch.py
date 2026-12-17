@@ -259,11 +259,16 @@ def harvest(sources, legacy_fetch):
         except Exception as error:
             items, note = [], "Lecture impossible · " + type(error).__name__
         items.sort(key=lambda i: (i["date"], i["published_at"] or ""), reverse=True)
+        if items and items[0]["date"] < (datetime.now(PARIS).date() - timedelta(days=7)).isoformat():
+            note = f"Dernière publication visible le {items[0]['date']} · fraîcheur non garantie"
         return items, dict(publisher=name, url=source[2], total=len(items), note=note,
                            latest=items[0]["date"] if items else None, group=GROUPS.get(name, "primary"))
     with ThreadPoolExecutor(max_workers=10) as pool:
         public = pool.map(one, (s for s in sources if not s[0].startswith("@")))
-        social = [one(s) for s in sources if s[0].startswith("@")]
+        handles = [s for s in sources if s[0].startswith("@")]
+        # Distribute the first positions over successive runs if the public endpoint rate-limits us.
+        offset = (int(datetime.now(timezone.utc).timestamp()) // 7200 * 7) % max(len(handles), 1)
+        social = [one(s) for s in handles[offset:] + handles[:offset]]
         return list(public) + social
 
 # Distinguish the editorial origin of related coverage. Two brands of the same
@@ -282,7 +287,7 @@ TOPIC = re.compile(r"\b(ai|agi|ia|intelligence artificielle|llms?|agents?|chatgp
                    r"spatial\w*|space\w*|rocket\w*|orbit\w*|nasa|satellite\w*|biotech\w*|drug|clinical|medic\w*|"
                    r"energy|énergie|solar|solaire|nuclear|nucléaire|batter\w+|fusion|research\w*|science|scient\w+|"
                    r"breakthrough|technology|technologie\w*|innovation\w*|discovery|découverte)\b", re.I)
-SKIP = re.compile(r"\b(black friday|deals?|gift guide|coupons?|promo\w*|giveaway|soldes|bons? plans?|"
+SKIP = re.compile(r"\b(black friday|cyber monday|best deals?|deals of the|gift guide|coupons?|promo\w*|giveaway|soldes|bons? plans?|"
                   r"shopping|podcast|webinar|webinaire|horoscope|livestream|best of|what to watch|concours|"
                   r"you won.t believe|il faut absolument|ce que vous devez savoir|quiz|prix cassé|calendrier de l.avent)\b", re.I)
 MAJOR = re.compile(r"\b(launch\w*|lanc\w*|acqui\w*|rach[èe]t\w*|antitrust|regulat\w*|regulator|régul\w*|"

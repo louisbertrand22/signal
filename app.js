@@ -49,8 +49,10 @@ const query = $('#query');
 const profileMenu = $('#account');
 const optionsMenu = $('#options');
 function displayArticle(a) {
-  if (!a.generated || a.reviewed || a.ai_checked) return a;
-  return { ...a, sourceOnly: true, title: a.source_title || `Lire la source · ${a.publisher}`,
+  if (!a.generated || a.reviewed) return a;
+  const title = ['archive', 'ai'].includes(a.brief?.origin) && a.brief?.titre;
+  if (a.ai_checked) return a.brief?.origin === 'archive' && title ? { ...a, title } : a;
+  return { ...a, sourceOnly: true, title: title || a.source_title || `Lire la source · ${a.publisher}`,
     summary: null, meaning: null, CEO: null, board: null, DSI: null };
 }
 const escapeText = text => String(text ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;')
@@ -233,6 +235,7 @@ function analysis(a) {
     <div class="content">
       ${coverage(a, true)}
       <h2 class="headline" id="detail-title">${escapeText(a.title)}</h2>
+      ${a.source_title && a.source_title !== a.title ? `<details class="original-title"><summary>Titre original</summary><p>${escapeText(a.source_title)}</p></details>` : ''}
       ${dossier(a)}
       ${impacts.length ? '<h3 class="section-title change">Pour le comité de direction</h3>' : ''}
       ${impacts.map(([symbol, title, text]) =>
@@ -322,7 +325,7 @@ function visibleArticles() {
     if (a.grouped_into && articleById(a.grouped_into)) return false;
     if (state.topic !== 'all' && a.topic !== state.topic && !(state.topic === 'ai' && a.topic === 'models')) return false;
     if (!terms.length) return true;
-    const fields = [a.title, a.summary, a.publisher, a.meaning, a.CEO, a.board, a.DSI, topics[a.topic],
+    const fields = [a.title, a.source_title, a.summary, a.publisher, a.meaning, a.CEO, a.board, a.DSI, topics[a.topic],
       ...sections.map(([key]) => a.brief?.[key]), ...(a.coverage?.sources || []).map(row => row.publisher)];
     const searchable = simplify(fields.join(' '));
     return terms.every(term => searchable.includes(term));
