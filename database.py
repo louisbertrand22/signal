@@ -140,16 +140,20 @@ def prepare_collection(url, cards, feeds, preview, since):
                           and a.url = %s and s.brief->>'origin' = 'archive' and not (s.brief ? 'titre')
                     """, [(Jsonb({"titre": row["brief"]["titre"]}), row["id"], row["url"])
                           for row in cards + briefing.archives() if (row.get("brief") or {}).get("titre")])
-            # A previous collector can finish after the schema upgrade. Check for late arrivals too.
-            if conn.execute("select exists(select from public.ai_analysis where brief is null)").fetchone()[0]:
-                with conn.cursor() as cursor:
-                    cursor.executemany("""
-                        update public.ai_analysis s
-                        set brief = %s, image_url = coalesce(s.image_url, %s)
-                        from public.articles a
-                        where a.id = s.article_id and a.id = %s and a.url = %s and s.brief is null
-                    """, [(Jsonb(row["brief"]), row.get("image_url"), row["id"], row["url"])
-                          for row in cards + briefing.archives() if row.get("brief")])
+            # Reconcile late arrivals and editorial corrections in one statement. Never
+            # replace an existing archive entry or a human review with generated prose.
+            archive = briefing.archives()
+            editions = [dict(id=row["id"], url=row["url"], brief=row["brief"], image_url=row.get("image_url"))
+                        for row in cards + archive if (row.get("brief") or {}).get("origin") == "archive"]
+            conn.execute("""
+                update public.ai_analysis s
+                set brief = e.brief, image_url = coalesce(s.image_url, e.image_url)
+                from public.articles a join jsonb_to_recordset(%s)
+                    as e(id text, url text, brief jsonb, image_url text)
+                    on a.id = e.id and a.url = e.url
+                where s.article_id = a.id and (s.brief is null or
+                  (s.generated and not s.reviewed and s.brief->>'origin' in ('source', 'ai')))
+            """, (Jsonb(editions),))
             # Enrol newly configured feeds once. Never re-enable a disabled source.
             with conn.cursor() as cursor:
                 cursor.executemany("""
@@ -163,6 +167,9 @@ def prepare_collection(url, cards, feeds, preview, since):
             if first_run:
                 print("Cartes locales importées :", insert_cards(conn, cards))
             backfill_coverage(conn)
+            linked = [(row["id"], ref) for row in archive for ref in row.get("related", [])]
+            add_references(conn, linked)
+            remember_duplicates(conn, [(ref["url"].rstrip("/"), article_id) for article_id, ref in linked])
         active = dict(conn.execute("select publisher, feed_url from public.sources where enabled").fetchall())
         known = {row[0] for row in conn.execute("select rtrim(url, '/') from public.articles")}
         if conn.execute("select to_regclass('public.article_duplicates') is not null").fetchone()[0]:
@@ -199,21 +206,30 @@ def backfill_source_titles(url, titles):
 
 
 def backfill_coverage(conn):
-    # Three views on the same Lyria release. Retain the original deep links and private interactions.
-    ids = ["b56d6877563cbbc3d76b", "6aa745407325e8c679d1", "65243fa546e0dd39e442"]
-    rows = conn.execute("""
-        select id,publisher,url,date,published_at,title from public.signal_feed where id = any(%s)
-    """, (ids,)).fetchall()
-    if not any(row[0] == ids[0] for row in rows):
-        return
-    refs = [watch.reference(dict(publisher=name, url=url, title=title, date=day.isoformat(),
-                                 published_at=stamp.isoformat() if stamp else None))
-            for _, name, url, day, stamp, title in sorted(rows, key=lambda row: ids.index(row[0]))]
-    conn.execute("""
-        update public.ai_analysis set coverage = %s,
-          grouped_into = case when article_id <> %s then %s end
-        where article_id = any(%s) and coverage is null
-    """, (Jsonb(dict(sources=refs, checks=[])), ids[0], ids[0], ids))
+    # Keep every saved ID and permalink when merging pre-existing coverage.
+    for ids in (["b56d6877563cbbc3d76b", "6aa745407325e8c679d1", "65243fa546e0dd39e442"],
+                ["db0dc8bb8f4891559202", "37b5fc12c111a42cd9c1"]):
+        rows = conn.execute("""
+            select id,publisher,url,date,published_at,title,coverage from public.signal_feed where id = any(%s)
+        """, (ids,)).fetchall()
+        if len(rows) < 2 or not any(row[0] == ids[0] for row in rows):
+            continue
+        refs = {}
+        checks = set()
+        for _, name, url, day, stamp, title, coverage in sorted(rows, key=lambda row: ids.index(row[0])):
+            ref = watch.reference(dict(publisher=name, url=url, title=title, date=day.isoformat(),
+                                       published_at=stamp.isoformat() if stamp else None))
+            refs.setdefault(url, ref)
+            if coverage:
+                refs.update((row["url"], row) for row in coverage["sources"])
+                checks.update(coverage.get("checks", []))
+        combined = Jsonb(dict(sources=list(refs.values()), checks=sorted(checks)))
+        conn.execute("""
+            update public.ai_analysis set coverage = %s,
+              grouped_into = case when article_id <> %s then %s end
+            where article_id = any(%s) and (coverage is distinct from %s
+              or (article_id <> %s and grouped_into is null))
+        """, (combined, ids[0], ids[0], ids, combined, ids[0]))
 
 
 def report_watch(url, reports):
@@ -245,11 +261,15 @@ def publish(url, cards, duplicates, additions=()):
     with connect(url) as conn:
         count = insert_cards(conn, cards, model="Qwen3-1.7B-Q8_0")
         add_references(conn, additions)
-        if duplicates:
-            with conn.cursor() as cursor:
-                cursor.executemany("""
-                    insert into public.article_duplicates (source_url, article_id)
-                    select %s, id from public.articles where id = %s
-                    on conflict (source_url) do nothing
-                """, duplicates)
+        remember_duplicates(conn, duplicates)
     print("Nouvelles cartes enregistrées dans Supabase :", count)
+
+
+def remember_duplicates(conn, duplicates):
+    if duplicates:
+        with conn.cursor() as cursor:
+            cursor.executemany("""
+                insert into public.article_duplicates (source_url, article_id)
+                select %s, id from public.articles where id = %s
+                on conflict (source_url) do nothing
+            """, duplicates)

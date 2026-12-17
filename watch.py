@@ -41,7 +41,7 @@ def canonical(url):
     p = urlsplit(url)
     if p.scheme != "https" or not p.hostname or p.netloc != p.hostname or "\\" in url or any(c.isspace() for c in url):
         return ""
-    args = [(k, v) for k, v in parse_qsl(p.query) if not k.startswith("utm_") and k not in ("fbclid", "gclid", "mc_cid")]
+    args = [(k, v) for k, v in parse_qsl(p.query) if not k.startswith(("utm_", "syn-")) and k not in ("fbclid", "gclid", "mc_cid")]
     return urlunsplit(("https", p.hostname, p.path, urlencode(args), ""))
 
 
@@ -274,7 +274,7 @@ def harvest(sources, legacy_fetch):
 # Distinguish the editorial origin of related coverage. Two brands of the same
 # newsroom, or two Google blogs, must not count as independent confirmation.
 OWNERS = {
-    **dict.fromkeys(("Google", "DeepMind", "Google DeepMind", "Google Research"), "Google"),
+    **dict.fromkeys(("Google", "Google Blog", "DeepMind", "Google DeepMind", "Google Research"), "Google"),
     "Anthropic News": "Anthropic", "AWS Blogs": "AWS", "Microsoft Security": "Microsoft",
     "Microsoft Research": "Microsoft", "Ars Technica": "Condé Nast", "WIRED": "Condé Nast",
     "Numerama": "Humanoid", "Frandroid": "Humanoid", "Hugging Face Papers": "arXiv",

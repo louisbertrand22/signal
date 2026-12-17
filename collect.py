@@ -198,7 +198,7 @@ def generate(article):
         valid = False
     # Numbers absent from the source need human review.
     numbers = set(re.findall(r"\d+", " ".join(fields.values())))
-    if not numbers.issubset(re.findall(r"\d+", source)):
+    if not briefing.faithful_language(" ".join(fields.values()), source) or not numbers.issubset(re.findall(r"\d+", source)):
         valid = False
     card = {k: article[k] for k in ("id", "publisher", "url", "topic", "date", "published_at")}
     return dict(card, **fields, source_title=article["headline"], generated=True, reviewed=False, ai_checked=valid)
@@ -229,6 +229,8 @@ def check_duplicate(article, recent):
     terms = title | match_terms(article["excerpt"])
     matches = []
     for card in recent:
+        if article["headline"].casefold() == card["title"].casefold() and article["publisher"] != card["publisher"]:
+            return card["id"], False
         other_title = match_terms(card["title"])
         shared = terms & (other_title | match_terms(card["summary"]))
         if shared:
@@ -249,7 +251,13 @@ def check_duplicate(article, recent):
     if decision == "distinct":
         return None, False
     if decision in options:
-        return options[decision]["id"], False
+        match = options[decision]
+        # An obvious difference in product versions must survive a model false positive.
+        versions = [set(re.findall(r"\b\d+\.\d+(?:\.\d+)*\b", title))
+                    for title in (article["headline"], match["title"])]
+        if all(versions) and versions[0].isdisjoint(versions[1]):
+            return None, False
+        return match["id"], False
     return None, True
 
 
@@ -378,6 +386,7 @@ def update(limit, preview):
             return
     else:
         known = {card["url"].rstrip("/") for card in cards}
+    known.update(watch.canonical(link).rstrip("/") for link in list(known))
     previous = set(known)
     batches = []
     reports = []

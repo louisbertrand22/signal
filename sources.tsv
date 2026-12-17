@@ -17,7 +17,7 @@ primary	ai	Meta AI	https://ai.meta.com/blog/	html
 primary	tech	Microsoft Research	https://www.microsoft.com/en-us/research/feed/	rss
 primary	models	Mistral AI	https://mistral.ai/news	html
 primary	tech	Apple	https://www.apple.com/newsroom/rss-feed.rss	rss
-primary	tech	Google	https://blog.google/rss/	rss
+primary	tech	Google Blog	https://blog.google/rss/	rss
 primary	cloud	AWS Blogs	https://aws.amazon.com/blogs/aws/feed/	rss
 primary	ai	Hugging Face	https://huggingface.co/blog/feed.xml	rss
 primary	models	DeepSeek	https://api.github.com/orgs/deepseek-ai/repos?sort=created	github

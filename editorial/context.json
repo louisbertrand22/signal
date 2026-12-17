@@ -75,6 +75,42 @@
     "Apple": [
       "Apple conçoit et commercialise des appareils et des services numériques. Son chiffre d’affaires a atteint 114,5 milliards de dollars au trimestre clos en septembre 2026, en progression de 12 % sur un an.",
       "https://images.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/"
+    ],
+    "Ardian": [
+      "Ardian gère des investissements non cotés pour le compte d’investisseurs. La société déclarait plus de 200 milliards de dollars d’actifs sous gestion en mars 2026.",
+      "https://www.ardian.com/news-insights/article/200bn-aum-confirms-ardian-among-largest-managers-europe"
+    ],
+    "Strava": [
+      "Strava exploite une plateforme de suivi sportif et propose des abonnements. En décembre 2026, l’entreprise revendiquait plus de 250 millions d’inscrits, tous types de comptes confondus.",
+      "https://press.strava.com/articles/strava-reaches-a-quarter-billion-users-and-3-2b-valuation"
+    ],
+    "Alibaba Cloud": [
+      "Alibaba Cloud est la division de services cloud du groupe Alibaba. Son pôle Cloud Intelligence a enregistré 158,13 milliards de yuans de chiffre d’affaires sur l’exercice 2026, en hausse de 34 %.",
+      "https://data.alibabagroup.com/ir_filings/SEC/BABA/000119312526231755/baba-20260331.htm"
+    ],
+    "Hyundai": [
+      "Le constructeur Hyundai Motor Company a vendu au détail environ 4,11 millions de véhicules dans le monde en 2025, en hausse de 2 % sur un an.",
+      "https://www.hyundai.com/worldwide/en/newsroom/detail/0000001111"
+    ],
+    "Linux": [
+      "Linux est un projet libre auquel contribuent des développeurs et des entreprises. Le noyau a 35 ans en 2026. Les distributeurs de systèmes assurent chacun la livraison des mises à jour à leurs utilisateurs.",
+      "https://www.linuxfoundation.org/hubfs/Research%20Reports/LFResearch_35YearsofLinux_Report_2026.pdf?hsLang=en#page=13"
+    ],
+    "Apollo": [
+      "Apollo Global Management gère des actifs et développe des solutions de financement. Il déclarait 938 milliards de dollars d’actifs sous gestion fin 2025. Goldman Sachs est une banque d’investissement.",
+      "https://ir.apollo.com/sec-filings/content/0001858681-26-000013/apo-20251231.htm"
+    ],
+    "Samsung": [
+      "Samsung Electronics commercialise des composants et des appareils électroniques. Son chiffre d’affaires consolidé au quatrième trimestre 2025 atteignait 93 800 milliards de wons.",
+      "https://news.samsung.com/global/samsung-electronics-announces-fourth-quarter-and-fy-2025-results"
+    ],
+    "STMicroelectronics": [
+      "STMicroelectronics conçoit et fabrique des semi-conducteurs. Le groupe franco-italien a enregistré 11,8 milliards de dollars de chiffre d’affaires en 2025, en baisse de 11,1 %.",
+      "https://newsroom.st.com/media-center/press-item.html/c3383.html"
+    ],
+    "Tesla": [
+      "Tesla fabrique des véhicules électriques et développe des services de mobilité autonome. Le constructeur a livré plus de 1,63 million de véhicules en 2025, toutes catégories confondues.",
+      "https://ir.tesla.com/press-release/tesla-fourth-quarter-2025-production-deliveries-deployments"
     ]
   },
   "sectors": {
@@ -149,6 +185,12 @@
       "https://www.nass.usda.gov/Quick_Stats/Ag_Overview/stateOverview.php?state=TEXAS",
       "La source rapporte un triplement des cas depuis le début de novembre. Elle ne donne pas de série homogène sur trois ans permettant d’en déduire une tendance de long terme.",
       "https://arstechnica.com/health/2026/12/texas-lawmakers-beg-trump-for-operation-warp-speed-approach-to-screwworm-surge/"
+    ],
+    "mobility": [
+      "En Californie, deux administrations interviennent notamment dans le parcours des opérateurs, le DMV pour les véhicules et la CPUC pour le transport de passagers. Tesla fait face à Waymo sur un marché qui relie constructeurs, exploitants de flotte, assureurs et voyageurs.",
+      "https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/autonomous-vehicle-programs/autonomous-vehicle-program-permits-issued",
+      "Les autorisations détaillées par le régulateur californien distinguent depuis plusieurs années les essais, les pilotes de transport et le déploiement commercial. La demande actuelle de Tesla se situe encore au stade des essais.",
+      "https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/autonomous-vehicle-programs/autonomous-vehicle-program-permits-issued"
     ]
   }
 }

@@ -948,5 +948,341 @@
       "messages": "Associer les notifications à une vérification périodique des soldes et statuts.",
       "titre": "Amazon Connect transmet les changements de congés en temps réel"
     }
+  },
+  {
+    "id": "06ed98457d9c0c312f5b",
+    "url": "https://www.lemonde.fr/pixels/article/2026/12/17/ardian-la-societe-de-gestion-victime-d-une-cyberattaque-qualifiee-d-incident-majeur_6822552_4408996.html",
+    "image_url": null,
+    "company": "Ardian",
+    "sector": "cyber",
+    "fields": {
+      "titre": "Ardian qualifie de majeur un incident de cybersécurité",
+      "faits": "Le Monde rapporte une cyberattaque chez le gestionnaire d’actifs Ardian. L’extrait public ne permet pas de confirmer le périmètre des données touchées.",
+      "objectifs": "Le premier enjeu est de préciser les services et clients concernés avant de communiquer sur les conséquences.",
+      "technologie": "La méthode d’intrusion reste inconnue. Les journaux d’authentification et d’accès servent à distinguer un compte compromis d’un accès effectif aux dossiers.",
+      "valeur": "Un état des lieux documenté aiderait les clients et dépositaires à décider des précautions nécessaires.",
+      "si": "Recenser les échanges avec le prestataire, vérifier les comptes de service et contrôler les changements d’instructions de paiement.",
+      "metiers": "Les équipes de gestion pourraient devoir confirmer certaines opérations par un second canal.",
+      "strategie": "Dans la gestion d’actifs, la confiance des investisseurs dépend aussi de la traçabilité des échanges après un incident.",
+      "critique": "Un signalement rapide facilite la coordination. La seule qualification de l’incident ne permet pas de conclure à une fuite ou à une perte financière.",
+      "messages": "Demander un périmètre confirmé et des consignes opérationnelles datées.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "0d7f7d64bed2b6457618",
+    "url": "https://www.frandroid.com/produits-android/accessoires-objets-connectes/montres-connectees-2/3368387_strava-lance-un-chatbot-ia-capable-danalyser-vos-seances-et-votre-sommeil-pour-vous-coacher",
+    "image_url": "https://img.frandroid.com/images.frandroid.com/wp-content/uploads/2025/04/dsc01703-scaled.jpg?resize=1600,900&key=3aa9808f",
+    "company": "Strava",
+    "sector": "ai",
+    "fields": {
+      "titre": "Strava teste un assistant d’entraînement auprès d’abonnés",
+      "faits": "Frandroid signale l’ouverture limitée d’une bêta sur iOS et Android. Le service peut tenir compte des activités et du sommeil.",
+      "objectifs": "Adapter les explications à l’historique individuel du sportif.",
+      "technologie": "L’assistant conversationnel rapproche la demande de l’utilisateur des données d’activité auxquelles il a accès.",
+      "valeur": "Les abonnés pourraient interroger leurs séances sans lire plusieurs graphiques. Les fabricants de montres apportent les données.",
+      "si": "Tester la révocation des accès aux données de sommeil et vérifier quelles informations restent conservées après déconnexion.",
+      "metiers": "Les offres d’abonnement pourraient se différencier par l’accompagnement en plus du suivi statistique.",
+      "strategie": "Strava cherche à tirer davantage de valeur de son historique d’activité au moment où les outils de coaching se multiplient.",
+      "critique": "La personnalisation facilite la lecture des données mais des mesures incomplètes peuvent fausser les interprétations. La bêta reste limitée.",
+      "messages": "Évaluer les erreurs et la maîtrise des données avant un déploiement plus large."
+    }
+  },
+  {
+    "id": "76b531f511ad9133ebe6",
+    "url": "https://www.alibabacloud.com/blog/kafka-beyond-messaging-alibaba-cloud-launches-a-streaming-compute-lake-real-time-data-platform-for-ai_603909",
+    "image_url": "https://yqintl.alicdn.com/2508f3eac2482d635c14b55bc590f00f2783a682.jpeg",
+    "company": "Alibaba Cloud",
+    "sector": "cloud",
+    "fields": {
+      "titre": "Alibaba Cloud rapproche les flux Kafka et le stockage des données pour l’IA",
+      "faits": "Alibaba Cloud présente une plateforme qui associe diffusion d’événements, calcul en continu et stockage destiné à l’analyse.",
+      "objectifs": "Réduire le travail de raccordement entre collecte et exploitation des données.",
+      "technologie": "Kafka transporte les événements. Le traitement en continu les transforme tandis que le stockage conserve un historique réutilisable.",
+      "valeur": "Une enseigne pourrait actualiser ses stocks côté client et transmettre les changements aux partenaires depuis le même flux.",
+      "si": "Tester la reprise après interruption, les doublons et la compatibilité des schémas avec les traitements existants.",
+      "metiers": "Les équipes opérationnelles pourraient déclencher des réapprovisionnements au fil des ventes.",
+      "strategie": "L’éditeur cherche à capter aussi le traitement et la conservation des données qui alimentent les applications d’IA.",
+      "critique": "Un service intégré simplifie la configuration mais peut rendre la migration plus coûteuse. Les performances proviennent de l’éditeur.",
+      "messages": "Comparer sur un flux métier le délai de mise à jour et le coût complet, export des données compris."
+    }
+  },
+  {
+    "id": "c46ec0b07e129424d60c",
+    "url": "https://www.numerama.com/cyberguerre/2403423-devenir-root-en-moins-dune-seconde-un-chercheur-deniche-dirty-wrap-une-faille-tapie-dans-linux-depuis-2018.html",
+    "image_url": "https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/12/sans-titre-59.png?resize=1600,900&key=fed1be26",
+    "company": "Linux",
+    "sector": "cyber",
+    "fields": {
+      "titre": "Une vulnérabilité du noyau Linux expose des comptes locaux à une élévation de privilèges",
+      "faits": "Numerama rapporte la publication d’informations sur Dirty Wrap. Au moment de l’article, la diffusion des correctifs variait selon les distributions.",
+      "objectifs": "La publication alerte les exploitants sur la nécessité de vérifier l’état de leurs systèmes.",
+      "technologie": "Le noyau délimite les droits accordés aux programmes. Le défaut signalé peut permettre à un compte local d’obtenir des droits supérieurs.",
+      "valeur": "Les entreprises et leurs hébergeurs peuvent coordonner la maintenance des systèmes concernés.",
+      "si": "Vérifier auprès de chaque distributeur les versions concernées, appliquer les correctifs disponibles et contrôler la version réellement active.",
+      "metiers": "Une maintenance anticipée peut modifier les fenêtres de disponibilité convenues avec les clients.",
+      "strategie": "L’écart entre divulgation et livraison des correctifs rend la réactivité des fournisseurs déterminante.",
+      "critique": "Une divulgation informe les exploitants mais le niveau de risque dépend de la version et des conditions d’accès. Les délais de démonstration ne sont pas universels.",
+      "messages": "Rapprocher l’inventaire réel des avis de chaque distributeur et suivre le déploiement effectif."
+    }
+  },
+  {
+    "id": "e1afe6ea9d678f245e0d",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-17/hyundai-motor-s-ai-project-secures-1-3-billion-loan-for-chips",
+    "image_url": null,
+    "company": "Hyundai",
+    "sector": "chips",
+    "fields": {
+      "titre": "Hyundai obtient un financement pour son projet d’IA en Corée du Sud",
+      "faits": "Selon Bloomberg, la banque de développement coréenne a organisé un prêt de 1 760 milliards de wons pour financer des processeurs graphiques destinés au projet IA de Hyundai Motor.",
+      "objectifs": "Financer le parc de calcul sans mobiliser immédiatement toute la trésorerie nécessaire aux achats.",
+      "technologie": "Les processeurs graphiques répartissent des calculs en parallèle. Ils doivent être associés à de la mémoire, des réseaux et un refroidissement adaptés.",
+      "valeur": "Les équipes techniques pourraient disposer de capacités réservées. Les fournisseurs gagnent en visibilité si des commandes sont fermes.",
+      "si": "Évaluer les besoins électriques et suivre le taux d’utilisation du parc par application.",
+      "metiers": "Le financement crée une dépense à rembourser même si les applications métier tardent à consommer la capacité prévue.",
+      "strategie": "Le recours au crédit peut permettre de réserver plus tôt une capacité de calcul convoitée.",
+      "critique": "Le prêt facilite l’acquisition mais laisse subsister les risques d’obsolescence et de sous-utilisation.",
+      "messages": "Comparer les remboursements au coût d’une capacité louée sous plusieurs hypothèses d’utilisation.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "ece1f2f3a34a8db39cbf",
+    "url": "https://www.cnbc.com/2026/12/16/abbott-cements-legacy-with-tsmcs-22-billion-texas-expansion-plan.html",
+    "image_url": null,
+    "company": "TSMC",
+    "sector": "chips",
+    "fields": {
+      "titre": "TSMC prévoit une nouvelle usine au Texas",
+      "faits": "TSMC annonce un projet d’usine de semi-conducteurs au Texas. CNBC rapporte un investissement prévu de 22,6 milliards de dollars.",
+      "objectifs": "Étendre les capacités américaines de fabrication de puces.",
+      "technologie": "Un fondeur transforme les plans des concepteurs en circuits sur des plaques de silicium. La mise en service passe par la qualification des procédés.",
+      "valeur": "Les clients pourraient disposer d’une implantation supplémentaire et les équipementiers de nouvelles commandes.",
+      "si": "Suivre les dates de qualification par composant dans les outils d’approvisionnement avant de modifier les prévisions.",
+      "metiers": "Les achats pourraient répartir certaines commandes entre plusieurs sites après qualification.",
+      "strategie": "Une nouvelle implantation américaine pourrait rapprocher TSMC de ses grands clients et diversifier sa production.",
+      "critique": "Le projet diversifie les sites mais l’annonce financière ne garantit ni date de livraison ni volume de puces utilisables.",
+      "messages": "Attendre des engagements de capacité qualifiée avant de modifier les plans d’achat."
+    },
+    "related": [
+      {
+        "publisher": "TSMC",
+        "url": "https://pr.tsmc.com/english/news/3364",
+        "date": "2026-12-17",
+        "published_at": null,
+        "group": "primary",
+        "nature": "Annonce de l’organisation"
+      },
+      {
+        "publisher": "The Information",
+        "url": "https://www.theinformation.com/briefings/tsmc-picks-texas-new-22-6-billion-u-s-chip-plant",
+        "date": "2026-12-16",
+        "published_at": "2026-12-16T09:04:33+00:00",
+        "group": "media",
+        "nature": "Information rapportée"
+      }
+    ]
+  },
+  {
+    "id": "1f799485aff43d4969e2",
+    "url": "https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/",
+    "image_url": null,
+    "company": "Apple",
+    "sector": "chips",
+    "fields": {
+      "titre": "Apple et Micron étendent leur partenariat sur la mémoire des modems",
+      "faits": "Les deux entreprises annoncent environ 8,5 milliards de dollars d’engagements financiers directs. Micron doit produire en Virginie une mémoire destinée aux modems cellulaires conçus par Apple.",
+      "objectifs": "Sécuriser une partie de l’approvisionnement d’Apple et donner de la visibilité à l’usine de Micron.",
+      "technologie": "La mémoire intégrée au modem stocke temporairement les données nécessaires aux échanges avec le réseau mobile.",
+      "valeur": "Micron peut planifier ses capacités et Apple coordonner la qualification de la mémoire avec le développement de ses modems.",
+      "si": "Pour les entreprises utilisatrices, aucun changement immédiat du parc. Suivre les références compatibles lors des prochains renouvellements.",
+      "metiers": "Les acheteurs de composants pourraient devoir réserver des volumes plus tôt si les capacités disponibles se resserrent.",
+      "strategie": "Apple lie la conception interne des modems à un engagement d’achat sur une production américaine.",
+      "critique": "La visibilité industrielle augmente mais les engagements limitent la souplesse si la demande évolue. Aucun gain de performance client n’est démontré.",
+      "messages": "Distinguer le montant engagé des volumes déjà livrés et des gains mesurés sur appareil."
+    }
+  },
+  {
+    "id": "71287df7d42abbaed7f5",
+    "url": "https://www.theinformation.com/articles/apollo-goldman-craft-novel-structure-make-500-billion-nvidia-chip-plan-work",
+    "image_url": null,
+    "company": "Apollo",
+    "sector": "chips",
+    "fields": {
+      "titre": "Apollo et Goldman Sachs étudieraient un financement des achats de puces NVIDIA",
+      "faits": "Selon The Information, les deux groupes discutent d’un montage financier pour des clients de NVIDIA. Aucune conclusion de l’accord n’est établie dans l’extrait.",
+      "objectifs": "Permettre à des opérateurs spécialisés dans le calcul IA de financer plus facilement leur équipement.",
+      "technologie": "Le montage envisagé ferait intervenir des financeurs entre le fournisseur de matériel et les opérateurs qui achètent les processeurs. Les garanties restent inconnues.",
+      "valeur": "Des opérateurs pourraient ouvrir des capacités de calcul à de nouveaux clients si le financement aboutit.",
+      "si": "Conserver plusieurs options de capacité et vérifier les engagements de continuité du prestataire retenu.",
+      "metiers": "Les clients pourraient accéder à des capacités supplémentaires tout en dépendant de la solidité financière de leur hébergeur.",
+      "strategie": "Le coût initial des processeurs rend le financement des acheteurs stratégique pour les ventes futures de NVIDIA.",
+      "critique": "Un financement élargi soutiendrait la demande mais transférerait une partie du risque de crédit aux investisseurs. Les discussions restent à confirmer.",
+      "messages": "Ne comptabiliser aucune capacité future sur la seule base de négociations rapportées.",
+      "nature": "Discussions non confirmées",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "8901de2c16adeafca3bd",
+    "url": "https://therecord.media/swiss-ncsc-warns-of-ai-driving-attacks-on-critical-infrastructure",
+    "image_url": "https://cms.therecord.media/uploads/Screenshot_2026_12_17_at_10_40_21_d1e1293c80.png",
+    "company": "Swiss",
+    "sector": "cyber",
+    "fields": {
+      "titre": "La Suisse signale une hausse des cyberattaques visant ses infrastructures critiques",
+      "faits": "The Record rapporte que les exploitants suisses ont signalé plus d’attaques pendant les deux premières semaines de décembre que durant tout novembre. Les autorités évoquent un rôle possible des agents IA.",
+      "objectifs": "Alerter les exploitants sur la hausse du volume de signalements et leur capacité de réponse.",
+      "technologie": "Un agent peut enchaîner des tâches numériques avec peu d’interventions humaines. Sa participation exacte aux incidents reste à documenter.",
+      "valeur": "Le partage des alertes peut aider les opérateurs et prestataires à ajuster leurs moyens de surveillance.",
+      "si": "Vérifier la capacité de tri et la continuité d’astreinte avec les fournisseurs critiques.",
+      "metiers": "Les directions opérationnelles pourraient devoir renforcer les exercices de continuité avec leurs sous-traitants.",
+      "strategie": "L’évolution rapide du nombre de signalements pousse les autorités à attirer l’attention des dirigeants sur les besoins de réponse.",
+      "critique": "Les chiffres invitent à vérifier la capacité des équipes mais les signalements ne mesurent ni les dommages ni la part imputable à l’IA.",
+      "messages": "Suivre les incidents confirmés et le délai de résolution en plus du nombre d’alertes.",
+      "entreprise": "Le signalement concerne des opérateurs suisses d’infrastructures critiques et les autorités de cybersécurité. L’article compare deux semaines de déclarations au mois précédent, sans donner de bilan financier consolidé."
+    }
+  },
+  {
+    "id": "37b5fc12c111a42cd9c1",
+    "url": "https://www.ft.com/content/0f622af3-811c-43b8-98d8-1443c6174a9e?syn-25a6b1a6=1",
+    "image_url": null,
+    "company": "OpenAI",
+    "sector": "ai",
+    "fields": {
+      "titre": "Les premiers retours sur Skydive soulèvent la question des coûts et de la confidentialité",
+      "faits": "Le Financial Times rapporte que des utilisateurs apprécient la commande vocale de Skydive et s’interrogent sur les données visibles et la consommation de jetons.",
+      "objectifs": "Évaluer si l’assistant de bureau est adapté aux tâches du quotidien.",
+      "technologie": "Le modèle observe l’écran, interprète les consignes et commande les applications.",
+      "valeur": "L’assistant pourrait réduire les manipulations répétitives d’un logiciel à l’autre.",
+      "si": "Tester les autorisations du bureau et isoler les documents sensibles avant un pilote.",
+      "metiers": "Les achats pourraient exiger une mesure du coût par tâche terminée au lieu du nombre d’utilisateurs.",
+      "strategie": "OpenAI étend l’assistant à des applications auxquelles il n’était pas directement relié.",
+      "critique": "La simplicité d’utilisation attire mais les retours rapportés restent qualitatifs. Le coût dépend de la durée des tâches.",
+      "messages": "Avant de déployer, comparer les résultats, le coût des interactions et la confidentialité des données affichées.",
+      "excerpt_only": true,
+      "nature": "Retours d’utilisateurs",
+      "references": {
+        "faits": "https://www.ft.com/content/0f622af3-811c-43b8-98d8-1443c6174a9e?syn-25a6b1a6=1"
+      }
+    }
+  },
+  {
+    "id": "73bb37683d612edca2a5",
+    "url": "https://spacenews.com/seagate-space-and-leap-partner-to-expand-offshore-launch-capabilities/",
+    "image_url": "https://i0.wp.com/spacenews.com/wp-content/uploads/2026/04/seagate-1.png?fit=414%2C414&ssl=1",
+    "company": "Seagate Space",
+    "sector": "space",
+    "fields": {
+      "titre": "Seagate Space et LEAP envisagent des lancements en mer",
+      "faits": "SpaceNews publie un communiqué sur la signature d’un protocole d’accord pour développer des capacités de lancement en mer.",
+      "objectifs": "Élargir les options géographiques offertes aux opérateurs spatiaux.",
+      "technologie": "Une plateforme maritime permet de choisir une zone de départ sous réserve des conditions de mer et des contraintes logistiques.",
+      "valeur": "Un opérateur pourrait disposer d’autres options de calendrier pour ses clients.",
+      "si": "Prévoir des communications fiables avec les équipes à terre et une gestion commune des données de mission.",
+      "metiers": "Les prestataires maritimes pourraient intervenir dans la logistique et la disponibilité des installations.",
+      "strategie": "L’accord permet aux partenaires d’évaluer le marché avant d’engager les dépenses d’exploitation.",
+      "critique": "Une nouvelle option de lancement apporte de la souplesse mais le communiqué ne fournit ni preuve de disponibilité ni commande ferme.",
+      "messages": "Vérifier les jalons d’essai, le financement et les contrats avant de retenir un calendrier.",
+      "entreprise": "Seagate Space et LEAP rapprochent leurs capacités pour les opérations de lancement en mer. Le communiqué ne détaille ni les revenus des partenaires ni le montant engagé.",
+      "nature": "Communiqué des partenaires"
+    }
+  },
+  {
+    "id": "858d9cb0c7851352832f",
+    "url": "https://www.theinformation.com/briefings/google-unveils-new-cybersecurity-model-gemini-titanium",
+    "image_url": null,
+    "company": "Google",
+    "sector": "cyber",
+    "fields": {
+      "titre": "Google présente Gemini 4 Titanium pour les équipes de sécurité",
+      "faits": "Selon The Information, Google prévoit d’utiliser Gemini 4 Titanium dans un agent intégré à Wiz et de le proposer à une partie des participants au programme Fairwind.",
+      "objectifs": "Adapter un modèle de la gamme Gemini aux besoins des équipes de sécurité.",
+      "technologie": "Un agent associe les réponses du modèle aux informations de l’environnement cloud que ses droits permettent de consulter.",
+      "valeur": "Un analyste pourrait réunir plus vite le contexte d’une alerte avec les équipes chargées du cloud.",
+      "si": "Limiter l’accès aux données d’incident et conserver une validation humaine pour les décisions sensibles.",
+      "metiers": "Les équipes de supervision pourraient consacrer davantage de temps à l’arbitrage des cas complexes.",
+      "strategie": "En associant Gemini à Wiz, Google cherche à intégrer son modèle aux outils de travail des analystes.",
+      "critique": "L’intégration peut simplifier le tri des alertes mais les résultats en conditions réelles et la disponibilité générale restent à vérifier.",
+      "messages": "Mesurer les fausses alertes et les incidents manqués avant d’autoriser toute décision autonome.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "a22690b1e1fb83b03485",
+    "url": "https://www.cnbc.com/2026/12/16/samsung-texas-chip-fab-expansion.html",
+    "image_url": "https://image.cnbcfm.com/api/v1/image/108363357-1789509149622-Taylor_Campus_Front1_July_2026.jpg?v=1789511684&w=1920&h=1080",
+    "company": "Samsung",
+    "sector": "chips",
+    "fields": {
+      "titre": "Samsung revoit à la hausse ses projets de fabrication de puces au Texas",
+      "faits": "Selon CNBC, Samsung porte à 133 milliards de dollars le montant des investissements prévus au Texas et envisage trois usines supplémentaires.",
+      "objectifs": "Augmenter sa capacité de fabrication de semi-conducteurs aux États-Unis.",
+      "technologie": "Une usine transforme les plans des puces en circuits sur silicium. Le débit réellement utilisable dépend du rendement industriel.",
+      "valeur": "Les clients pourraient diversifier les implantations de leurs fournisseurs et les équipementiers obtenir de nouveaux débouchés.",
+      "si": "Suivre les qualifications des composants par usine dans les référentiels d’achat.",
+      "metiers": "Les contrats à long terme pourraient intégrer de nouvelles options de localisation de la production.",
+      "strategie": "Les projets concurrents au Texas renforcent la pression pour réserver les terrains, les équipements et les compétences.",
+      "critique": "L’investissement annoncé élargit les possibilités mais les délais de construction et les coûts de démarrage restent déterminants.",
+      "messages": "Distinguer le budget annoncé des capacités en production et sous contrat."
+    }
+  },
+  {
+    "id": "bb5209db1936f5ef7b84",
+    "url": "https://www.lemonde.fr/economie/article/2026/12/16/stmicroelectronics-conclut-un-accord-a-plusieurs-milliards-de-dollars-pour-muscler-les-data-centers-d-amazon_6822237_3234.html",
+    "image_url": null,
+    "company": "STMicroelectronics",
+    "sector": "chips",
+    "fields": {
+      "titre": "STMicroelectronics signe avec Amazon pour équiper les centres de données",
+      "faits": "Le Monde rapporte un accord de fourniture de composants pour les centres de données d’AWS. Amazon disposerait également d’une possibilité d’entrée au capital de STMicroelectronics.",
+      "objectifs": "Améliorer l’efficacité des installations utilisées notamment pour les charges d’IA.",
+      "technologie": "L’efficacité d’un centre dépend du calcul, de l’alimentation et des échanges de données. L’extrait public ne détaille pas les composants retenus.",
+      "valeur": "ST pourrait sécuriser des débouchés et AWS disposer de composants adaptés à ses installations.",
+      "si": "Mesurer la consommation par traitement sur les nouvelles configurations avant de modifier les prévisions.",
+      "metiers": "Les achats d’infrastructure pourraient intégrer davantage d’accords directs entre opérateurs cloud et fabricants.",
+      "strategie": "La croissance du calcul pour l’IA rend l’efficacité énergétique stratégique pour Amazon et ses fournisseurs.",
+      "critique": "La coopération peut faciliter la planification mais accroît la dépendance commerciale. Une option sur le capital ne constitue pas une prise de participation effective.",
+      "messages": "Vérifier les volumes livrés, les gains mesurés et l’exercice éventuel de l’option séparément.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "be112f803d70aa70bb8d",
+    "url": "https://techcrunch.com/2026/12/16/tesla-kicks-off-regulatory-push-to-bring-robotaxi-service-to-california/",
+    "image_url": "https://techcrunch.com/wp-content/uploads/2026/04/tesla-getty.jpg?resize=1200,801",
+    "company": "Tesla",
+    "sector": "mobility",
+    "fields": {
+      "titre": "Tesla demande à tester des véhicules sans conducteur en Californie",
+      "faits": "TechCrunch rapporte le dépôt par Tesla d’une demande de permis pour des essais sans conducteur. L’ouverture commerciale d’un service de robotaxis nécessite encore d’autres étapes.",
+      "objectifs": "Progresser vers un service de transport autonome en Californie.",
+      "technologie": "Les capteurs et le logiciel de bord interprètent l’environnement pour guider le véhicule sur les trajets autorisés.",
+      "valeur": "Un service futur pourrait offrir un canal de transport supplémentaire aux voyageurs et partenaires locaux.",
+      "si": "Les opérateurs de flotte doivent prévoir la traçabilité des versions logicielles, des incidents et des interventions.",
+      "metiers": "La gestion de flotte et l’assistance à distance pourraient prendre une part plus importante du coût d’exploitation.",
+      "strategie": "Tester sur ce marché rapproche Tesla de concurrents qui y ont déjà obtenu certaines autorisations.",
+      "critique": "Le dépôt clarifie le projet mais ne démontre ni l’obtention du permis, ni la sécurité du service, ni sa rentabilité.",
+      "messages": "Suivre les autorisations par étape avant d’inclure un service commercial dans les prévisions."
+    }
+  },
+  {
+    "id": "cc19f969c874e8e7d8e1",
+    "url": "https://www.alibabacloud.com/blog/alibaba-cloud-milvus-launches-its-in-house-eagle-engine-we-decided-to-build-state-of-the-art-vector-search-ourselves_603898",
+    "image_url": null,
+    "company": "Alibaba Cloud",
+    "sector": "cloud",
+    "fields": {
+      "titre": "Alibaba Cloud présente EAGLE pour la recherche vectorielle dans Milvus",
+      "faits": "Alibaba Cloud annonce son moteur interne EAGLE pour les traitements en mémoire et les configurations combinant mémoire et disque.",
+      "objectifs": "Réduire le coût de la recherche dans de grandes collections tout en préservant la rapidité des réponses.",
+      "technologie": "La recherche vectorielle représente les contenus par des suites de nombres et retrouve ceux qui sont proches de la requête.",
+      "valeur": "Un éditeur pourrait retrouver plus rapidement les documents utiles à une réponse destinée au client.",
+      "si": "Comparer la pertinence, la latence et le coût mémoire sur des documents représentatifs et sur les mises à jour d’index.",
+      "metiers": "Les équipes de support pourraient interroger des archives plus vastes avec le même budget si les gains se confirment.",
+      "strategie": "Développer son propre moteur donne à Alibaba davantage de contrôle sur les coûts de son service.",
+      "critique": "Les résultats présentés par le fournisseur sont à reproduire, car accélérer la recherche peut réduire la pertinence de certaines réponses.",
+      "messages": "Comparer les moteurs à qualité de résultat constante avant de migrer."
+    }
   }
 ]

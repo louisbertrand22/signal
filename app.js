@@ -51,7 +51,11 @@ const optionsMenu = $('#options');
 function displayArticle(a) {
   if (!a.generated || a.reviewed) return a;
   const title = ['archive', 'ai'].includes(a.brief?.origin) && a.brief?.titre;
-  if (a.ai_checked) return a.brief?.origin === 'archive' && title ? { ...a, title } : a;
+  if (a.brief?.origin === 'archive' && title) {
+    // Replace the entire preliminary version, including its recommendations and search terms.
+    return { ...a, title, summary: a.brief.faits, meaning: a.brief.valeur, CEO: null, board: null, DSI: null };
+  }
+  if (a.ai_checked) return a;
   return { ...a, sourceOnly: true, title: title || a.source_title || `Lire la source · ${a.publisher}`,
     summary: null, meaning: null, CEO: null, board: null, DSI: null };
 }
@@ -87,6 +91,8 @@ function safeLink(value) {
 }
 
 const imageHosts = new Set([
+  'cms.therecord.media', 'i0.wp.com', 'spacenews.com',
+  'img.frandroid.com', 'img.numerama.com', 'yqintl.alicdn.com',
   'assets.bwbx.io', 'assets.claude.com', 'assets.new.siemens.com', 'aws.amazon.com',
   'blog.cloudflare.com', 'blogs.nvidia.com', 'cdn.arstechnica.net', 'cdn.vox-cdn.com',
   'd1.awsstatic.com', 'huggingface.co', 'image.cnbcfm.com', 'images.ctfassets.net',
@@ -118,8 +124,10 @@ function coverage(a, expanded = false) {
     : refs.length > 1 ? 'Plusieurs publications peuvent reprendre la même annonce. Confirmation indépendante non établie.'
       : 'Source unique · Confirmation indépendante non établie.';
   const group = first?.group || (a.publisher === 'Ars Technica' ? 'media' : 'primary');
-  const label = first?.nature || a.brief?.nature || (group === 'primary' ? 'Publication de l’organisation' : 'Information rapportée');
-  const conflict = group === 'primary' && label !== 'Opinion' ? ' L’organisation présente ses propres travaux ou ceux de ses clients.' : '';
+  const label = a.brief?.nature || first?.nature || (group === 'primary' ? 'Publication de l’organisation' : 'Information rapportée');
+  const access = a.brief?.excerpt_only ? ' Analyse fondée sur l’extrait public. Article intégral non vérifié.' : '';
+  const conflict = label === 'Communiqué des partenaires' ? ' Les partenaires sont à l’origine du communiqué.'
+    : group === 'primary' && label !== 'Opinion' ? ' L’organisation présente ses propres travaux ou ceux de ses clients.' : '';
   return `<div class="coverage">
     <span class="kind">${escapeText(label)}</span>
     ${refs.length > 1 ? `<details class="sources">
@@ -128,7 +136,7 @@ function coverage(a, expanded = false) {
         <span>${escapeText(row.publisher)}<small>${timestamp(row)} · ${escapeText(row.nature)}</small></span>${icon('external')}</a>`).join('')}
       ${expanded ? '' : `<p>${note}</p>`}
     </details>` : ''}
-  </div>${expanded ? `<p class="verification">${note}${conflict}</p>` : ''}`;
+  </div>${expanded ? `<p class="verification">${note}${conflict}${access}</p>` : ''}`;
 }
 
 function dossier(a) {

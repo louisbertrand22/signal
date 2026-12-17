@@ -59,6 +59,13 @@ class EditorialTest(unittest.TestCase):
         updated = b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><updated>2026-12-17T10:00:00Z</updated></entry></feed>'
         self.assertEqual(list(watch.rss_rows(updated, "TechCrunch")), [])
 
+    def test_dates_and_false_translation(self):
+        source = "TSMC confirmed on Wednesday that it plans to invest in Texas."
+        self.assertFalse(briefing.faithful_language("TSMC a confirmé lundi son projet.", source))
+        self.assertTrue(briefing.faithful_language("TSMC a confirmé mercredi son projet.", source))
+        self.assertFalse(briefing.faithful_language("Des mémoires amérindes.", "American-made memory"))
+        self.assertFalse(briefing.faithful_language("Le projet a été confirmé hier.", source))
+
     def test_priority_and_discovery(self):
         for other in (dict(self.apple, published_at=(self.now - timedelta(hours=25)).isoformat()),
                       dict(self.apple, headline="Apple Cyber Monday deals"),
@@ -76,6 +83,12 @@ class EditorialTest(unittest.TestCase):
         self.assertEqual(checks, [])
         self.assertFalse(collect.same_event(dict(self.apple, headline="Apple and Micron supply X1.1"),
                                             dict(other, headline="Apple and Micron supply X2.1")))
+
+    def test_separate_versions_survive_a_wrong_match(self):
+        item = dict(self.apple, headline="Product Studio 2.4 arrives")
+        other = dict(item, publisher="WIRED", title="Product Studio 2.3 arrives", summary="")
+        with patch("collect.ask", return_value={"decision": "1"}):
+            self.assertEqual(collect.check_duplicate(item, [other]), (None, False))
 
     def test_only_distinct_media_and_concordant_reports(self):
         a = dict(self.apple, publisher="WIRED")
