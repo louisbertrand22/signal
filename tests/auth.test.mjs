@@ -197,3 +197,60 @@ test('Google activation, cancellation, guest import and private bookmarks', asyn
   await card.waitFor();
   assert.deepEqual(errors, []);
 });
+
+test('bottom bar previews a drag and commits only on release inside the bar', async t => {
+  const browser = await chromium.launch({ channel: 'chrome' });
+  t.after(() => browser.close());
+  const page = await browser.newPage({
+    viewport: { width: 393, height: 852 }, isMobile: true, hasTouch: true, colorScheme: 'dark',
+  });
+  page.setDefaultTimeout(5000);
+  await page.route(/^https?:/, route => route.abort());
+  await page.goto(new URL('../index.html', import.meta.url).href);
+  const cdp = await page.context().newCDPSession(page);
+  const nav = page.locator('.navigation');
+  const current = () => nav.locator('[aria-current]').getAttribute('data-page');
+  const points = await nav.locator('button').evaluateAll(nodes => nodes.map(node => {
+    const { x, y, width, height } = node.getBoundingClientRect();
+    return { x: x + width / 2, y: y + height / 2 };
+  }));
+  const touch = (type, point) => cdp.send('Input.dispatchTouchEvent', {
+    type: 'touch' + type, touchPoints: point ? [point] : [],
+  });
+  const [feed, explore, saved, profile] = points;
+  await touch('Start', feed);
+  await touch('Move', explore);
+  await nav.locator('.preview[data-page=explore]').waitFor();
+  assert.equal(await current(), 'feed');
+  assert.equal(await page.locator('#query').isVisible(), false);
+  await touch('Move', saved);
+  await touch('End');
+  assert.equal(await current(), 'saved');
+
+  await touch('Start', saved);
+  await touch('Move', feed);
+  await touch('Move', { x: feed.x, y: feed.y - 100 });
+  await touch('End');
+  assert.equal(await current(), 'saved');
+  await touch('Start', saved);
+  await touch('Move', profile);
+  await touch('Cancel');
+  assert.equal(await nav.locator('.preview').count(), 0);
+  assert.equal(await page.locator('#account').isVisible(), false);
+
+  await page.locator('#theme').tap();
+  await page.locator('html[data-theme=light]').waitFor();
+  await touch('Start', saved);
+  await touch('Move', profile);
+  await touch('End');
+  await page.locator('#account [data-close]').tap();
+  await page.locator('#account').waitFor({ state: 'hidden' });
+  await touch('Start', saved);
+  await touch('Move', explore);
+  await touch('End');
+  assert.equal(await current(), 'explore');
+  await nav.locator('[data-page=feed]').tap();
+  await nav.locator('[data-page=feed][aria-current]').waitFor();
+  await nav.locator('[data-page=saved]').press('Enter');
+  assert.equal(await current(), 'saved');
+});

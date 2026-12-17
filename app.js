@@ -652,6 +652,76 @@ document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('c
   }
 }));
 
+// Scrub across the bottom bar without opening intermediate pages or the keyboard.
+const navigation = $('.navigation');
+const mobileBar = matchMedia('(max-width: 849px)');
+const tabs = [...navigation.querySelectorAll('button')];
+let drag;
+let ignoreDragClick = false;
+
+// Do not let a quick horizontal swipe start inertia that swallows the next tap.
+navigation.addEventListener('touchmove', event => {
+  if (event.cancelable && event.touches.length === 1 && drag?.sliding) event.preventDefault();
+}, { passive: false });
+
+navigation.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  ignoreDragClick = false;
+  if (!mobileBar.matches) return;
+  const first = tabs[0].getBoundingClientRect();
+  drag = {
+    id: event.pointerId, x: event.clientX, y: event.clientY, sliding: false,
+    bounds: navigation.getBoundingClientRect(), start: first.left, width: first.width,
+  };
+  (event.target.closest('button') || navigation).setPointerCapture(event.pointerId);
+});
+
+function tabAt(x, y) {
+  const { bounds, start, width } = drag;
+  if (x < bounds.left || x > bounds.right || y < bounds.top || y > bounds.bottom) return null;
+  const index = Math.floor((x - start) / width);
+  return tabs[Math.max(0, Math.min(index, tabs.length - 1))];
+}
+
+navigation.addEventListener('pointermove', event => {
+  if (drag?.id !== event.pointerId) return;
+  if (!drag.sliding) {
+    const distance = Math.abs(event.clientX - drag.x);
+    if (distance < 6 || distance < Math.abs(event.clientY - drag.y)) return;
+    drag.sliding = true;
+    ignoreDragClick = true;
+  }
+  const target = tabAt(event.clientX, event.clientY);
+  navigation.classList.toggle('sliding', Boolean(target));
+  tabs.forEach(tab => tab.classList.toggle('preview', tab === target));
+  if (target) {
+    const { start, width } = drag;
+    const offset = Math.max(0, Math.min(event.clientX - start - width / 2, (tabs.length - 1) * width));
+    navigation.style.setProperty('--slide-x', offset + 'px');
+  }
+});
+
+function endSlide(event) {
+  if (!drag || (event.pointerId != null && event.pointerId !== drag.id)) return;
+  const target = event.type === 'pointerup' && tabAt(event.clientX, event.clientY);
+  const activate = drag.sliding && target && !target.hasAttribute('aria-current');
+  if (!target) ignoreDragClick = true;
+  drag = null;
+  navigation.classList.remove('sliding');
+  navigation.style.removeProperty('--slide-x');
+  tabs.forEach(tab => tab.classList.remove('preview'));
+  if (activate) target.click();
+}
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+  navigation.addEventListener(type, endSlide);
+}
+mobileBar.addEventListener('change', endSlide);
+window.addEventListener('blur', endSlide);
+navigation.addEventListener('click', event => {
+  // A touch release can still dispatch a click on the original tab.
+  if (ignoreDragClick && event.detail > 0) event.stopPropagation();
+});
+
 query.addEventListener('input', render);
 document.addEventListener('click', event => {
   const button = event.target.closest('button');
