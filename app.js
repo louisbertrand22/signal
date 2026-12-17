@@ -39,7 +39,7 @@ const state = {
   saved: new Set(Array.isArray(stored?.saved) ? stored.saved : []),
   page: 'feed', topic: 'all',
 };
-let articles = window.signalFeed;
+let articles = window.signalFeed.map(displayArticle);
 let syncAccount;
 const topics = { ai: 'IA', models: 'Modèles IA', cloud: 'Cloud', cyber: 'Cybersécurité', tech: 'Tech' };
 const stories = $('#stories');
@@ -48,7 +48,11 @@ const detail = $('#detail');
 const query = $('#query');
 const profileMenu = $('#account');
 const optionsMenu = $('#options');
-const pending = a => a.generated && !a.reviewed && !a.ai_checked;
+function displayArticle(a) {
+  if (!a.generated || a.reviewed || a.ai_checked) return a;
+  return { ...a, sourceOnly: true, title: a.source_title || `Lire la source · ${a.publisher}`,
+    summary: null, meaning: null, CEO: null, board: null, DSI: null };
+}
 const escapeText = text => String(text ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const simplify = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -79,17 +83,16 @@ function disclosure(a) {
   if (!a.generated) return 'Rédaction Signal';
   if (a.reviewed) return 'Synthèse IA relue';
   if (a.ai_checked) return 'Synthèse IA · Contrôle automatique par IA';
-  return 'Synthèse IA à vérifier';
+  return 'Source originale';
 }
 
 function publisher(a, expanded = false) {
   const logo = { OpenAI: 'openai', Google: 'google', 'Google DeepMind': 'google' }[a.publisher];
   const initials = a.publisher.split(/\s+/).slice(0, 2).map(word => word[0]).join('');
   const mark = logo ? icon(logo) : escapeText(a.publisher.length <= 3 ? a.publisher : initials);
-  const warning = pending(a) ? ' <span class="pending">· IA à vérifier</span>' : '';
   return `<a class="publisher" href="${escapeText(a.url)}" target="_blank" rel="noopener noreferrer">
     <span class="emblem${logo ? ' brand-icon ' + logo : ''}" aria-hidden="true">${mark}</span>
-    <span><strong>${escapeText(a.publisher)}</strong><span class="meta">${timestamp(a, expanded)}${warning}</span></span>
+    <span><strong>${escapeText(a.publisher)}</strong><span class="meta">${timestamp(a, expanded)}</span></span>
     <span class="sr-only">Lire la source dans un nouvel onglet</span>${expanded ? icon('external') : ''}
   </a>`;
 }
@@ -113,7 +116,7 @@ function card(a, first) {
       ${publisher(a)}
       <button class="icon-button" data-options="${a.id}" aria-label="Plus d’options" aria-haspopup="dialog">${icon('more')}</button>
     </div>
-    <div class="carousel" role="group" aria-label="Aperçu de l’article" aria-roledescription="carrousel">
+    ${a.sourceOnly ? '' : `<div class="carousel" role="group" aria-label="Aperçu de l’article" aria-roledescription="carrousel">
       <div class="slides">
         ${slides.map(([label, text], i) => `<button class="slide" data-open="${a.id}" aria-label="${label}. ${escapeText(text || a.title)}. Ouvrir le décryptage" tabindex="${i ? -1 : 0}">
           ${i ? `<span class="note"><strong>${label}</strong><span>${escapeText(text)}</span></span>`
@@ -123,17 +126,25 @@ function card(a, first) {
       <span class="ordinal" aria-hidden="true">1/3</span>
       <div class="dots">${slides.map(([label], i) =>
         `<button data-slide="${i}" aria-label="${i + 1} sur 3, ${label}" aria-current="${i === 0}"></button>`).join('')}</div>
-    </div>
+    </div>`}
     <div class="content">
       <h2 class="headline" id="title-${a.id}"><button data-open="${a.id}">${escapeText(a.title)}</button></h2>
-      <p class="summary">${escapeText(a.summary)}</p>
-      <button class="more" data-open="${a.id}"><span>Voir les impacts</span>${icon('arrow')}</button>
+      ${a.sourceOnly ? `<a class="more" href="${escapeText(a.url)}" target="_blank" rel="noopener noreferrer"><span>Lire la source</span>${icon('external')}</a>`
+        : `<p class="summary">${escapeText(a.summary)}</p>
+           <button class="more" data-open="${a.id}"><span>Voir les impacts</span>${icon('arrow')}</button>`}
       <div class="actions">${actionButton(a.id, 'liked')}${shareButton(a.id, 'share')}${actionButton(a.id, 'saved')}</div>
     </div>
   </article>`;
 }
 
 function analysis(a) {
+  if (a.sourceOnly) {
+    return `${publisher(a, true)}
+      <div class="content">
+        <h2 class="headline" id="detail-title">${escapeText(a.title)}</h2>
+        <a class="primary" target="_blank" href="${escapeText(a.url)}" rel="noopener noreferrer">Lire la source ${icon('external')}</a>
+      </div>`;
+  }
   const impacts = [
     ['target', 'Stratégie et clients', a.CEO],
     ['finance', 'Finance et opérations', a.board],
@@ -230,12 +241,7 @@ function visibleArticles() {
   if (['saved', 'liked'].includes(state.page)) return articles.filter(a => state[state.page].has(a.id));
   const terms = state.page === 'explore' ? simplify(query.value.trim()).split(/\s+/).filter(Boolean) : [];
   return articles.filter(a => {
-    if (state.topic === 'pending') {
-      if (!pending(a)) return false;
-    } else {
-      if (pending(a)) return false;
-      if (state.topic !== 'all' && a.topic !== state.topic && !(state.topic === 'ai' && a.topic === 'models')) return false;
-    }
+    if (state.topic !== 'all' && a.topic !== state.topic && !(state.topic === 'ai' && a.topic === 'models')) return false;
     if (!terms.length) return true;
     const fields = [a.title, a.summary, a.publisher, a.meaning, a.CEO, a.board, a.DSI, topics[a.topic]];
     const searchable = simplify(fields.join(' '));
@@ -293,11 +299,6 @@ loadMore.onclick = () => {
 };
 
 function render() {
-  const reviewing = articles.filter(pending).length;
-  const reviewFilter = $('[data-topic="pending"]');
-  reviewFilter.hidden = !reviewing;
-  reviewFilter.textContent = `À relire (${reviewing})`;
-  if (!reviewing && state.topic === 'pending') state.topic = 'all';
   const page = state.page;
   heading.textContent = { feed: 'À la une', explore: 'Explorer', saved: 'Mes favoris', liked: 'Mes J’aime' }[page];
   heading.classList.toggle('sr-only', page === 'feed');
@@ -324,7 +325,7 @@ function render() {
   viewKey = key;
   renderCards(list.slice(0, visibleLimit));
   loadMore.hidden = list.length <= visibleLimit;
-  $('#latest').innerHTML = articles.filter(a => !pending(a)).slice(0, 4).map(a =>
+  $('#latest').innerHTML = articles.slice(0, 4).map(a =>
     `<button data-open="${a.id}"><span class="meta">${escapeText(a.publisher)} · ${timestamp(a)}</span><strong>${escapeText(a.title)}</strong></button>`).join('');
   renderDetail();
 }

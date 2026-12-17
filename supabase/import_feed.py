@@ -25,6 +25,9 @@ def build_sql(cards):
         fields = [card[key] for key in ("title", "summary", "CEO", "DSI")]
         fields.extend([card.get("generated", False), card.get("reviewed", False)])
         fields.extend([card.get("meaning"), card.get("board"), card.get("ai_checked", False)])
+        source_column = ", source_title" if card.get("source_title") else ""
+        if source_column:
+            fields.append(card["source_title"])
         analysis = ", ".join(map(literal, fields))
         statements.append(f"""
 insert into public.sources (publisher) values ({publisher}) on conflict do nothing;
@@ -34,7 +37,7 @@ with added as (
   on conflict do nothing
   returning id
 )
-insert into public.ai_analysis (article_id, title, summary, impact_ceo, impact_dsi, generated, reviewed, meaning, impact_board, ai_checked)
+insert into public.ai_analysis (article_id, title, summary, impact_ceo, impact_dsi, generated, reviewed, meaning, impact_board, ai_checked{source_column})
 select id, {analysis} from added;""")
     return "\n".join(statements) + "\ncommit;\n"
 

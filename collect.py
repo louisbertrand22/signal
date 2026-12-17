@@ -199,7 +199,22 @@ def generate(article):
     if not numbers.issubset(re.findall(r"\d+", source)):
         valid = False
     card = {k: article[k] for k in ("id", "publisher", "url", "topic", "date", "published_at")}
-    return dict(card, **fields, generated=True, reviewed=False, ai_checked=valid)
+    return dict(card, **fields, source_title=article["headline"], generated=True, reviewed=False, ai_checked=valid)
+
+
+def source_card(article):
+    keys = ("id", "publisher", "url", "topic", "date", "published_at")
+    return dict({key: article[key] for key in keys}, title=article["headline"],
+                source_title=article["headline"], summary=None, CEO=None, DSI=None,
+                generated=True, reviewed=False, ai_checked=False)
+
+
+def comparison_card(card):
+    if card.get("reviewed") or card.get("ai_checked") or not card.get("generated"):
+        return card
+    if card.get("source_title"):
+        return dict(card, title=card["source_title"], summary="")
+    return None
 
 
 def match_terms(text):
@@ -242,11 +257,13 @@ def update(limit, preview):
     sources = FEEDS
     now = datetime.now(timezone.utc)
     since = (now.astimezone(PARIS).date() - timedelta(days=7)).isoformat()
-    recent = [card for card in cards if card["date"] >= since and
-              (card.get("reviewed") or card.get("ai_checked"))]
+    recent = [reference for card in cards if card["date"] >= since
+              and (reference := comparison_card(card))]
+    missing_titles = set()
+    recovered_titles = {}
     if database_url:
         import database
-        sources, known, recent = database.prepare_collection(database_url, cards, FEEDS, preview, since)
+        sources, known, recent, missing_titles = database.prepare_collection(database_url, cards, FEEDS, preview, since)
         if not sources:
             print("Aucune source active")
             return
@@ -261,9 +278,14 @@ def update(limit, preview):
                 raise ValueError("Aucune publication récente lisible")
             successful += 1
             print(source[0], len(items), items[0]["date"], items[0]["headline"][:90], flush=True)
+            if missing_titles:
+                recovered_titles.update((item["url"].rstrip("/"), item["headline"]) for item in items
+                                        if item["url"].rstrip("/") in missing_titles)
             batches.append(list(candidates(items, known, now)))
         except Exception as error:
             print(f"::warning::{source[0]} — {error}")
+    if database_url and recovered_titles:
+        database.backfill_source_titles(database_url, recovered_titles)
     if not successful:
         raise RuntimeError("Toutes les sources ont échoué")
     # Let each publisher contribute before filling spare slots with more of the latest news.
@@ -275,60 +297,71 @@ def update(limit, preview):
             break
     if preview or not pending:
         return
-    server = subprocess.Popen([str(prepare().resolve()), "-m", str(MODEL), "--port", "18764",
-                               "--host", "127.0.0.1", "-c", "4096", "-np", "1", "--jinja"],
-                              stderr=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
+    server = None
+    ready = False
     new = []
     duplicates = []
-    failures = 0
     try:
-        for _ in range(90):
-            if server.poll() is not None:
-                raise RuntimeError("Arrêt de llama-server")
-            try:
-                with urllib.request.urlopen(SERVER + "/health", timeout=2):
-                    break
-            except OSError:
-                time.sleep(1)
-        else:
-            raise TimeoutError("Démarrage du modèle trop long")
+        try:
+            server = subprocess.Popen([str(prepare().resolve()), "-m", str(MODEL), "--port", "18764",
+                                       "--host", "127.0.0.1", "-c", "4096", "-np", "1", "--jinja"],
+                                      stderr=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
+            ready = wait_for_model(server)
+        except (OSError, ValueError, RuntimeError) as error:
+            print(f"::warning::Modèle indisponible — {error}")
         for item in pending[:limit]:
             try:
-                try:
-                    original_id, uncertain = check_duplicate(item, recent)
-                except (OSError, ValueError, KeyError) as error:
-                    print(f"::warning::Contrôle des doublons indisponible — {error}")
-                    original_id, uncertain = None, True
-                if original_id:
-                    duplicates.append((item["url"].rstrip("/"), original_id))
-                    print(f"Doublon : {item['publisher']} → {original_id}", flush=True)
-                    continue
-                card = generate(item)
-                if card is None:
-                    print("Hors sujet :", item["publisher"], flush=True)
-                    continue
-                if uncertain:
-                    card["ai_checked"] = False
-                print(item["publisher"], "—", "contrôle IA réussi" if card["ai_checked"] else "à relire", flush=True)
-                new.append(card)
-                if card["ai_checked"]:
-                    recent.append(card)
-            except Exception as error:
-                failures += 1
-                print(f"::warning::{item['publisher']} — {error}")
+                original_id, uncertain = check_duplicate(item, recent) if ready else (None, True)
+            except (OSError, ValueError, KeyError) as error:
+                print(f"::warning::Contrôle des doublons indisponible — {error}")
+                original_id, uncertain = None, True
+            if original_id:
+                duplicates.append((item["url"].rstrip("/"), original_id))
+                print(f"Doublon : {item['publisher']} → {original_id}", flush=True)
+                continue
+            try:
+                card = generate(item) if ready else source_card(item)
+            except (OSError, ValueError, KeyError, TypeError, IndexError) as error:
+                print(f"::warning::{item['publisher']} — {error}", flush=True)
+                card = source_card(item)
+            if card is None:
+                print("Hors sujet :", item["publisher"], flush=True)
+                continue
+            if uncertain:
+                card["ai_checked"] = False
+            if not card["ai_checked"]:
+                card = source_card(item)
+            print(item["publisher"], "—", "contrôle IA réussi" if card["ai_checked"] else "fiche source", flush=True)
+            new.append(card)
+            recent.append(comparison_card(card))
     finally:
-        server.terminate()
-        server.wait(timeout=20)
+        if server and server.poll() is None:
+            server.terminate()
+            try:
+                server.wait(timeout=20)
+            except subprocess.TimeoutExpired:
+                server.kill()
+                server.wait()
     if database_url and (new or duplicates):
         database.publish(database_url, new, duplicates)
-    if not new and failures:
-        raise RuntimeError("Aucune génération valide")
     if database_url or not new:
         return
     combined = sorted(new + cards, key=publication_order, reverse=True)
     temporary = OUTPUT.with_suffix(".tmp")
-    temporary.write_text(PREFIX + json.dumps(combined, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
+    temporary.write_text(PREFIX + json.dumps(combined, ensure_ascii=False, indent=2) + ";", encoding="utf-8")
     temporary.replace(OUTPUT)
+
+
+def wait_for_model(server):
+    for _ in range(90):
+        if server.poll() is not None:
+            raise RuntimeError("Arrêt de llama-server")
+        try:
+            with urllib.request.urlopen(SERVER + "/health", timeout=2):
+                return True
+        except OSError:
+            time.sleep(1)
+    raise TimeoutError("Démarrage du modèle trop long")
 
 
 if __name__ == "__main__":

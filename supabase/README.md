@@ -8,14 +8,14 @@ Dans **Supabase → Connect**, copier l’URI PostgreSQL du **Session pooler**, 
 
 Dans [GitHub → Settings → Secrets and variables → Actions](https://github.com/louisbertrand22/signal/settings/secrets/actions), créer le secret de dépôt `SUPABASE_DB_URL` avec cette URI. Réserver les droits d’écriture du dépôt aux personnes habilitées à modifier le workflow qui utilise ce secret.
 
-Lancer [Veille Signal → Run workflow → main](https://github.com/louisbertrand22/signal/actions/workflows/veille.yml) ou attendre le prochain cycle. La première exécution applique les trois migrations sur un projet vierge, initialise les sources et importe le dernier `feed.js`. Elle reconnaît également une installation qui possède déjà la vue Signal et conserve les corrections en base. Sur une installation existante, la version 2 du marqueur `signal_bootstrap` déclenche une seule fois la troisième migration et complète les champs absents des cartes dont le titre et le résumé sont inchangés. La version 1 évite de réimporter les cartes supprimées. Les scripts SQL fournis sont une alternative manuelle. Ne pas rejouer les migrations initiales après l'initialisation automatique. Les futures évolutions du schéma devront faire l’objet de migrations distinctes.
+Lancer [Veille Signal → Run workflow → main](https://github.com/louisbertrand22/signal/actions/workflows/veille.yml) ou attendre le prochain cycle. La première exécution applique les migrations sur un projet vierge, initialise les sources et importe le dernier `feed.js`. Elle reconnaît également une installation qui possède déjà la vue Signal et conserve les corrections en base. Sur une installation existante, la version 2 du marqueur `signal_bootstrap` déclenche une seule fois la troisième migration et complète les champs absents des cartes dont le titre et le résumé sont inchangés. La version 1 évite de réimporter les cartes supprimées. Les scripts SQL fournis sont une alternative manuelle. Ne pas rejouer les migrations initiales après l'initialisation automatique. Les futures évolutions du schéma devront faire l’objet de migrations distinctes.
 
 L’initialisation est transactionnelle et précède la génération. Vérifier dans le SQL Editor :
 
 ```sql
-select count(*) as cartes, count(*) filter (where pending) as a_relire from public.signal_feed;
+select count(*) as cartes, count(*) filter (where pending) as fiches_source from public.signal_feed;
 select count(*) as flux_actifs from public.sources where enabled;
-select * from public.signal_feed where not pending order by date desc, published_at desc nulls last, id limit 20;
+select * from public.signal_feed order by date desc, published_at desc nulls last, id limit 20;
 ```
 
 Le premier import apporte 15 cartes et huit flux actifs sur une installation vierge. Le collecteur reconnaît les couples éditeur et URL définis dans `collect.py`. Désactiver un flux en passant `enabled` à false. Une erreur de connexion fait échouer le cycle pour éviter de créer deux versions divergentes du fil.
@@ -59,7 +59,7 @@ Sur une base de test, [tests/access.sql](tests/access.sql) vérifie les permissi
 | `sources` | Éditeur, URL de collecte et activation. Les URL sont publiques et doivent rester sans secret. |
 | `articles` | Identifiant texte de la carte, éditeur, URL unique, date de Paris, heure facultative `published_at` et catégorie ai, models, cloud, cyber ou tech. |
 | `ai_analysis` | Une synthèse par article, titre, impacts, modèle facultatif, indicateurs de génération et de relecture. |
-| `signal_feed` | Vue publique au format du fil, avec les clés `meaning`, `CEO`, `board`, `DSI` et `ai_checked`. Filtrer sur `pending = false` pour le fil principal et `true` pour « À relire ». Les deux vues sont accessibles publiquement comme dans la maquette. |
+| `signal_feed` | Vue publique au format du fil, avec les clés `meaning`, `CEO`, `board`, `DSI` et `ai_checked`. Le champ `pending` identifie les fiches qui affichent les informations de la source. La vue publique masque leurs résumés et impacts. |
 | `likes` et `bookmarks` | Actions privées et uniques par utilisateur et par carte. Envoyer seulement `article_id` à l’insertion. La base utilise l’identité de la session. Supprimer par `article_id` pour annuler. |
 
 Les trois angles de lecture sont présentés ensemble. Le champ historique `preferred_role` est conservé pour compatibilité. L’écriture éditoriale et la validation sont réservées au serveur ou à l’administration SQL. La suppression d’un utilisateur supprime son profil et ses interactions. La suppression d’un article supprime son analyse et les interactions associées.

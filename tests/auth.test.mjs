@@ -22,6 +22,10 @@ test('Google activation, cancellation, guest import and private bookmarks', asyn
     date: '2026-12-16', published_at: '2026-12-16T18:46:05Z', url: 'https://example.org/news',
     generated: true, reviewed: false, ai_checked: true, summary: 'Test',
   };
+  const sourceCard = {
+    ...article, id: 'source', source_title: 'Original source headline',
+    title: 'Titre IA à masquer', summary: 'Résumé IA à masquer', ai_checked: false,
+  };
   const saved = new Set();
   const errors = [];
   let googleEnabled = false;
@@ -53,7 +57,7 @@ test('Google activation, cancellation, guest import and private bookmarks', asyn
     }
     if (path === '/auth/v1/user') return route.fulfill({ json: user });
     if (path === '/auth/v1/logout') return route.fulfill({ status: 204 });
-    if (path === '/rest/v1/signal_feed') return route.fulfill({ json: [article] });
+    if (path === '/rest/v1/signal_feed') return route.fulfill({ json: [article, sourceCard] });
     if (path === '/rest/v1/likes') return route.fulfill({ json: [] });
     if (path === '/rest/v1/bookmarks') {
       if (req.method() === 'POST') {
@@ -73,6 +77,15 @@ test('Google activation, cancellation, guest import and private bookmarks', asyn
   await page.locator('#account [data-close]').click();
   const card = page.locator('.card[data-id="live"]');
   assert.match(await card.innerText(), /19 h 46/);
+  const source = page.locator('.card[data-id="source"]');
+  assert.match(await source.innerText(), /Original source headline/);
+  assert.doesNotMatch(await source.innerText(), /IA à masquer|Voir les impacts/);
+  assert.equal(await source.getByRole('link', { name: 'Lire la source', exact: true }).getAttribute('href'), sourceCard.url);
+  await source.getByRole('button', { name: sourceCard.source_title }).click();
+  assert.match(await page.locator('#analysis').innerText(), /Original source headline/);
+  assert.doesNotMatch(await page.locator('#analysis').innerText(), /IA à masquer|Pour le comité/);
+  await page.locator('#back').click();
+  await page.locator('#detail').waitFor({ state: 'hidden' });
   await card.locator('[data-action=saved]').click();
   await page.locator('#profile').click();
   await page.locator('#google-login').click();
