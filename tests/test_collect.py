@@ -1,8 +1,10 @@
 import json
+import os
+import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import collect
 from supabase.import_feed import build_sql
@@ -76,6 +78,50 @@ class FeedTest(unittest.TestCase):
     def test_off_topic(self):
         with patch("collect.ask", side_effect=[self.output, dict(self.verdict, pertinent=False)]):
             self.assertIsNone(collect.generate(self.item))
+
+    def test_duplicate_check_uses_facts_from_other_publishers(self):
+        existing = dict(id="original", publisher="Ars Technica", date=self.item["date"],
+                        title="Acme lance son stockage régional", summary="Acme ouvre le service.")
+        for decision, expected in (("1", ("original", False)), ("distinct", (None, False)),
+                                   ("incertain", (None, True))):
+            with self.subTest(decision=decision), patch("collect.ask", return_value={"decision": decision}) as ask:
+                self.assertEqual(collect.check_duplicate(self.item, [existing]), expected)
+                self.assertEqual(ask.call_args.args[1]["fiches"]["1"]["summary"], existing["summary"])
+
+    def test_unrelated_articles_skip_model_comparison(self):
+        existing = dict(id="other", publisher="AWS", date=self.item["date"],
+                        title="Nvidia dévoile Rubin", summary="Un GPU pour les centres de données.")
+        with patch("collect.ask") as ask:
+            self.assertEqual(collect.check_duplicate(self.item, [existing]), (None, False))
+        ask.assert_not_called()
+
+    def test_update_links_duplicate_from_same_run_and_routes_uncertainty_to_review(self):
+        today = datetime.now(collect.PARIS).date().isoformat()
+        original = dict(self.item, date=today, published_at=None)
+        duplicate = dict(original, id="duplicate", url="https://arstechnica.com/acme/")
+        uncertain = dict(original, id="uncertain", url="https://aws.amazon.com/acme-followup/")
+        card = dict(original, title="Acme ouvre le stockage", summary="Acme ouvre un service.",
+                    ai_checked=True)
+        database = Mock()
+        database.prepare_collection.return_value = ([collect.FEEDS[3]], set(), [])
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "feed.js"
+            path.write_text(collect.PREFIX + "[];")
+            with (patch.dict(os.environ, SUPABASE_DB_URL="test"),
+                  patch.dict("sys.modules", database=database),
+                  patch.object(collect, "OUTPUT", path),
+                  patch("collect.fetch", return_value=[original, duplicate, uncertain]),
+                  patch("collect.prepare", return_value=Path("llama-server")),
+                  patch("collect.subprocess.Popen", return_value=Mock(poll=Mock(return_value=None))),
+                  patch("collect.urllib.request.urlopen"),
+                  patch("collect.ask", side_effect=[{"decision": "1"}, {"decision": "incertain"}]),
+                  patch("collect.generate", side_effect=[card, dict(card, id="uncertain")]) as generate):
+                collect.update(8, False)
+        self.assertEqual([call.args[0]["id"] for call in generate.call_args_list], ["abc", "uncertain"])
+        _, cards, duplicates = database.publish.call_args.args
+        self.assertEqual(duplicates, [("https://arstechnica.com/acme", "abc")])
+        self.assertTrue(cards[0]["ai_checked"])
+        self.assertFalse(cards[1]["ai_checked"])
 
     def test_import_matches_feed(self):
         cards = json.loads(collect.OUTPUT.read_text().removeprefix(collect.PREFIX).strip().removesuffix(";"))
