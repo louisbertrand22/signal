@@ -1,0 +1,746 @@
+[
+  {
+    "id": "f092093d3294fb54e559",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-crossorgdelegationaccess/",
+    "image_url": null,
+    "company": "AWS",
+    "sector": "cloud",
+    "fields": {
+      "faits": "AWS lance CODA dans IAM pour déléguer des accès entre organisations.",
+      "objectifs": "Réduire les demandes répétées lors de l’arrivée d’un client.",
+      "technologie": "Le prestataire fait une demande commune. Chaque client choisit les ressources et la durée de l’accès.",
+      "valeur": "Le prestataire peut démarrer plus vite et le client conserve la décision.",
+      "si": "Recenser les rôles existants, simuler une révocation et vérifier la piste d’audit par client.",
+      "metiers": "Un infogérant pourrait intégrer plus de comptes avec la même équipe.",
+      "strategie": "À mesure que les clients multiplient leurs comptes, AWS a intérêt à standardiser la délégation dans sa propre plateforme.",
+      "critique": "Une demande unique simplifie le suivi mais une autorisation trop large étend les conséquences d’une erreur.",
+      "messages": "Tester d’abord la sortie d’un prestataire et la révocation de ses droits."
+    }
+  },
+  {
+    "id": "02ad8e7066738cfb3523",
+    "url": "https://blog.cloudflare.com/crawler-waste-freshness/",
+    "image_url": "https://blog.cloudflare.com/_emdash/api/media/file/01M9XTXN6ET2EY2DSHGEH3B2DC.png",
+    "company": "Cloudflare",
+    "sector": "web",
+    "fields": {
+      "faits": "Selon Cloudflare, environ un tiers des requêtes des robots étudiés récupère du contenu qu’ils possèdent déjà.",
+      "objectifs": "Réduire les visites inutiles tout en découvrant les mises à jour.",
+      "technologie": "Un signal de changement permet de cibler les pages à relire au lieu de les télécharger systématiquement.",
+      "valeur": "L’éditeur économise des ressources et le moteur peut explorer davantage de pages utiles.",
+      "si": "Comparer les journaux des robots, la fréquence des changements et le coût des réponses.",
+      "metiers": "Un éditeur pourrait négocier la fréquence de collecte selon la valeur de chaque rubrique.",
+      "strategie": "Cloudflare peut valoriser sa position entre robots et éditeurs à mesure que la recherche IA se développe.",
+      "critique": "Moins de requêtes allège la charge mais un signal manqué peut laisser un ancien prix en ligne.",
+      "messages": "Suivre conjointement le coût des visites et le délai d’indexation."
+    }
+  },
+  {
+    "id": "0a32267a7cb6cb77a699",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-workspaces-applications-network-optimization/",
+    "image_url": null,
+    "company": "AWS",
+    "sector": "cloud",
+    "fields": {
+      "faits": "AWS ajoute une option d’optimisation réseau à WorkSpaces Applications pour les utilisateurs éloignés de leur région d’hébergement.",
+      "objectifs": "Stabiliser l’affichage des applications à distance.",
+      "technologie": "Le flux rejoint le réseau AWS près de l’utilisateur, puis le traverse jusqu’à la région des serveurs.",
+      "valeur": "Les agences distantes pourraient améliorer le confort des équipes sans déplacer les applications.",
+      "si": "Comparer latence et coupures depuis chaque agence avec et sans option, notamment derrière le VPN.",
+      "metiers": "Le support pourrait réduire les interventions sur les postes distants.",
+      "strategie": "AWS cherche à servir des sites éloignés depuis les infrastructures déjà déployées.",
+      "critique": "Le trajet longue distance peut s’améliorer mais une mauvaise connexion locale reste pénalisante.",
+      "messages": "Tester depuis les sites les plus lents avant de revoir l’hébergement."
+    }
+  },
+  {
+    "id": "0a58fab623ed167a4eb7",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-agentic-cx-oauth/",
+    "image_url": null,
+    "company": "AWS",
+    "sector": "cloud",
+    "fields": {
+      "faits": "Amazon Connect Customer simplifie l’authentification OAuth 2.0 des requêtes de données dans son outil de conception de parcours clients.",
+      "objectifs": "Relier plus facilement les agents aux applications métier.",
+      "technologie": "Une connexion gère le jeton qui autorise les requêtes vers le système cible, sans ressaisir les identifiants à chaque étape.",
+      "valeur": "Le conseiller peut consulter un dossier pendant l’appel et l’intégrateur réutiliser la connexion.",
+      "si": "Restreindre les droits par opération et simuler l’expiration du jeton en cours d’appel.",
+      "metiers": "Le service client pourrait traiter davantage de demandes sans transfert au back-office.",
+      "strategie": "L’accès aux données réelles conditionne le passage des agents du dialogue à l’action.",
+      "critique": "La mutualisation évite du code spécifique mais une panne d’authentification peut interrompre plusieurs parcours.",
+      "messages": "Prévoir une reprise manuelle si la connexion au dossier client échoue."
+    }
+  },
+  {
+    "id": "0d612c834319231d19a4",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-mariadb-community-versions/",
+    "image_url": null,
+    "company": "AWS",
+    "sector": "cloud",
+    "fields": {
+      "faits": "RDS propose les versions mineures 10.11.20, 11.4.14, 11.8.10 et 12.3.4 de MariaDB.",
+      "objectifs": "Distribuer les correctifs de sécurité et de fonctionnement du projet MariaDB.",
+      "technologie": "Chaque correctif s’applique à sa branche du moteur de base de données.",
+      "valeur": "Les éditeurs peuvent maintenir leurs applications sans changer immédiatement de branche majeure.",
+      "si": "Inventorier les versions, rejouer les requêtes critiques sur une copie et valider la restauration.",
+      "metiers": "Les métiers devront réserver une fenêtre compatible avec leurs échéances de traitement.",
+      "strategie": "En suivant les versions communautaires, AWS défend l’intérêt d’un moteur administré.",
+      "critique": "Une mise à jour réduit l’exposition aux défauts connus mais peut modifier les temps de réponse.",
+      "messages": "Planifier par branche et mesurer les régressions avant la généralisation."
+    }
+  },
+  {
+    "id": "10e5102cbbcce1bf1478",
+    "url": "https://arstechnica.com/health/2026/12/fda-approves-unproven-blood-test-for-multiple-cancers-experts-wary/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2019/08/GettyImages-129376388-1152x648.jpg",
+    "company": "GRAIL",
+    "sector": "health",
+    "fields": {
+      "faits": "Ars Technica rapporte que la FDA a autorisé Galleri et que des experts contestent la portée des résultats disponibles.",
+      "objectifs": "GRAIL cherche à étendre l’accès à son test sanguin multicancer.",
+      "technologie": "Le test recherche dans un prélèvement sanguin des signaux associés à plusieurs cancers.",
+      "valeur": "Un point d’entrée commun pourrait simplifier la coordination entre laboratoires et établissements.",
+      "si": "Distinguer le signal initial et les examens de confirmation dans les dossiers et contrôler les habilitations.",
+      "metiers": "Les organismes payeurs doivent estimer le coût du parcours complet, examens complémentaires inclus.",
+      "strategie": "L’autorisation peut faciliter les discussions de GRAIL avec les réseaux de soins et financeurs.",
+      "critique": "L’accès élargi est une possibilité. Les faux positifs, les cas manqués et l’incertitude sur le bénéfice clinique restent déterminants.",
+      "messages": "Distinguer l’autorisation rapportée, les performances du test et le bénéfice démontré."
+    }
+  },
+  {
+    "id": "10f6f099e18fca55deec",
+    "url": "https://arstechnica.com/tech-policy/2026/12/china-says-donald-trump-and-xi-jinping-agreed-to-cooperate-on-chips/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2309936432-1152x648.jpg",
+    "company": "NVIDIA",
+    "sector": "chips",
+    "fields": {
+      "faits": "Selon les médias d’État chinois cités par Ars Technica, Pékin et Washington auraient convenu de coopérer sur les puces. NVIDIA est concerné par les échanges.",
+      "objectifs": "Les deux gouvernements cherchent à rouvrir le dialogue sur les approvisionnements.",
+      "technologie": "Les accélérateurs répartissent les calculs en parallèle. Changer de puce peut aussi imposer de modifier les logiciels.",
+      "valeur": "Des livraisons plus prévisibles aideraient assembleurs et clients à planifier leurs capacités.",
+      "si": "Recenser les dépendances matérielles et les bibliothèques liées à chaque modèle de puce.",
+      "metiers": "Les achats pourraient renégocier les délais si des livraisons supplémentaires se concrétisent.",
+      "strategie": "La demande de calcul donne du poids aux discussions sur les exportations.",
+      "critique": "Un rapprochement ouvrirait des débouchés mais ce compte rendu ne garantit aucune licence ni quantité.",
+      "messages": "Conserver plusieurs scénarios de capacité jusqu’à confirmation des livraisons."
+    }
+  },
+  {
+    "id": "13d6031c047988515dbd",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-simplifies-encryption-changes-cross-account-snapshot-restores/",
+    "image_url": null,
+    "company": "AWS",
+    "sector": "cloud",
+    "fields": {
+      "faits": "RDS permet de changer de clé de chiffrement lors de certaines restaurations et de restaurer directement un instantané chiffré partagé par un autre compte.",
+      "objectifs": "Simplifier la reprise et la séparation des comptes.",
+      "technologie": "La nouvelle base est créée depuis une copie ou un point de restauration avec la clé choisie.",
+      "valeur": "Une équipe de reprise peut éviter une copie intermédiaire et isoler les accès du client.",
+      "si": "Tester les autorisations de clé et la restauration depuis un compte de secours indépendant.",
+      "metiers": "Une reprise plus simple peut réduire le délai d’interruption convenu avec les clients.",
+      "strategie": "AWS facilite les migrations internes à mesure que les entreprises séparent leurs environnements.",
+      "critique": "Moins d’étapes réduit les manipulations mais une clé inaccessible peut encore bloquer toute reprise.",
+      "messages": "Chronométrer un exercice complet de restauration entre comptes."
+    }
+  },
+  {
+    "id": "1b066b256f77f8f0447a",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-elasticache-valkey-9-2/",
+    "image_url": null,
+    "company": "AWS",
+    "sector": "cloud",
+    "fields": {
+      "faits": "ElastiCache prend en charge Valkey 9.2, notamment la recherche par préfixe et le repérage des clés très sollicitées.",
+      "objectifs": "Déplacer vers le moteur des traitements réalisés dans les applications.",
+      "technologie": "Path Hash regroupe des chemins et HOTKEYS repère les clés qui concentrent les accès sur un nœud.",
+      "valeur": "Les développeurs peuvent simplifier le code et mieux diagnostiquer les lenteurs ressenties par les clients.",
+      "si": "Vérifier les bibliothèques clientes et comparer mémoire et latence sur une charge représentative.",
+      "metiers": "Les équipes de commerce en ligne pourraient identifier plus vite les goulets lors des pics.",
+      "strategie": "AWS renforce son offre de cache administré en suivant les évolutions du projet libre.",
+      "critique": "Le diagnostic devient plus direct mais des fonctions récentes peuvent compliquer un retour à une version antérieure.",
+      "messages": "Mesurer la latence des requêtes les plus lentes avant de migrer."
+    }
+  },
+  {
+    "id": "4c0036e1229cb19ff5a8",
+    "url": "https://arstechnica.com/tech-policy/2026/12/his-lawyer-is-chatgpt-when-can-he-show-it-confidential-evidence/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/gavel-circuit-1152x648.jpg",
+    "company": "Airbnb",
+    "sector": "ai",
+    "fields": {
+      "faits": "Dans un litige avec Airbnb, un juge américain examine si un particulier a enfreint des restrictions en partageant des pièces avec ChatGPT.",
+      "objectifs": "Le justiciable cherchait à préparer seul sa défense.",
+      "technologie": "Un document transmis à un assistant peut être traité hors de l’espace de travail où il était conservé.",
+      "valeur": "La synthèse peut faciliter la lecture d’un dossier par des équipes disposant des droits nécessaires.",
+      "si": "Identifier les outils autorisés et contrôler les transferts de pièces sensibles vers les assistants.",
+      "metiers": "Les équipes juridiques pourraient revoir la préparation des dossiers avec leurs prestataires.",
+      "strategie": "La diffusion des assistants grand public déplace la question de la confidentialité vers les usages individuels.",
+      "critique": "L’aide à la lecture est accessible mais le partage peut entrer en conflit avec des restrictions. La décision reste en discussion.",
+      "messages": "Vérifier les conditions de partage des pièces avant toute transmission."
+    }
+  },
+  {
+    "id": "53063e295bc67573e7b8",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/iam-identity-center-multiple-idps/",
+    "image_url": null,
+    "company": "AWS",
+    "sector": "cloud",
+    "fields": {
+      "faits": "AWS IAM Identity Center accepte jusqu’à trois fournisseurs d’identité externes par instance, contre un auparavant.",
+      "objectifs": "Faire cohabiter plusieurs annuaires sans imposer leur fusion préalable.",
+      "technologie": "Chaque fournisseur SAML transmet ses propres utilisateurs et groupes, auxquels AWS associe des droits.",
+      "valeur": "Les filiales et partenaires peuvent conserver leurs identifiants habituels.",
+      "si": "Tester les homonymes, le départ des salariés et la suppression effective des droits dans chaque annuaire.",
+      "metiers": "Une acquisition pourrait ouvrir plus vite les services communs aux nouvelles équipes.",
+      "strategie": "AWS réduit un frein aux regroupements de comptes lors des fusions.",
+      "critique": "La coexistence facilite la transition mais augmente le nombre de règles à tenir à jour.",
+      "messages": "Désigner un responsable pour chaque annuaire et tester les départs."
+    }
+  },
+  {
+    "id": "57d64e86778ee4937794",
+    "url": "https://arstechnica.com/ai/2026/12/russia-used-anthropic-openai-and-meta-tools-to-recruit-foreigners-for-putins-war/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Russian-military-recruitment-ad-1152x648.jpg",
+    "company": "Anthropic",
+    "sector": "cyber",
+    "fields": {
+      "faits": "Ars Technica décrit la détection par Anthropic, Meta et OpenAI d’usages de leurs services liés à une campagne russe de recrutement militaire à l’étranger.",
+      "objectifs": "Les plateformes cherchent à interrompre les abus de leurs outils.",
+      "technologie": "La rédaction automatisée de contenus et leur diffusion sociale relèvent de services différents.",
+      "valeur": "Des signalements recoupés pourraient accélérer la détection de fausses offres par les plateformes et recruteurs.",
+      "si": "Prévoir un canal de signalement et vérifier les comptes qui publient au nom de l’entreprise.",
+      "metiers": "Les équipes RH doivent protéger leur marque employeur contre les usurpations.",
+      "strategie": "La facilité de diffusion internationale rend la coordination entre plateformes plus importante.",
+      "critique": "Le recoupement aide à identifier des campagnes, avec un risque de bloquer des recruteurs légitimes.",
+      "messages": "Donner aux candidats un moyen indépendant de vérifier une offre."
+    }
+  },
+  {
+    "id": "5b5a97fd8aed472f4f9f",
+    "url": "https://blog.cloudflare.com/radar-2026-year-in-review/",
+    "image_url": "https://blog.cloudflare.com/_emdash/api/media/file/01M9XX59W4C2Y41AKC939Q99GG.png",
+    "company": "Cloudflare",
+    "sector": "web",
+    "fields": {
+      "faits": "Dans son bilan Radar 2026, Cloudflare observe que les robots représentent la majorité des requêtes HTML sur son réseau.",
+      "objectifs": "Distinguer l’activité humaine des accès automatisés dans les tendances du Web.",
+      "technologie": "Radar classe les requêtes observées et compare les pics à des périodes de référence.",
+      "valeur": "Les éditeurs et annonceurs peuvent affiner leurs estimations d’audience utile.",
+      "si": "Séparer robots, visiteurs et requêtes non classées dans les tableaux de bord.",
+      "metiers": "La facturation à la visite pourrait évoluer vers des indicateurs de conversion vérifiée.",
+      "strategie": "Cloudflare valorise ses observations réseau tandis que les robots modifient les volumes facturés.",
+      "critique": "La taille de l’échantillon est utile mais sa répartition ne représente pas nécessairement celle de chaque site.",
+      "messages": "Recalculer le coût par visite humaine avant d’augmenter le budget d’hébergement."
+    }
+  },
+  {
+    "id": "5f9ed9728d5f8b83c8c7",
+    "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
+    "image_url": "https://blog.cloudflare.com/_emdash/api/media/file/01M9Y49ZS85M83HP79W72V1HSP.png",
+    "company": "Cloudflare",
+    "sector": "cyber",
+    "fields": {
+      "faits": "Cloudflare présente des liaisons OpenID Connect pour Workers qui évitent d’exposer le jeton au code de l’application.",
+      "objectifs": "Réduire les risques de divulgation accidentelle d’identifiants.",
+      "technologie": "La plateforme obtient le jeton et l’ajoute à la requête destinée au service autorisé.",
+      "valeur": "Les équipes peuvent déléguer la gestion du secret et les partenaires limiter les identifiants partagés.",
+      "si": "Vérifier les destinations autorisées, les droits et les journaux de sortie.",
+      "metiers": "L’intégration de partenaires peut demander moins de procédures manuelles de rotation.",
+      "strategie": "Cloudflare cherche à rendre ses fonctions hébergées plus adaptées aux traitements sensibles.",
+      "critique": "Le jeton est mieux isolé mais une application mal autorisée pourrait toujours provoquer une action indésirable.",
+      "messages": "Contrôler les opérations possibles autant que la confidentialité du jeton."
+    }
+  },
+  {
+    "id": "60b9d0c43017a2cb8fdd",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-m8a-europe-stockholm/",
+    "image_url": null,
+    "company": "AWS",
+    "sector": "cloud",
+    "fields": {
+      "faits": "AWS ouvre les instances EC2 M8a équipées de processeurs AMD EPYC dans la région de Stockholm.",
+      "objectifs": "Élargir le choix de serveurs disponibles dans le nord de l’Europe.",
+      "technologie": "Une instance répartit les ressources du serveur physique entre des machines virtuelles à usage général.",
+      "valeur": "Les entreprises peuvent comparer une nouvelle configuration sans changer de région.",
+      "si": "Rejouer les traitements de production et vérifier les quotas ainsi que les images système.",
+      "metiers": "Les achats peuvent mettre en concurrence davantage de configurations pour un même service.",
+      "strategie": "La disponibilité régionale aide AWS à retenir les charges déjà hébergées à Stockholm.",
+      "critique": "Une alternative supplémentaire élargit le choix mais les résultats varient selon le logiciel et les engagements tarifaires.",
+      "messages": "Comparer le coût par traitement terminé sur la charge réelle."
+    }
+  },
+  {
+    "id": "68b218e95d9dc949e455",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-fsx-openzfs-higher-volumes-and-user-group-quotas/",
+    "image_url": null,
+    "company": "AWS",
+    "sector": "cloud",
+    "fields": {
+      "faits": "AWS multiplie jusqu’à 16 fois la limite de volumes par système FSx for OpenZFS et jusqu’à 20 fois celle des quotas par volume.",
+      "objectifs": "Consolider davantage de partages sur une même infrastructure.",
+      "technologie": "Les volumes séparent les espaces de fichiers et les quotas plafonnent leur usage par utilisateur ou groupe.",
+      "valeur": "Un hébergeur peut administrer plus de clients depuis un même système.",
+      "si": "Tester les performances simultanées et la restauration sélective avant de fusionner les partages.",
+      "metiers": "La refacturation par service pourrait suivre des quotas plus fins.",
+      "strategie": "AWS répond au besoin de mutualisation des grands parcs de fichiers.",
+      "critique": "Moins de systèmes simplifie l’exploitation mais une panne peut toucher davantage de clients.",
+      "messages": "Dimensionner la consolidation selon la tolérance aux interruptions."
+    }
+  },
+  {
+    "id": "6cb439645477d8e78a43",
+    "url": "https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/Win-win-1152x648.jpeg",
+    "company": "Google",
+    "sector": "ai",
+    "fields": {
+      "faits": "Selon Ars Technica, Google a accepté de verser un milliard de dollars dans un accord avec la FTC concernant Gemini et les données de mineurs. Des contrôles de recherche évoluent en milieu scolaire.",
+      "objectifs": "Répondre aux objections concernant le choix laissé aux familles.",
+      "technologie": "Un réglage associé au compte scolaire permet de désactiver certaines réponses générées dans la recherche.",
+      "valeur": "Les établissements pourraient mieux appliquer les choix des familles sur les comptes gérés.",
+      "si": "Vérifier les réglages par âge, les comptes existants et le comportement des appareils partagés.",
+      "metiers": "Les achats éducatifs pourraient faire de la désactivation une condition contractuelle.",
+      "strategie": "La confiance des écoles conditionne la diffusion de Gemini auprès des élèves.",
+      "critique": "Le contrôle supplémentaire aide les familles mais sa portée dépend des services et comptes concernés.",
+      "messages": "Vérifier le parcours d’un élève avec les options réellement disponibles."
+    }
+  },
+  {
+    "id": "733d7594aaf08c1d83e2",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/security-hub-core-capabilities-no-cost/",
+    "image_url": null,
+    "company": "AWS",
+    "sector": "cyber",
+    "fields": {
+      "faits": "AWS rend les fonctions de base de Security Hub accessibles sans supplément et sans souscrire à Essentials.",
+      "objectifs": "Élargir l’usage d’une console commune de gestion des alertes.",
+      "technologie": "Security Hub regroupe les constats des services de sécurité déjà activés pour les examiner et y répondre.",
+      "valeur": "Les équipes et leurs prestataires peuvent partager une vue des incidents.",
+      "si": "Comparer les alertes reçues à celles du centre de supervision et supprimer les doublons.",
+      "metiers": "Les achats peuvent réexaminer les licences de consolidation existantes.",
+      "strategie": "Une porte d’entrée moins chère pourrait favoriser l’adoption des options payantes.",
+      "critique": "Le socle est inclus mais les services qui alimentent les alertes et les options avancées peuvent rester payants.",
+      "messages": "Comparer le coût complet à couverture identique."
+    }
+  },
+  {
+    "id": "77edf9a2dadc13e7a7b2",
+    "url": "https://arstechnica.com/gadgets/2026/12/lg-tv-firmware-suggests-performance-tuned-for-reviews-site-not-real-life-content/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2023/01/OLED-EVO_01-1152x648.jpg",
+    "company": "LG",
+    "sector": "chips",
+    "fields": {
+      "faits": "RTINGS a trouvé dans le logiciel de téléviseurs LG des références à ses tests. L’effet sur les contenus ordinaires est contesté.",
+      "objectifs": "RTINGS cherche à vérifier si les mesures sont représentatives du visionnage quotidien.",
+      "technologie": "Le logiciel traite la cadence des images et peut réagir à des motifs visuels particuliers.",
+      "valeur": "Des essais variés aident acheteurs et distributeurs à comparer les écrans sur des usages réels.",
+      "si": "Consigner la version du logiciel et tester des vidéos internes après chaque mise à jour.",
+      "metiers": "Les achats audiovisuels pourraient exiger une démonstration sur leurs propres contenus.",
+      "strategie": "Le poids commercial des classements rend la représentativité des tests stratégique.",
+      "critique": "Un réglage ciblé peut corriger un défaut réel. Une référence dans le code ne prouve pas une manipulation intentionnelle.",
+      "messages": "Reproduire le résultat avec des contenus différents de la mire publique."
+    }
+  },
+  {
+    "id": "b15b969e2a1cf9e5d1fc",
+    "url": "https://arstechnica.com/space/2026/12/everyones-pivoting-to-military-space-except-this-deep-space-startup/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Lore_Mars-1_flyby_highres2-1152x648.jpeg",
+    "company": "Lore Space",
+    "sector": "space",
+    "fields": {
+      "faits": "Lauren Lyons a fondé Lore Space en janvier 2026 pour explorer la viabilité commerciale de missions scientifiques lointaines.",
+      "objectifs": "Trouver des débouchés civils malgré l’attrait des contrats militaires.",
+      "technologie": "Des engins spatiaux transportent des instruments scientifiques et renvoient les mesures vers les stations au sol.",
+      "valeur": "Des chercheurs pourraient mutualiser les coûts de transport et de transmission.",
+      "si": "Prévoir le stockage des mesures, leur provenance et l’accès des laboratoires partenaires.",
+      "metiers": "Des universités pourraient acheter une prestation de mission plutôt que financer un véhicule complet.",
+      "strategie": "Le recul relatif des débouchés civils laisse une place à un prestataire spécialisé si la demande se regroupe.",
+      "critique": "Une clientèle scientifique diversifie les recettes mais les cycles longs rendent le financement incertain.",
+      "messages": "Chercher des engagements clients fermes avant de dimensionner la flotte.",
+      "entreprise": "Créée en janvier 2026 par Lauren Lyons, Lore Space vise les missions scientifiques dans l’espace lointain. Les revenus et les commandes fermes ne sont pas précisés."
+    }
+  },
+  {
+    "id": "d1ca3f4052c103e5ecca",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-savepoints/",
+    "image_url": null,
+    "company": "AWS",
+    "sector": "cloud",
+    "fields": {
+      "faits": "Aurora DSQL ajoute les points de sauvegarde dans les transactions compatibles PostgreSQL.",
+      "objectifs": "Permettre la reprise d’une étape sans annuler toute l’opération.",
+      "technologie": "L’application marque une position dans la transaction et peut y revenir avant validation finale.",
+      "valeur": "Une commande comportant plusieurs lignes peut éviter de reprendre certains traitements déjà réussis.",
+      "si": "Tester les annulations imbriquées et les bibliothèques d’accès aux données en cas d’erreur.",
+      "metiers": "Les parcours de commande pourraient proposer des corrections ciblées à l’utilisateur.",
+      "strategie": "La compatibilité avec les habitudes PostgreSQL abaisse un obstacle à la migration vers DSQL.",
+      "critique": "La reprise est plus fine mais un retour en base n’annule pas un paiement externe déjà exécuté.",
+      "messages": "Définir explicitement les étapes qui doivent rester indivisibles."
+    }
+  },
+  {
+    "id": "d928084bf499cca85901",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ecs-managed-instance-ebs-configuration/",
+    "image_url": null,
+    "company": "AWS",
+    "sector": "cloud",
+    "fields": {
+      "faits": "ECS Managed Instances permet de choisir le type de volume EBS, le débit et les opérations par seconde.",
+      "objectifs": "Adapter le stockage local aux besoins réels des conteneurs.",
+      "technologie": "Le débit mesure le volume transféré et les IOPS le nombre d’opérations. Les deux limites peuvent ralentir des tâches différentes.",
+      "valeur": "Les équipes peuvent ajuster les ressources aux démarrages de conteneurs ou aux écritures intensives.",
+      "si": "Mesurer les pics de lecture et les temps de lancement avant de modifier les modèles de déploiement.",
+      "metiers": "Les équipes financières pourraient refacturer le stockage selon les profils de charge.",
+      "strategie": "AWS cherche à garder les traitements exigeants dans son service administré.",
+      "critique": "Le réglage fin évite certains surdimensionnements mais multiplie les configurations à maintenir.",
+      "messages": "Distinguer manque de débit et excès de petites opérations avant d’acheter plus de capacité."
+    }
+  },
+  {
+    "id": "fcbef28c044732d00597",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-logs-otlp-delivery/",
+    "image_url": null,
+    "company": "AWS",
+    "sector": "cloud",
+    "fields": {
+      "faits": "Les filtres d’abonnement CloudWatch Logs peuvent envoyer journaux et traces directement par HTTP au format OpenTelemetry.",
+      "objectifs": "Réduire le nombre de passerelles de conversion nécessaires.",
+      "technologie": "Le filtre sélectionne les événements puis les transmet à un récepteur compatible avec le protocole OTLP.",
+      "valeur": "Un prestataire de supervision peut intégrer plus simplement les événements de ses clients AWS.",
+      "si": "Tester la réception, les pertes lors d’une coupure et le masquage des données sensibles.",
+      "metiers": "Le support pourrait corréler les incidents de plusieurs plateformes avec un outil commun.",
+      "strategie": "La diffusion d’OpenTelemetry incite AWS à faciliter les architectures mixtes.",
+      "critique": "Le format ouvert simplifie l’intégration mais le transfert et la conservation des données restent à chiffrer.",
+      "messages": "Mesurer le coût par événement livré et les pertes en cas de panne."
+    }
+  },
+  {
+    "id": "297804c941d40c1c012f",
+    "url": "https://openai.com/index/enterprise-ai-in-2027",
+    "image_url": "https://images.ctfassets.net/kftzwdyauwt9/6fxNSk4ecVDGBNzgE87Q96/c93ce5d7c13c3070617e7dd4626da8c6/ai-use-is-accelerating-social-violet.png?w=1600&h=900&fit=fill",
+    "company": "OpenAI",
+    "sector": "ai",
+    "fields": {
+      "faits": "OpenAI rapporte que l’usage médian a plus que doublé en un an chez les entreprises étudiées. L’écart avec les plus utilisatrices s’élargit.",
+      "objectifs": "Identifier les pratiques qui distinguent les entreprises les plus avancées dans son échantillon.",
+      "technologie": "L’étude compare les volumes d’usage à la médiane et dans le dixième supérieur.",
+      "valeur": "Une direction peut repérer les équipes à interroger sur leurs usages reproductibles.",
+      "si": "Relier les données d’usage aux délais, aux erreurs et au coût par tâche achevée.",
+      "metiers": "Les budgets de formation pourraient cibler les processus où la qualité progresse.",
+      "strategie": "OpenAI a intérêt à développer les usages chez ses clients existants à mesure que l’équipement se diffuse.",
+      "critique": "L’étude documente des comportements réels mais un volume élevé peut aussi refléter des reprises ou des essais infructueux.",
+      "messages": "Fixer un objectif métier avant de suivre la consommation d’IA."
+    }
+  },
+  {
+    "id": "3681d10be0013ba113fe",
+    "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+    "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Blog_Hero-ais-dark.width-1300.png",
+    "company": "Google",
+    "sector": "ai",
+    "fields": {
+      "faits": "Google, DeepMind et MIT FutureTech étudient plus d’un million d’interactions scientifiques avec l’IA et interrogent plus de 1 600 chercheurs.",
+      "objectifs": "Comprendre dans quelles tâches l’IA aide les chercheurs et quelles questions elle leur permet d’aborder.",
+      "technologie": "L’étude croise des traces d’utilisation avec des réponses d’enquête.",
+      "valeur": "Les laboratoires et leurs financeurs peuvent cibler des tâches précises pour leurs prochains essais.",
+      "si": "Conserver les versions des modèles, des données et des résultats utilisés pour reproduire une analyse.",
+      "metiers": "La formation des chercheurs pourrait accorder plus de place à la vérification des résultats intermédiaires.",
+      "strategie": "Mieux comprendre les usages scientifiques peut orienter les prochains outils spécialisés de Google.",
+      "critique": "Le volume donne une vue détaillée mais les utilisateurs observés ne représentent pas toutes les disciplines.",
+      "messages": "Évaluer ensemble le temps économisé et la reproductibilité."
+    }
+  },
+  {
+    "id": "3e1fbe7f408a8143d4cb",
+    "url": "https://arstechnica.com/health/2026/12/texas-lawmakers-beg-trump-for-operation-warp-speed-approach-to-screwworm-surge/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2025/05/NWS-two-whole-larvae.png",
+    "company": "Texas",
+    "sector": "agri",
+    "fields": {
+      "faits": "Ars Technica rapporte que 103 élus du Texas demandent une coordination fédérale renforcée face à la hausse des cas de lucilie bouchère.",
+      "objectifs": "Mobiliser plus rapidement les moyens publics pour protéger les élevages.",
+      "technologie": "Le volet informatique porte sur la consolidation des déclarations et le suivi des dossiers entre administrations.",
+      "valeur": "Des données partagées pourraient limiter les doubles saisies des exploitants et clarifier les alertes aux acheteurs.",
+      "si": "Harmoniser les identifiants des dossiers et limiter les droits d’accès aux informations commerciales.",
+      "metiers": "Les acheteurs pourraient devoir ajuster leurs contrats et la continuité d’approvisionnement.",
+      "strategie": "La hausse signalée depuis novembre accroît la pression des élus pour mutualiser les ressources.",
+      "critique": "Une coordination accrue facilite la planification mais une demande politique ne garantit aucun financement.",
+      "messages": "Distinguer les moyens demandés des crédits effectivement engagés.",
+      "entreprise": "Les 103 signataires sont des élus du Texas. Les acteurs économiques exposés sont les éleveurs, les transformateurs et les distributeurs."
+    }
+  },
+  {
+    "id": "4e15380ee7ce05b52ce0",
+    "url": "https://openai.com/index/the-judgement-bubble",
+    "image_url": "https://images.ctfassets.net/kftzwdyauwt9/rQkvxp3xCHgrPE6rHmw1t/b87ef2638b8f0555ae8b85c12577f2ca/judgement-bubble-01.png?w=1600&h=900&fit=fill",
+    "company": "OpenAI",
+    "sector": "ai",
+    "fields": {
+      "faits": "Dans une tribune publiée par OpenAI, Hemanth Asirvatham et Elliott Mokski questionnent la capacité à juger les conseils de l’IA. Ils s’expriment à titre personnel.",
+      "objectifs": "Expliquer pourquoi accéder à une expertise ne suffit pas pour l’appliquer.",
+      "technologie": "Un modèle propose une réponse à partir du contexte reçu. L’utilisateur doit encore reconnaître les hypothèses fragiles.",
+      "valeur": "Les entreprises peuvent réserver leurs experts aux décisions dont l’erreur coûterait le plus cher.",
+      "si": "Associer chaque recommandation sensible à ses justificatifs et à un valideur identifiable.",
+      "metiers": "La compétence rare pourrait devenir la capacité d’arbitrer entre plusieurs propositions plausibles.",
+      "strategie": "Le débat se déplace vers le coût de la vérification à mesure que produire des réponses devient facile.",
+      "critique": "La thèse pointe un coût souvent oublié mais l’essai ne le quantifie pas par profession.",
+      "messages": "Inclure le temps de relecture dans le calcul de rentabilité."
+    }
+  },
+  {
+    "id": "4e8d7ac29fe69b03c9dc",
+    "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+    "image_url": "https://images.ctfassets.net/kftzwdyauwt9/1ZxLeBjivfDXeYCjecRiM5/97480570d4b4c9a6afa77ecb7b76e762/meesho-vellum-seo-layout-proof.png?w=1600&h=900&fit=fill",
+    "company": "Meesho",
+    "sector": "dev",
+    "fields": {
+      "faits": "Meesho utilise mReview, fondé sur GPT‑6.1 Sol et Codex, pour traiter les modifications de code à faible risque et orienter les autres vers des humains.",
+      "objectifs": "Raccourcir la file de revue sans disperser les spécialistes.",
+      "technologie": "L’outil examine le changement et son contexte pour rechercher un défaut démontrable, y compris dans les tests.",
+      "valeur": "Les développeurs pourraient corriger plus tôt les erreurs qui touchent les commandes des vendeurs.",
+      "si": "Auditer un échantillon de changements acceptés et maintenir les tests indépendants obligatoires.",
+      "metiers": "Les responsables techniques pourraient concentrer les revues sur les paiements et fonctions critiques.",
+      "strategie": "Le volume de changements d’une place de marché rend l’attente avant validation coûteuse.",
+      "critique": "L’automatisation réduit les files mais une mauvaise classification peut laisser passer un défaut grave.",
+      "messages": "Mesurer les défauts en production par niveau de risque."
+    }
+  },
+  {
+    "id": "65243fa546e0dd39e442",
+    "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Lyria-4-Flow-Music-copy-1152x648.jpg",
+    "company": "Google",
+    "sector": "music",
+    "fields": {
+      "faits": "Ars Technica rapporte le lancement de Lyria 4 et les ambitions de Google en matière de contrôle créatif.",
+      "objectifs": "Permettre aux musiciens de diriger les révisions d’un morceau.",
+      "technologie": "Le modèle génère du son selon des consignes et permet de cibler des passages.",
+      "valeur": "Une agence et ses clients peuvent comparer plusieurs variantes d’une même composition.",
+      "si": "Conserver les versions, les références sonores et les droits associés aux projets.",
+      "metiers": "Les commandes de maquettes pourraient devenir plus courtes et plus itératives.",
+      "strategie": "Google tente de se différencier par la précision des retouches.",
+      "critique": "Une démonstration de flexibilité ne renseigne ni sur la qualité finale ni sur les droits de diffusion.",
+      "messages": "Comparer sur une commande réelle les révisions nécessaires avant livraison."
+    }
+  },
+  {
+    "id": "6940d3b1ddb679a504e3",
+    "url": "https://arstechnica.com/tech-policy/2026/12/24-states-sue-trump-admin-to-stop-sports-gambling-on-prediction-markets/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/06/polymarket-1152x648.jpg",
+    "company": "CFTC",
+    "sector": "bets",
+    "fields": {
+      "faits": "Aux États-Unis, 24 États contestent en justice une règle de la CFTC concernant les contrats sur événements sportifs.",
+      "objectifs": "Les États veulent conserver leur capacité d’encadrer les paris sportifs.",
+      "technologie": "Les plateformes proposent des contrats dont le règlement dépend du résultat d’un événement.",
+      "valeur": "Un cadre clarifié aiderait opérateurs et prestataires de paiement à définir les offres permises.",
+      "si": "Recenser les produits, territoires et contrôles activables séparément.",
+      "metiers": "Une évolution du périmètre pourrait affecter les commissions et partenariats de distribution.",
+      "strategie": "L’essor des marchés prédictifs ravive la concurrence entre différents cadres de supervision.",
+      "critique": "Une offre commune simplifierait la distribution mais le litige laisse une incertitude sur son périmètre.",
+      "messages": "Préparer des scénarios territoriaux sans présumer de la décision.",
+      "entreprise": "La CFTC est le régulateur fédéral américain des marchés de dérivés. Le recours de 24 États vise sa compétence sur certains contrats et concerne les plateformes de prédiction."
+    }
+  },
+  {
+    "id": "aa74797187b444ee2bed",
+    "url": "https://arstechnica.com/gadgets/2026/12/wikipedia-publishers-hardware-costs-tripled-as-ai-data-centers-drive-up-prices/",
+    "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Wikimedia-Foundation-server-1024x648.jpeg",
+    "company": "Wikimedia",
+    "sector": "web",
+    "fields": {
+      "faits": "Selon Ars Technica, les achats annuels de matériel de Wikimedia passent d’environ 4 à 5 millions de dollars à 13 millions, avec une pression accrue des robots.",
+      "objectifs": "Maintenir un accès ouvert à Wikipédia malgré la hausse des coûts.",
+      "technologie": "Des serveurs détenus par la fondation fournissent les pages aux visiteurs et aux robots de collecte.",
+      "valeur": "Une meilleure répartition de la charge préserve la disponibilité pour les lecteurs et les réutilisateurs.",
+      "si": "Séparer les coûts du renouvellement matériel et ceux des requêtes automatisées.",
+      "metiers": "Le financement par dons pourrait devoir couvrir une part croissante de dépenses d’infrastructure.",
+      "strategie": "La concurrence pour les équipements fragilise l’avantage économique de l’hébergement en propre.",
+      "critique": "L’autonomie technique protège la maîtrise des données mais expose la fondation au prix des composants.",
+      "messages": "Évaluer séparément le coût des équipements et celui du trafic.",
+      "entreprise": "La Wikimedia Foundation, organisation à but non lucratif, héberge Wikipédia et ses autres projets sur environ 2 500 serveurs en propre."
+    }
+  },
+  {
+    "id": "062ab09e0119b326dbd6",
+    "url": "https://openai.com/index/preserving-human-understanding",
+    "image_url": "https://images.ctfassets.net/kftzwdyauwt9/5hNEV9qo2B6yt59RS3AYGq/1d0ce408f0ac9c8bab9de60362c1344b/preserving-human-understanding-social.png?w=1600&h=900&fit=fill",
+    "company": "OpenAI",
+    "sector": "ai",
+    "fields": {
+      "faits": "OpenAI expose sa volonté de conserver une direction humaine de la recherche et écarte une autoamélioration récursive complète.",
+      "objectifs": "Garder les travaux futurs compréhensibles et contrôlables par des chercheurs.",
+      "technologie": "Dans une boucle récursive, un système contribue à produire son successeur qui reprend ensuite cette tâche.",
+      "valeur": "Des étapes de validation identifiables aideraient clients et partenaires à examiner les changements.",
+      "si": "Demander des traces d’évaluation et une procédure de retour à la version précédente.",
+      "metiers": "Le contrôle humain pourrait devenir un critère d’achat des modèles.",
+      "strategie": "Cette prise de position répond aux inquiétudes sur le contrôle de la recherche automatisée.",
+      "critique": "L’engagement clarifie une intention mais son respect demande des preuves indépendantes.",
+      "messages": "Distinguer politique déclarée et contrôles vérifiables."
+    }
+  },
+  {
+    "id": "07658956d3a447949aaa",
+    "url": "https://openai.com/index/is-insurance-the-answer",
+    "image_url": "https://images.ctfassets.net/kftzwdyauwt9/2Mgkb9Q7cC8HCLQEnRuBu4/65a5d38010ff739865088900e33b24dc/is-insurance-the-answer-social.png?w=1600&h=900&fit=fill",
+    "company": "OpenAI",
+    "sector": "ai",
+    "fields": {
+      "faits": "Dans une tribune hébergée par OpenAI, Dean Ball examine l’assurance des risques de perte de contrôle d’agents en laboratoire.",
+      "objectifs": "Explorer une incitation financière aux évaluations indépendantes.",
+      "technologie": "Une évaluation externe alimenterait l’estimation du risque utilisée pour fixer une prime.",
+      "valeur": "Les laboratoires et leurs financeurs auraient un critère supplémentaire de comparaison.",
+      "si": "Conserver des preuves datées des tests et incidents afin de permettre un examen externe.",
+      "metiers": "Les assureurs pourraient développer une expertise spécifique sur les agents autonomes.",
+      "strategie": "L’autonomie croissante pose la question de la répartition des pertes potentielles.",
+      "critique": "Une prime peut récompenser la prévention mais le manque de données rend les pertes rares difficiles à tarifer.",
+      "messages": "Il s’agit d’une piste de réflexion dont l’assurabilité reste à établir."
+    }
+  },
+  {
+    "id": "44f76aa0187c8dc9c485",
+    "url": "https://blog.cloudflare.com/terms-and-privacy-policy-update/",
+    "image_url": "https://blog.cloudflare.com/_emdash/api/media/file/01M9KZBY18DHAB9J6ZXHA84035.png",
+    "company": "Cloudflare",
+    "sector": "cyber",
+    "fields": {
+      "faits": "Cloudflare révise ses conditions d’abonnement et sa politique de confidentialité. L’entrée en vigueur annoncée pour les contrats standard est le 15 janvier 2027.",
+      "objectifs": "Clarifier les traitements de données, la facturation et la place de l’IA dans les services.",
+      "technologie": "La protection en temps réel s’appuie sur l’analyse des signaux du trafic reçu.",
+      "valeur": "Des règles explicites aident clients et intégrateurs à documenter les flux confiés au prestataire.",
+      "si": "Cartographier les données envoyées par chaque service et vérifier les options de conservation.",
+      "metiers": "Les achats et responsables de la protection des données devront examiner les écarts avec leurs contrats.",
+      "strategie": "Cloudflare adapte son cadre commercial aux nouvelles fonctions de détection automatisée.",
+      "critique": "Des conditions plus lisibles facilitent la revue mais les clauses négociées peuvent différer du texte standard.",
+      "messages": "Identifier la version du contrat applicable avant la date annoncée."
+    }
+  },
+  {
+    "id": "5410625b4f9dcddccce5",
+    "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+    "image_url": "https://images.ctfassets.net/kftzwdyauwt9/5D7ibX3F3SfydZv2nlxRtG/bfeb6bcb73c0e33a5b644601e5bb025a/CodeRabbit-Apricot-SEO.png?w=1600&h=900&fit=fill",
+    "company": "CodeRabbit",
+    "sector": "dev",
+    "fields": {
+      "faits": "OpenAI raconte comment un designer de CodeRabbit a utilisé Codex pour livrer une modification logicielle.",
+      "objectifs": "Réduire le délai entre idée de conception et essai dans le produit.",
+      "technologie": "L’assistant traduit les consignes du designer en changements de code que l’équipe peut examiner.",
+      "valeur": "Les clients testent plus tôt une fonction et les développeurs peuvent se concentrer sur l’intégration.",
+      "si": "Conserver les revues obligatoires et isoler les environnements de prototypage.",
+      "metiers": "La frontière entre conception et développement pourrait évoluer pour les modifications simples.",
+      "strategie": "CodeRabbit peut rapprocher les retours des utilisateurs du code livré.",
+      "critique": "Le cas illustre un parcours individuel et ne démontre aucun gain moyen pour une équipe complète.",
+      "messages": "Mesurer le délai jusqu’à validation, en incluant les corrections demandées."
+    }
+  },
+  {
+    "id": "753f06bdc4db4339fd31",
+    "url": "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/",
+    "image_url": null,
+    "company": "NVIDIA",
+    "sector": "ai",
+    "fields": {
+      "faits": "NVIDIA recommande aux entreprises d’investir dans leurs données et leurs évaluations malgré l’évolution rapide des modèles.",
+      "objectifs": "Identifier les investissements réutilisables lorsque le moteur d’IA change.",
+      "technologie": "Un jeu de cas métier stable permet de comparer plusieurs modèles sur les mêmes critères.",
+      "valeur": "Les clients et intégrateurs peuvent choisir un modèle selon les résultats utiles à leur activité.",
+      "si": "Séparer les données, les tests et les interfaces propres à chaque fournisseur.",
+      "metiers": "Les équipes métier pourraient devenir responsables des critères d’acceptation.",
+      "strategie": "NVIDIA a intérêt à ce que les projets de calcul continuent malgré l’incertitude sur les modèles.",
+      "critique": "Des tests réutilisables réduisent la dépendance mais leur maintenance a un coût et le fournisseur vend l’infrastructure.",
+      "messages": "Financer d’abord des tests capables d’éclairer une décision de changement de modèle."
+    }
+  },
+  {
+    "id": "974ad9b2839a5e5f6e74",
+    "url": "https://openai.com/index/norad-tracks-santa-2026",
+    "image_url": "https://images.ctfassets.net/kftzwdyauwt9/3qAK7ydYzWLqLz2V7SA735/25c75cfd76c2c2ea4ace4556296e4e97/norad-tracks-santa-2026-social.jpg?w=1600&h=900&fit=fill",
+    "company": "OpenAI",
+    "sector": "ai",
+    "fields": {
+      "faits": "OpenAI et le NORAD proposent trois activités créatives pour les familles autour du suivi du Père Noël.",
+      "objectifs": "Enrichir l’expérience saisonnière du public.",
+      "technologie": "Des consignes guident la création d’un personnage, d’un jouet ou d’une variante de récit.",
+      "valeur": "Une organisation peut proposer une expérience personnalisée avec un partenaire créatif.",
+      "si": "Examiner la modération, les données collectées et les capacités aux heures de pointe.",
+      "metiers": "Les campagnes saisonnières pourraient faire participer le public à la création des contenus.",
+      "strategie": "OpenAI présente ses outils aux familles pendant une période de forte attention.",
+      "critique": "L’interactivité peut attirer les visiteurs mais l’usage par des mineurs exige une attention particulière.",
+      "messages": "Tester la modération et le parcours familial avant une opération similaire."
+    }
+  },
+  {
+    "id": "98404f0d39d690f39493",
+    "url": "https://blog.cloudflare.com/programmable-flow-protection-ga/",
+    "image_url": "https://blog.cloudflare.com/_emdash/api/media/file/01M9KRMBNJSAP4GW2JZRCQKMBY.png",
+    "company": "Cloudflare",
+    "sector": "cyber",
+    "fields": {
+      "faits": "Cloudflare annonce la disponibilité générale de Programmable Flow Protection dans Magic Transit.",
+      "objectifs": "Mieux protéger les applications qui utilisent leurs propres protocoles réseau.",
+      "technologie": "Des règles adaptées aux flux de l’application aident à distinguer le trafic légitime des surcharges malveillantes.",
+      "valeur": "Les plateformes de jeu et leurs clients pourraient subir moins de coupures lors d’un afflux anormal.",
+      "si": "Tester les règles sur le trafic normal et prévoir un retour rapide au réglage précédent.",
+      "metiers": "Les équipes produit et réseau devront synchroniser les changements de protocole.",
+      "strategie": "Cloudflare étend son offre au-delà des applications Web classiques.",
+      "critique": "La personnalisation affine le filtrage mais une erreur peut aussi bloquer de vrais utilisateurs.",
+      "messages": "Mesurer les refus légitimes pendant les pics avant de généraliser."
+    }
+  },
+  {
+    "id": "be7dd943d58146611d41",
+    "url": "https://openai.com/business/customer-stories/mixi-codex",
+    "image_url": "https://images.ctfassets.net/kftzwdyauwt9/7MwRMqOYBAQlhPCLOS5lIQ/d5a1ee8a10dfb6b4d9b6431a4312fc11/MIXI-Codex-SEO.png?w=1600&h=900&fit=fill",
+    "company": "MIXI",
+    "sector": "dev",
+    "fields": {
+      "faits": "MIXI utilise Codex pour tester des jeux mobiles et créer des outils internes. Un salarié sans expérience du code a réalisé un prototype en environ une semaine.",
+      "objectifs": "Permettre aux équipes de tester directement leurs idées.",
+      "technologie": "L’assistant génère du code et peut guider des actions de test sur des appareils réels.",
+      "valeur": "Les équipes produit peuvent explorer davantage de parcours avant livraison aux joueurs.",
+      "si": "Isoler le parc de test et soumettre les prototypes à une revue de sécurité.",
+      "metiers": "Des salariés hors informatique pourraient créer des outils dont il faudra ensuite organiser la maintenance.",
+      "strategie": "Après ChatGPT Enterprise, MIXI étend les assistants au travail de production.",
+      "critique": "Un prototype rapide démontre une possibilité mais sa fiabilité à grande échelle reste à vérifier.",
+      "messages": "Désigner un responsable technique avant de diffuser un prototype.",
+      "entreprise": "Le groupe japonais MIXI édite des jeux mobiles et des services numériques et conçoit le robot Romi. Les essais présentés portent notamment sur des tests de jeu. Aucun chiffre d’affaires communiqué dans cette étude."
+    }
+  },
+  {
+    "id": "cf43bdf1328935a67eb6",
+    "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
+    "image_url": "https://images.ctfassets.net/kftzwdyauwt9/tOrPMx3iF4DzejSEW2A98/c3a4f860afa1ab3a2adb6ff846f5fd66/Ollive-AI-SEO.png?w=1600&h=900&fit=fill",
+    "company": "Ollive AI",
+    "sector": "ai",
+    "fields": {
+      "faits": "Ollive AI utilise Decisions API pour repérer les écarts de conduite des agents et Codex pour tester des corrections.",
+      "objectifs": "Rendre les erreurs observables dans une perspective d’assurance.",
+      "technologie": "Le système compare une session à des obligations explicites, par exemple la vérification d’identité avant communication de données.",
+      "valeur": "L’entreprise et ses partenaires disposent d’un dossier pour examiner une réclamation.",
+      "si": "Protéger les traces de session et versionner les règles correspondant à chaque contrat.",
+      "metiers": "Le traitement des litiges pourrait s’appuyer sur des preuves techniques plus précises.",
+      "strategie": "Ollive cherche à se placer entre exploitants d’agents et assureurs à mesure que les responsabilités se fragmentent.",
+      "critique": "Un écart détecté facilite l’audit mais le contrôle ne garantit ni indemnisation ni exhaustivité.",
+      "messages": "Distinguer preuve technique, responsabilité et garantie effectivement souscrite.",
+      "entreprise": "Ollive AI développe des outils de contrôle des risques liés aux agents, notamment pour la santé et le droit aux États-Unis. Sa taille et son chiffre d’affaires ne sont pas précisés."
+    }
+  },
+  {
+    "id": "db0dc8bb8f4891559202",
+    "url": "https://openai.com/index/meet-skydive",
+    "image_url": "https://images.ctfassets.net/kftzwdyauwt9/6y5aYY5EyCijGgcWMLBTyH/741474c664d176a852c575a1244b08ef/meet-skydive-open-graph.png?w=1600&h=900&fit=fill",
+    "company": "OpenAI",
+    "sector": "ai",
+    "fields": {
+      "faits": "OpenAI présente Skydive, qui permet à ChatGPT de voir et manipuler un Mac sous la direction de l’utilisateur.",
+      "objectifs": "Automatiser des tâches entre applications de bureau.",
+      "technologie": "Le modèle observe l’écran et exécute des actions guidées par des consignes vocales ou écrites.",
+      "valeur": "Les utilisateurs pourraient réduire les ressaisies entre outils dépourvus de connexion directe.",
+      "si": "Limiter les autorisations du poste et exiger une confirmation avant un envoi ou un paiement.",
+      "metiers": "Le support pourrait accompagner un utilisateur directement dans ses logiciels.",
+      "strategie": "Le bureau donne à OpenAI accès à des tâches encore absentes des interfaces programmables.",
+      "critique": "La couverture applicative est large mais une erreur de clic ou une fenêtre confidentielle peut avoir un coût.",
+      "messages": "Tester sur un poste isolé avec des données fictives."
+    }
+  }
+]

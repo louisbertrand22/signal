@@ -1,0 +1,86 @@
+import json
+import unittest
+from datetime import datetime, timezone, timedelta
+from unittest.mock import patch, Mock
+
+import briefing
+import collect
+import watch
+
+
+class EditorialTest(unittest.TestCase):
+    def setUp(self):
+        self.now = datetime(2026, 12, 17, 15, tzinfo=timezone.utc)
+        self.apple = dict(publisher="Apple", topic="tech", url="https://www.apple.com/newsroom/x",
+                          id="abc", headline="Micron and Apple expand partnership with American-made memory",
+                          excerpt="Apple and Micron announced agreements to supply new memory.",
+                          date="2026-12-17", published_at=self.now.isoformat())
+
+    def test_existing_dossiers(self):
+        local = json.loads(collect.OUTPUT.read_text().removeprefix(collect.PREFIX).strip().removesuffix(";"))
+        for row in local + briefing.archives():
+            if row.get("brief", {}).get("origin") != "archive":
+                continue
+            self.assertTrue(all(row["brief"][key] for key in briefing.FIELDS))
+            self.assertEqual(row["brief"]["references"]["faits"], row["url"])
+            self.assertEqual(briefing.photo(row["url"], row["image_url"]), row["image_url"])
+
+    def test_article_image_only(self):
+        url = self.apple["url"]
+        valid = "/newsroom/images/2026/partnership.jpg"
+        self.assertEqual(briefing.photo(url, valid), "https://www.apple.com" + valid)
+        for src in ("", "http://www.apple.com" + valid, "https://other.example/file.jpg",
+                    "/newsroom/images/default/apple-logo-og.jpg", "/newsroom/images/og-image.png"):
+            self.assertIsNone(briefing.photo(url, src))
+
+    def test_unknown_numbers_and_rejected_prose(self):
+        output = {key: "Les détails pour le service " + key for key in briefing.FIELDS}
+        output["valeur"] = "La réduction atteint 37 % pour les clients."
+        for valid in (True, False):
+            ask = Mock(side_effect=[output, {"faits_fideles": valid, "analyse_utile": True}])
+            with patch("briefing.read_page", return_value=(None, "")):
+                card = collect.source_card(self.apple)
+                briefing.enrich(self.apple, card, ask)
+            self.assertIsNone(card["brief"]["valeur"])
+            self.assertEqual(bool(card["brief"]["critique"]), valid)
+            self.assertTrue(card["brief"]["references"]["entreprise"].startswith("https://"))
+            self.assertFalse(card["ai_checked"])
+
+    def test_date_domain_and_tracking(self):
+        data = b"""<rss version="2.0"><channel><item><title>News about a chip</title>
+          <link>https://techcrunch.com/chips/?utm_source=a&amp;id=5</link>
+          <pubDate>Thu, 17 Dec 2026 10:00:00 GMT</pubDate></item>
+          <item><title>Misleading article</title><link>https://faketechcrunch.com/news/</link>
+          <pubDate>Thu, 17 Dec 2026 10:00:00 GMT</pubDate></item>
+          <item><title>Future announcement</title><link>https://techcrunch.com/new/</link>
+          <pubDate>Fri, 18 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>"""
+        items, _ = watch.parse("TechCrunch", data, "https://techcrunch.com/feed/", self.now)
+        self.assertEqual([a["url"] for a in items], ["https://techcrunch.com/chips/?id=5"])
+        updated = b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><updated>2026-12-17T10:00:00Z</updated></entry></feed>'
+        self.assertEqual(list(watch.rss_rows(updated, "TechCrunch")), [])
+
+    def test_priority_and_discovery(self):
+        for other in (dict(self.apple, published_at=(self.now - timedelta(hours=25)).isoformat()),
+                      dict(self.apple, headline="Apple Cyber Monday deals"),
+                      dict(self.apple, publisher="Hacker News")):
+            self.assertEqual(watch.priority(other, self.now), -1)
+        self.assertGreater(watch.priority(self.apple, self.now), 0)
+
+    def test_multilingual_syndication_does_not_confirm_a_claim(self):
+        other = dict(self.apple, publisher="Next", headline="Apple achète de la mémoire américaine à Micron",
+                     url="https://next.ink/123", excerpt="Accord de partenariat entre Apple et Micron.")
+        unrelated = dict(other, headline="Apple présente un nouveau téléphone", url="https://next.ink/456")
+        refs, checks = collect.find_coverage(self.apple, [other, other, unrelated], set(),
+                                             Mock(return_value={"meme_evenement": False, "reprise": True}))
+        self.assertEqual([ref["url"] for ref in refs], [other["url"]])
+        self.assertEqual(checks, [])
+        self.assertFalse(collect.same_event(dict(self.apple, headline="Apple and Micron supply X1.1"),
+                                            dict(other, headline="Apple and Micron supply X2.1")))
+
+    def test_only_distinct_media_and_concordant_reports(self):
+        a = dict(self.apple, publisher="WIRED")
+        b = dict(self.apple, publisher="Ars Technica", url="https://arstechnica.com/test")
+        for publisher, reprise, matched in (("Ars Technica", False, False), ("Next", True, False), ("Next", False, True)):
+            model = Mock(return_value={"meme_evenement": True, "accord": True, "reprise": reprise})
+            _, checks = collect.find_coverage(a, [dict(b, publisher=publisher)], set(), model)
+            self.assertEqual(bool(checks), matched)

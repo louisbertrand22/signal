@@ -104,7 +104,7 @@ dialog::backdrop { background: #07180f69; backdrop-filter: blur(3px); }
 .detail-bar { position: sticky; top: 0; z-index: 1; justify-content: space-between; min-height: calc(60px + env(safe-area-inset-top)); padding-inline: 8px; padding-block: calc(6px + env(safe-area-inset-top)) 6px; border-bottom: 1px solid var(--line); }
 .detail-bar strong { position: absolute; left: 50%; transform: translateX(-50%); font-size: 1.15rem; }
 #detail-actions { display: flex; }
-.cover { aspect-ratio: 3/1; height: auto; }
+.cover { height: auto; max-height: 34dvh; object-fit: contain; }
 #analysis { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
 #analysis .publisher { padding: 13px var(--gutter); }
 #analysis .publisher strong, #analysis .meta { display: inline; }
@@ -178,3 +178,43 @@ dialog::backdrop { background: #07180f69; backdrop-filter: blur(3px); }
   .primary:enabled:hover, a.primary:hover { filter: brightness(1.2); }
   .dots button:hover::before { background: var(--forest); }
 }
+
+/* The disclosure lives beside the headline even when an article has no photo. */
+.coverage, .brief-head, .sources a, .brief summary, .sources summary, .brief a {
+  display: flex; align-items: center; gap: .55rem;
+}
+.coverage, .brief-head, .sources a { justify-content: space-between; }
+.coverage { flex-wrap: wrap; margin: 3px 0 9px; color: var(--forest); }
+.kind, #watch summary { font-size: .82rem; font-weight: 650; }
+.coverage:has(.sources[open]) .kind { display: none; }
+.sources[open] { width: 100%; padding: 12px; background: var(--soft); border-radius: 14px; }
+.sources summary, .brief summary, #watch summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+.sources summary {
+  background: #eaf7d6; color: var(--forest); font-size: .83rem; font-weight: 700;
+  padding: 7px 12px; width: fit-content; border-radius: 30px;
+}
+.sources[open] summary { background: var(--forest); color: white; }
+.sources .icon, .brief a .icon { width: 17px; height: 17px; }
+.sources a, #watch a { padding-block: 10px; font-size: .95rem; font-weight: 650; }
+.sources small, #watch small { display: block; font-size: .81rem; font-weight: 450; color: var(--muted); }
+.sources p, .verification, #watch p { color: var(--muted); font-size: .84rem; line-height: 1.45; }
+.verification { margin-bottom: 12px; }
+.brief-head { margin: 24px 0 6px; color: var(--forest); }
+.brief-head strong { letter-spacing: -.025em; }
+.brief-head button { font-size: .9rem; font-weight: 600; min-height: 42px; text-decoration: underline; text-underline-offset: 4px; }
+.brief details, .sources a + a, #watch a { border-top: 1px solid var(--line); }
+.brief summary { padding: 15px 0; font-size: 1.04rem; letter-spacing: -.02em; line-height: 1.24; font-weight: 680; }
+.brief summary span { color: var(--forest); font-size: .8rem; min-width: 29px; text-align: center; padding: 6px 0; background: var(--soft); border-radius: 8px; }
+.brief [open] summary span { background: var(--lime); }
+.brief summary::after, #watch summary::after { content: '+'; margin-left: auto; font-size: 1.22rem; font-weight: 450; }
+.brief [open] summary::after, #watch[open] summary::after { content: '−'; }
+.brief p { padding-bottom: 16px; line-height: 1.55; }
+.brief p.unavailable { color: var(--muted); font-style: italic; }
+.brief a { width: fit-content; font-weight: 600; font-size: .85rem; color: var(--forest); padding-bottom: 14px; }
+.brief details:last-child { background: #edf8da; border: 0; padding: 0 14px; border-radius: 14px; }
+#watch { padding: 0 var(--gutter); color: var(--forest); }
+#watch summary { padding: 5px 0; display: flex; align-items: center; }
+#watch > div { max-height: 52dvh; overflow-y: auto; overscroll-behavior: contain; padding: 10px 0; }
+#watch a { display: block; }
+#watch p { margin: 6px 0 12px; }

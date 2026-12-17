@@ -1,0 +1,154 @@
+{
+  "companies": {
+    "AWS": [
+      "AWS, filiale cloud d’Amazon, loue du calcul, du stockage et des services administrés aux entreprises. Le segment a réalisé 128,7 milliards de dollars de ventes en 2025, en hausse de 20 %.",
+      "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/"
+    ],
+    "Cloudflare": [
+      "Cloudflare exploite un réseau distribué pour accélérer et protéger les sites et les applications. Son chiffre d’affaires 2025 atteint 2,17 milliards de dollars, en hausse de 30 %.",
+      "https://www.cloudflare.com/press/press-releases/2026/cloudflare-announces-fourth-quarter-and-fiscal-year-2025-financial-results/"
+    ],
+    "OpenAI": [
+      "OpenAI développe les modèles GPT, ChatGPT et des outils pour développeurs. Son rapport de 2025 recense plus d’un million d’entreprises clientes, tous produits confondus.",
+      "https://openai.com/business/guides-and-resources/the-state-of-enterprise-ai-2025-report/"
+    ],
+    "Google": [
+      "Google associe recherche, logiciels et cloud aux travaux de Google DeepMind. Sa maison mère Alphabet a réalisé 403 milliards de dollars de chiffre d’affaires en 2025. Ce total englobe les autres activités du groupe.",
+      "https://abc.xyz/investor/events/event-details/2026/2025-Q4-Earnings-Call-2026-Dr_C033hS6/default.aspx"
+    ],
+    "NVIDIA": [
+      "NVIDIA fournit des processeurs et des logiciels de calcul accéléré aux centres de données et aux développeurs. Son chiffre d’affaires atteint 215,9 milliards de dollars sur l’exercice 2026.",
+      "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/"
+    ],
+    "Microsoft Security": [
+      "Microsoft vend des services cloud, des logiciels et des outils de cybersécurité intégrés à Azure et Microsoft 365. Le groupe a réalisé 281,7 milliards de dollars de chiffre d’affaires sur l’exercice 2025.",
+      "https://www.microsoft.com/investor/reports/ar25/"
+    ],
+    "Anthropic": [
+      "Anthropic commercialise la famille Claude via son interface et ses API. En septembre 2025, l’entreprise indiquait servir plus de 300 000 clients professionnels.",
+      "https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation"
+    ],
+    "Siemens": [
+      "Siemens commercialise des logiciels industriels et des solutions d’automatisation. Mendix est sa plateforme de développement visuel. Le groupe a réalisé 78,9 milliards d’euros de chiffre d’affaires sur l’exercice 2025.",
+      "https://press.siemens.com/global/en/pressrelease/siemens-healthineers-become-healthineers"
+    ],
+    "IBM": [
+      "IBM combine conseil, infrastructures et logiciels pour les grands comptes. En 2025, le groupe a réalisé 67,5 milliards de dollars de chiffre d’affaires. AWS intervient ici comme partenaire cloud.",
+      "https://newsroom.ibm.com/2026-01-28-IBM-RELEASES-FOURTH-QUARTER-RESULTS"
+    ],
+    "Zscaler": [
+      "Zscaler sécurise les accès aux applications et aux données depuis le cloud. Son chiffre d’affaires a atteint 2,67 milliards de dollars sur l’exercice 2025, en hausse de 23 %.",
+      "https://ir.zscaler.com/news-releases/news-release-details/zscaler-reports-fourth-quarter-and-fiscal-2025-financial-results"
+    ],
+    "Deutsche Telekom": [
+      "Deutsche Telekom est un opérateur intégré de téléphonie fixe, mobile et d’accès à Internet. Son rapport 2025 fait état de plus de 273 millions de clients mobiles. OpenAI fournit les modèles.",
+      "https://corporate-media.telekom.com/adobe/assets/urn%3Aaaid%3Aaem%3A61d5ecdd-8be5-4026-aef7-780027d2d83f/original/as/DT%2025%20Annual%20Report.data.pdf#page=40"
+    ],
+    "Brex": [
+      "Brex propose aux entreprises des cartes de paiement et une plateforme de gestion des dépenses. Dans son bilan 2024, la société revendiquait plus de 30 000 entreprises clientes.",
+      "https://www.brex.com/2024"
+    ],
+    "Meesho": [
+      "Meesho relie vendeurs, clients et transporteurs sur sa place de marché indienne. Le nombre d’utilisateurs ayant réalisé une transaction est passé de 136,4 millions en 2023 à 198,77 millions sur l’exercice 2025.",
+      "https://investor.meesho.com/investor-web/_next/docs/ipo/meesho_limited_RHP.pdf#page=341"
+    ],
+    "CodeRabbit": [
+      "CodeRabbit vend un outil de revue de code assistée par IA. En 2025, la société indiquait avoir examiné 13 millions de demandes de modification et équipé 2 millions de dépôts.",
+      "https://www.coderabbit.ai/blog/coderabbit-series-b-60-million-quality-gates-for-code-reviews"
+    ],
+    "LG": [
+      "LG Electronics commercialise notamment des écrans et téléviseurs. Le groupe a annoncé à titre préliminaire 89 200 milliards de wons de ventes en 2025, toutes activités confondues.",
+      "https://www.lg.com/global/newsroom/news/corporate/lg-electronics-releases-preliminary-earnings-for-fourth-quarter-and-full-year-2025/"
+    ],
+    "GRAIL": [
+      "GRAIL développe des outils de détection de cancers. En 2025, son test Galleri a généré 136,8 millions de dollars de recettes selon la société.",
+      "https://investors.grail.com/news-releases/news-release-details/grail-reports-fourth-quarter-and-full-year-2025-financial"
+    ],
+    "Airbnb": [
+      "Airbnb met en relation hôtes et voyageurs. La plateforme, partie au litige, a réalisé 12,2 milliards de dollars de chiffre d’affaires en 2025. ChatGPT est l’outil employé par le plaignant.",
+      "https://www.sec.gov/Archives/edgar/data/1559720/000155972026000004/abnb-20251231.htm"
+    ],
+    "TSMC": [
+      "TSMC est un fondeur qui fabrique les puces conçues par ses clients. Son chiffre d’affaires est passé de 90,08 milliards de dollars en 2024 à 122,42 milliards en 2025.",
+      "https://investor.tsmc.com/static/annualReports/2025/english/index.html"
+    ],
+    "Apple": [
+      "Apple conçoit et commercialise des appareils et des services numériques. Son chiffre d’affaires a atteint 114,5 milliards de dollars au trimestre clos en septembre 2026, en progression de 12 % sur un an.",
+      "https://images.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/"
+    ]
+  },
+  "sectors": {
+    "cloud": [
+      "Synergy estime le marché mondial des infrastructures cloud à 419 milliards de dollars en 2025. Au dernier trimestre, AWS, Microsoft et Google en représentaient respectivement 28 %, 21 % et 14 %. Les intégrateurs configurent les services pour les DSI, qui arbitrent entre exploitation interne et services administrés.",
+      "https://www.srgresearch.com/articles/genai-helps-drive-quarterly-cloud-revenues-to-119-billion-as-growth-rate-jumped-yet-again-in-q4",
+      "Dans l’UE, la part des entreprises achetant des services cloud a progressé de 7,4 points entre 2023 et 2025 pour atteindre 52,7 %. Les décisions d’achat portent aussi sur la gestion du parc déjà installé.",
+      "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20260203-1"
+    ],
+    "ai": [
+      "En 2026, 32,5 % des entreprises de l’UE d’au moins dix salariés utilisent l’IA selon Eurostat. OpenAI, Google et Anthropic fournissent des modèles aux éditeurs. Les intégrateurs les relient aux données des clients et vendent des applications spécialisées.",
+      "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
+      "Dans l’UE, la part des entreprises utilisatrices est passée de 13,5 % en 2024 à 20 % en 2025, puis à 32,5 % en 2026. Ces déclarations d’usage ne mesurent pas la rentabilité.",
+      "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2"
+    ],
+    "dev": [
+      "Dans l’enquête Stack Overflow 2025, 84 % des répondants utilisent ou envisagent d’utiliser l’IA pour développer. GitHub Copilot, Codex et Claude Code se disputent l’environnement de travail. Les équipes clientes restent tributaires des dépôts, des outils de test et des responsables de validation.",
+      "https://survey.stackoverflow.co/2025/",
+      "Cette proportion était de 76 % en 2024. Malgré la progression des usages envisagés, l’opinion favorable des répondants a reculé depuis 2023. La qualité des changements livrés devient un critère d’achat.",
+      "https://survey.stackoverflow.co/2025/"
+    ],
+    "cyber": [
+      "Dans le rapport Verizon DBIR 2025, un tiers intervient dans 30 % des violations de données étudiées. Microsoft, CrowdStrike et les spécialistes de la sécurité cloud se disputent les budgets de protection. Les prestataires de sécurité relient leurs outils aux identités et aux applications des clients.",
+      "https://www.verizon.com/business/resources/Tb76/reports/2025-dbir-data-breach-investigations-report.pdf#page=15",
+      "Dans l’édition 2024, Verizon élargissait la définition des incidents impliquant des tiers, qui représentaient 15 % des violations étudiées. Leur part a doublé dans l’édition 2025.",
+      "https://www.verizon.com/business/resources/T789/reports/2024-dbir-data-breach-investigations-report.pdf#page=8"
+    ],
+    "web": [
+      "Le trafic Internet observé par Cloudflare a progressé de 19 % en 2025. Cloudflare, Akamai et Fastly se positionnent entre les hébergeurs et les internautes. Leurs clients éditeurs paient pour acheminer les requêtes légitimes et filtrer les autres.",
+      "https://blog.cloudflare.com/radar-2025-year-in-review/",
+      "Cloudflare observe une hausse du trafic mondial de 17,2 % en 2024 puis de 19 % en 2025. En 2026, la distinction entre robots et visiteurs devient essentielle pour comprendre cette croissance.",
+      "https://blog.cloudflare.com/radar-2024-year-in-review/"
+    ],
+    "chips": [
+      "Les ventes mondiales de semi-conducteurs ont atteint 795,6 milliards de dollars en 2025 selon WSTS. Les concepteurs tels que NVIDIA et AMD s’appuient sur des fondeurs et des fabricants de mémoire. Les assembleurs livrent ensuite les équipements aux opérateurs cloud et aux entreprises.",
+      "https://www.wsts.org/76/103/Global-Semiconductor-Market-grows-26-in-2025-to-796B",
+      "Les ventes de semi-conducteurs sont passées de 526,9 milliards de dollars en 2023 à 795,6 milliards en 2025. Les prix et la disponibilité des composants pèsent sur les cycles de renouvellement des équipements.",
+      "https://www.wsts.org/esraCMS/extension/media/f/WST/7495/WSTS-Q4-Release-2025_-_06-Mar-2026.pdf#page=2"
+    ],
+    "music": [
+      "L’IFPI chiffre les revenus mondiaux de la musique enregistrée à 31,7 milliards de dollars en 2025. Google, Suno et Udio proposent des outils de génération aux créateurs. Studios, labels et ayants droit interviennent avant la diffusion sur les plateformes.",
+      "https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/",
+      "La croissance des revenus mondiaux de la musique enregistrée a atteint 10,2 % en 2023 et 6,4 % en 2025. La négociation des licences pour les modèles d’IA ajoute un enjeu de rémunération des catalogues.",
+      "https://www.ifpi.org/ifpi-global-music-report-global-recorded-music-revenues-grew-10-2-in-2023/"
+    ],
+    "mobile": [
+      "La GSMA comptait 5,8 milliards d’abonnés mobiles uniques dans le monde en 2024. Les opérateurs comme Orange et Deutsche Telekom font face aux applications d’appel et aux traducteurs intégrés aux téléphones. Les fournisseurs de modèles peuvent équiper ces différents canaux.",
+      "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-economy/wp-content/uploads/2025/04/030325-The-Mobile-Economy-2025.pdf#page=7",
+      "En 2023, la GSMA recensait 5,6 milliards d’abonnés uniques. Sur un parc déjà très étendu, intégrer la traduction à l’appel offre une voie de différenciation sans imposer l’installation d’une application.",
+      "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-economy/wp-content/uploads/2024/02/260224-The-Mobile-Economy-2024.pdf#page=8"
+    ],
+    "health": [
+      "GRAIL indique avoir vendu plus de 185 000 tests Galleri en 2025. Ce chiffre porte sur le produit. Laboratoires et établissements doivent situer ce test parmi les autres options de dépistage et négocier sa prise en charge avec les payeurs.",
+      "https://investors.grail.com/news-releases/news-release-details/grail-reports-fourth-quarter-and-full-year-2025-financial",
+      "GRAIL avait annoncé plus de 137 000 tests vendus en 2024. En 2025, les recettes américaines du produit ont progressé de 26 %. La diffusion commerciale précède ici la décision rapportée en 2026.",
+      "https://investors.grail.com/news-releases/news-release-details/grail-reports-fourth-quarter-and-full-year-2024-financial"
+    ],
+    "space": [
+      "La Space Foundation évalue l’économie spatiale mondiale à 613 milliards de dollars en 2024, toutes activités confondues. Les opérateurs de missions achètent des lancements et proposent leurs capacités aux agences et laboratoires. Les projets civils et militaires se disputent les financements.",
+      "https://www.spacefoundation.org/2025/07/22/the-space-report-2025-q2/",
+      "L’économie spatiale mondiale représentait environ 570 milliards de dollars en 2023. Sa croissance en 2024 ne préjuge pas du volume de commandes civiles accessible à une nouvelle société en 2026.",
+      "https://www.spacefoundation.org/2025/07/22/the-space-report-2025-q2/"
+    ],
+    "bets": [
+      "Aux États-Unis, l’American Gaming Association chiffre les mises sportives à 166,94 milliards de dollars en 2025. Les plateformes de prédiction concurrencent les opérateurs de paris et dépendent des prestataires de paiement et de contrôle d’identité.",
+      "https://www.americangaming.org/commercial-gaming-revenue-hits-78-7-billion-in-2025-driving-record-18-1-billion-in-gaming-taxes-nationwide/",
+      "Les recettes des paris sportifs ont progressé de 22,8 % de 2024 à 2025 pour atteindre 16,96 milliards de dollars. Le contentieux de 2026 concerne la supervision des nouvelles offres.",
+      "https://www.americangaming.org/commercial-gaming-revenue-hits-78-7-billion-in-2025-driving-record-18-1-billion-in-gaming-taxes-nationwide/"
+    ],
+    "agri": [
+      "Le Texas comptait plus de 4 millions de vaches allaitantes début 2026 selon l’USDA. Les élevages approvisionnent transformateurs et distributeurs, qui peuvent chercher d’autres bassins de production en cas de perturbation.",
+      "https://www.nass.usda.gov/Quick_Stats/Ag_Overview/stateOverview.php?state=TEXAS",
+      "La source rapporte un triplement des cas depuis le début de novembre. Elle ne donne pas de série homogène sur trois ans permettant d’en déduire une tendance de long terme.",
+      "https://arstechnica.com/health/2026/12/texas-lawmakers-beg-trump-for-operation-warp-speed-approach-to-screwworm-surge/"
+    ]
+  }
+}

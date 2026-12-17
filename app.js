@@ -69,17 +69,96 @@ function timestamp(a, expanded = false) {
   return `<time datetime="${escapeText(hasTime ? a.published_at : a.date)}" title="${label}">${day}${time}</time>${context}`;
 }
 
-function artwork(a) {
-  const title = simplify(a.title);
-  if (/musiqu|musical|lyria|bande.son/.test(title)) return 'music';
-  if (/appels?|audio|vocal|voix|traduction|telekom/.test(title)) return 'audio';
-  if (/scien|quantique|biolog|climat|medic/.test(title)) return 'science';
-  if (/securite|cyber|ransomware|faille|vulnerabilite/.test(title)) return 'cyber';
-  if (/puces?|processeur|\bgpu\b|ordinateur/.test(title)) return 'tech';
-  return a.topic;
+const sections = [
+  ['faits', 'Les faits'], ['entreprise', 'L’entreprise concernée'], ['secteur', 'La vision 360° du secteur'],
+  ['objectifs', 'Les objectifs de l’annonce'], ['technologie', 'La technologie'], ['valeur', 'La valeur ajoutée'],
+  ['si', 'Les impacts sur les SI'], ['metiers', 'Les impacts métiers et les potentielles disruptions'],
+  ['historique', 'La mise en perspective historique'], ['strategie', 'L’analyse stratégique'],
+  ['critique', 'L’analyse critique'], ['messages', 'Les messages clés à retenir'],
+];
+
+function safeLink(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password ? url : null;
+  } catch { return null; }
 }
 
+const imageHosts = new Set([
+  'assets.bwbx.io', 'assets.claude.com', 'assets.new.siemens.com', 'aws.amazon.com',
+  'blog.cloudflare.com', 'blogs.nvidia.com', 'cdn.arstechnica.net', 'cdn.vox-cdn.com',
+  'd1.awsstatic.com', 'huggingface.co', 'image.cnbcfm.com', 'images.ctfassets.net',
+  'images.frandroid.com', 'images.ft.com', 'img.lemde.fr', 'media.wired.com',
+  'mistral.ai', 'next.ink', 'platform.theverge.com', 'pr.tsmc.com',
+  'storage.googleapis.com', 'techcrunch.com', 'tii.imgix.net', 'wp.technologyreview.com',
+  'www.apple.com', 'www.microsoft.com', 'www.numerama.com',
+]);
+const failedImages = new Set();
+function artwork(a) {
+  const url = safeLink(a.image_url);
+  if (!url || url.port || !imageHosts.has(url.hostname) || failedImages.has(url.href)) return '';
+  return escapeText(url.href);
+}
+
+document.addEventListener('error', event => {
+  const img = event.target;
+  if (img instanceof HTMLImageElement && img.matches('.slide img, .cover')) {
+    failedImages.add(img.src);
+    (img.closest('.carousel') || img).remove();
+  }
+}, true);
+
+function coverage(a, expanded = false) {
+  const refs = a.coverage?.sources?.filter(row => safeLink(row.url)) || [];
+  const first = refs[0];
+  const note = a.coverage?.checks?.length
+    ? 'Les extraits de médias distincts concordent selon le contrôle IA. Leur indépendance reste à vérifier.'
+    : refs.length > 1 ? 'Plusieurs publications peuvent reprendre la même annonce. Confirmation indépendante non établie.'
+      : 'Source unique · Confirmation indépendante non établie.';
+  const group = first?.group || (a.publisher === 'Ars Technica' ? 'media' : 'primary');
+  const label = first?.nature || a.brief?.nature || (group === 'primary' ? 'Publication de l’organisation' : 'Information rapportée');
+  const conflict = group === 'primary' && label !== 'Opinion' ? ' L’organisation présente ses propres travaux ou ceux de ses clients.' : '';
+  return `<div class="coverage">
+    <span class="kind">${escapeText(label)}</span>
+    ${refs.length > 1 ? `<details class="sources">
+      <summary>${icon('link')} ${refs.length} sources</summary>
+      ${refs.map(row => `<a target="_blank" rel="noopener noreferrer" href="${escapeText(row.url)}">
+        <span>${escapeText(row.publisher)}<small>${timestamp(row)} · ${escapeText(row.nature)}</small></span>${icon('external')}</a>`).join('')}
+      ${expanded ? '' : `<p>${note}</p>`}
+    </details>` : ''}
+  </div>${expanded ? `<p class="verification">${note}${conflict}</p>` : ''}`;
+}
+
+function dossier(a) {
+  const brief = a.brief || {};
+  const fallback = { faits: a.summary || a.title, valeur: a.meaning, si: a.DSI, metiers: a.board, messages: a.CEO };
+  return `<div class="brief-head"><strong>Décryptage en 12 points</strong><button data-expand>Tout ouvrir</button></div>
+    <div class="brief">${sections.map(([key, label], index) => {
+      const text = brief[key] || fallback[key];
+      const ref = safeLink(brief.references?.[key] || (key === 'faits' ? a.url : null));
+      return `<details ${index === 0 || index === 11 ? 'open' : ''}>
+        <summary><span>${String(index + 1).padStart(2, '0')}</span>${label}</summary>
+        <p ${text ? '' : 'class="unavailable"'}>${escapeText(text || 'Les sources disponibles ne permettent pas de conclure sur ce point.')}</p>
+        ${ref ? `<a href="${escapeText(ref.href)}" target="_blank" rel="noopener noreferrer">${escapeText(ref.hostname.replace(/^www\./, ''))} ${icon('external')}</a>` : ''}
+      </details>`;
+    }).join('')}</div>`;
+}
+
+detail.addEventListener('click', event => {
+  const button = event.target.closest('[data-expand]');
+  if (!button) return;
+  const rows = [...detail.querySelectorAll('.brief details')];
+  const expand = rows.some(row => !row.open);
+  rows.forEach(row => row.open = expand);
+});
+detail.addEventListener('toggle', event => {
+  if (!event.target.matches('.brief details')) return;
+  detail.querySelector('[data-expand]').textContent = detail.querySelector('.brief details:not([open])') ? 'Tout ouvrir' : 'Tout fermer';
+}, true);
+
+
 function disclosure(a) {
+  if (a.brief?.origin === 'archive') return 'Analyse des archives assistée par IA';
   if (!a.generated) return 'Rédaction Signal';
   if (a.reviewed) return 'Synthèse IA relue';
   if (a.ai_checked) return 'Synthèse IA · Contrôle automatique par IA';
@@ -106,69 +185,68 @@ function actionButton(id, action) {
 const shareButton = (id, symbol) => `<button class="icon-button" data-share="${id}" aria-label="Partager">${icon(symbol)}</button>`;
 
 function card(a, first) {
+  const image = artwork(a);
   const slides = [
-    ['Illustration', ''],
-    a.meaning ? ['Ce que ça change', a.meaning] : ['Stratégie et clients', a.CEO],
-    a.board ? ['Finance et opérations', a.board] : ['IT et risques', a.DSI],
-  ];
+    ['Visuel de la source', ''],
+    ['À retenir', a.brief?.messages || a.meaning || a.CEO],
+    ['Impacts sur les SI', a.brief?.si || a.DSI],
+  ].filter(([, value], i) => !i || value);
+  const summary = a.brief?.faits || a.summary;
   return `<article class="card" data-id="${a.id}" aria-labelledby="title-${a.id}">
     <div class="byline">
       ${publisher(a)}
       <button class="icon-button" data-options="${a.id}" aria-label="Plus d’options" aria-haspopup="dialog">${icon('more')}</button>
     </div>
-    ${a.sourceOnly ? '' : `<div class="carousel" role="group" aria-label="Aperçu de l’article" aria-roledescription="carrousel">
+    ${!image ? '' : `<div class="carousel" role="group" aria-label="Aperçu de l’article" aria-roledescription="carrousel">
       <div class="slides">
         ${slides.map(([label, text], i) => `<button class="slide" data-open="${a.id}" aria-label="${label}. ${escapeText(text || a.title)}. Ouvrir le décryptage" tabindex="${i ? -1 : 0}">
           ${i ? `<span class="note"><strong>${label}</strong><span>${escapeText(text)}</span></span>`
-            : `<img src="images/${artwork(a)}.webp" alt="" ${first ? 'fetchpriority="high"' : 'loading="lazy"'}>`}
+            : `<img src="${image}" referrerpolicy="no-referrer" alt="" ${first ? 'fetchpriority="high"' : 'loading="lazy"'}>`}
         </button>`).join('')}
       </div>
-      <span class="ordinal" aria-hidden="true">1/3</span>
+      ${slides.length > 1 ? `<span class="ordinal" aria-hidden="true">1/${slides.length}</span>
       <div class="dots">${slides.map(([label], i) =>
-        `<button data-slide="${i}" aria-label="${i + 1} sur 3, ${label}" aria-current="${i === 0}"></button>`).join('')}</div>
+        `<button data-slide="${i}" aria-label="${i + 1} sur ${slides.length}, ${label}" aria-current="${i === 0}"></button>`).join('')}</div>` : ''}
     </div>`}
     <div class="content">
+      ${coverage(a)}
       <h2 class="headline" id="title-${a.id}"><button data-open="${a.id}">${escapeText(a.title)}</button></h2>
-      ${a.sourceOnly ? `<a class="more" href="${escapeText(a.url)}" target="_blank" rel="noopener noreferrer"><span>Lire la source</span>${icon('external')}</a>`
-        : `<p class="summary">${escapeText(a.summary)}</p>
-           <button class="more" data-open="${a.id}"><span>Voir les impacts</span>${icon('arrow')}</button>`}
+      ${summary && summary !== a.title ? `<p class="summary">${escapeText(summary)}</p>` : ''}
+      <button class="more" data-open="${a.id}"><span>Lire le décryptage</span>${icon('arrow')}</button>
+      ${a.sourceOnly && !a.brief?.messages ? `<a class="more" href="${escapeText(a.url)}" target="_blank" rel="noopener noreferrer"><span>Lire la source</span>${icon('external')}</a>` : ''}
       <div class="actions">${actionButton(a.id, 'liked')}${shareButton(a.id, 'share')}${actionButton(a.id, 'saved')}</div>
     </div>
   </article>`;
 }
 
 function analysis(a) {
-  if (a.sourceOnly) {
-    return `${publisher(a, true)}
-      <div class="content">
-        <h2 class="headline" id="detail-title">${escapeText(a.title)}</h2>
-        <a class="primary" target="_blank" href="${escapeText(a.url)}" rel="noopener noreferrer">Lire la source ${icon('external')}</a>
-      </div>`;
-  }
+  const img = artwork(a);
   const impacts = [
     ['target', 'Stratégie et clients', a.CEO],
     ['finance', 'Finance et opérations', a.board],
     ['shield', 'IT et risques', a.DSI],
-  ];
-  return `<img class="cover" src="images/${artwork(a)}.webp" alt="">
+  ].filter(([, , text]) => text);
+  const info = { archive: 'Analyse des archives assistée par IA', ai: 'Décryptage IA · Contrôle automatique',
+    source: 'Analyse partielle · Données disponibles' }[a.brief?.origin] || disclosure(a);
+  return `${img ? `<img class="cover" src="${img}" referrerpolicy="no-referrer" alt="">` : ''}
     ${publisher(a, true)}
     <div class="content">
+      ${coverage(a, true)}
       <h2 class="headline" id="detail-title">${escapeText(a.title)}</h2>
-      ${a.meaning ? `<p class="summary">${escapeText(a.summary)}</p>` : ''}
-      <h3 class="section-title change">${a.meaning ? 'Ce que ça change' : 'L’annonce'}</h3>
-      <p>${escapeText(a.meaning || a.summary)}</p>
-      <h3 class="section-title">Pour le comité de direction</h3>
-      ${impacts.filter(([, , text]) => text).map(([symbol, title, text]) =>
+      ${dossier(a)}
+      ${impacts.length ? '<h3 class="section-title change">Pour le comité de direction</h3>' : ''}
+      ${impacts.map(([symbol, title, text]) =>
         `<div class="impact">${icon(symbol)}<div><strong>${title}</strong><p>${escapeText(text)}</p></div></div>`).join('')}
-      <p class="disclosure">Rubrique ${topics[a.topic]} · ${disclosure(a)}</p>
+      <p class="disclosure">Rubrique ${topics[a.topic]} · ${info}</p>
       <a class="primary" target="_blank" href="${escapeText(a.url)}" rel="noopener noreferrer">Lire la source ${icon('external')}</a>
     </div>`;
 }
 
+
 function updateSlides(track) {
-  const index = Math.max(0, Math.min(2, Math.round(track.scrollLeft / track.clientWidth)));
+  const index = Math.max(0, Math.min(track.children.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
   const container = track.parentElement;
-  container.querySelector('.ordinal').textContent = `${index + 1}/3`;
+  container.querySelector('.ordinal').textContent = `${index + 1}/${track.children.length}`;
   container.querySelectorAll('[data-slide]').forEach((dot, i) => {
     dot.setAttribute('aria-current', i === index);
     track.children[i].tabIndex = i === index ? 0 : -1;
@@ -241,9 +319,11 @@ function visibleArticles() {
   if (['saved', 'liked'].includes(state.page)) return articles.filter(a => state[state.page].has(a.id));
   const terms = state.page === 'explore' ? simplify(query.value.trim()).split(/\s+/).filter(Boolean) : [];
   return articles.filter(a => {
+    if (a.grouped_into && articleById(a.grouped_into)) return false;
     if (state.topic !== 'all' && a.topic !== state.topic && !(state.topic === 'ai' && a.topic === 'models')) return false;
     if (!terms.length) return true;
-    const fields = [a.title, a.summary, a.publisher, a.meaning, a.CEO, a.board, a.DSI, topics[a.topic]];
+    const fields = [a.title, a.summary, a.publisher, a.meaning, a.CEO, a.board, a.DSI, topics[a.topic],
+      ...sections.map(([key]) => a.brief?.[key]), ...(a.coverage?.sources || []).map(row => row.publisher)];
     const searchable = simplify(fields.join(' '));
     return terms.every(term => searchable.includes(term));
   });
@@ -325,7 +405,7 @@ function render() {
   viewKey = key;
   renderCards(list.slice(0, visibleLimit));
   loadMore.hidden = list.length <= visibleLimit;
-  $('#latest').innerHTML = articles.slice(0, 4).map(a =>
+  $('#latest').innerHTML = articles.filter(a => !a.grouped_into).slice(0, 4).map(a =>
     `<button data-open="${a.id}"><span class="meta">${escapeText(a.publisher)} · ${timestamp(a)}</span><strong>${escapeText(a.title)}</strong></button>`).join('');
   renderDetail();
 }

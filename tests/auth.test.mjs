@@ -21,9 +21,14 @@ test('Google activation, cancellation, guest import and private bookmarks', asyn
     id: 'live', title: 'Une actu de test', publisher: 'Signal', topic: 'tech',
     date: '2026-12-16', published_at: '2026-12-16T18:46:05Z', url: 'https://example.org/news',
     generated: true, reviewed: false, ai_checked: true, summary: 'Test',
+    image_url: 'https://cdn.arstechnica.net/broken.jpg',
+    brief: { faits: 'Les faits sont ici.', critique: '<script>danger</script>', origin: 'ai' },
+    coverage: { sources: ['Premier', 'Deuxième'].map((publisher, i) => ({
+      publisher, date: '2026-12-16', url: 'https://example.org/' + i,
+    })) },
   };
   const sourceCard = {
-    ...article, id: 'source', source_title: 'Original source headline',
+    ...article, id: 'source', brief: null, coverage: null, image_url: null, source_title: 'Original source headline',
     title: 'Titre IA à masquer', summary: 'Résumé IA à masquer', ai_checked: false,
   };
   const saved = new Set();
@@ -57,7 +62,12 @@ test('Google activation, cancellation, guest import and private bookmarks', asyn
     }
     if (path === '/auth/v1/user') return route.fulfill({ json: user });
     if (path === '/auth/v1/logout') return route.fulfill({ status: 204 });
-    if (path === '/rest/v1/signal_feed') return route.fulfill({ json: [article, sourceCard] });
+    if (path === '/rest/v1/signal_feed') return route.fulfill({ json: [
+      article, sourceCard, { ...article, id: 'alternate', grouped_into: 'live' },
+    ] });
+    if (path === '/rest/v1/signal_watch') return route.fulfill({ json: [{
+      checked_at: '2026-12-16T18:46:05Z', report: { publisher: 'X', url: 'https://x.com', note: 'Inaccessible', total: 0 },
+    }] });
     if (path === '/rest/v1/likes') return route.fulfill({ json: [] });
     if (path === '/rest/v1/bookmarks') {
       if (req.method() === 'POST') {
@@ -86,6 +96,23 @@ test('Google activation, cancellation, guest import and private bookmarks', asyn
   assert.doesNotMatch(await page.locator('#analysis').innerText(), /IA à masquer|Pour le comité/);
   await page.locator('#back').click();
   await page.locator('#detail').waitFor({ state: 'hidden' });
+  assert.equal(await page.locator('.card').count(), 2);
+  await page.locator('#watch summary').click();
+  await page.locator('#watch').getByText('Inaccessible').waitFor();
+  await page.locator('#watch summary').click();
+  await card.locator('.carousel').waitFor({ state: 'detached' });
+  assert.equal(await source.locator('img').count(), 0);
+  await card.getByText('2 sources').click();
+  assert.equal(await card.locator('.sources a').count(), 2);
+  assert.equal(await card.locator('.sources a').last().getAttribute('href'), 'https://example.org/1');
+  await card.getByText('Lire le décryptage').click();
+  await page.locator('.brief').waitFor();
+  assert.equal(await page.locator('.brief details').count(), 12);
+  await page.getByText('Tout ouvrir').click();
+  assert.equal(await page.locator('.brief details[open]').count(), 12);
+  assert.equal(await page.locator('.brief script').count(), 0);
+  assert.equal(await page.locator('#detail').evaluate(e => e.scrollWidth <= e.clientWidth), true);
+  await page.locator('#back').click();
   await card.locator('[data-action=saved]').click();
   await page.locator('#profile').click();
   await page.locator('#google-login').click();

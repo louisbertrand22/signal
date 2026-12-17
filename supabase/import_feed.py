@@ -28,6 +28,9 @@ def build_sql(cards):
         source_column = ", source_title" if card.get("source_title") else ""
         if source_column:
             fields.append(card["source_title"])
+        if card.get("brief"):
+            source_column += ", brief, image_url"
+            fields.extend([json.dumps(card["brief"], ensure_ascii=False), card.get("image_url")])
         analysis = ", ".join(map(literal, fields))
         statements.append(f"""
 insert into public.sources (publisher) values ({publisher}) on conflict do nothing;

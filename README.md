@@ -12,11 +12,14 @@ Le workflow [Veille Signal](.github/workflows/veille.yml) s’exécute toutes le
 
 ## Collecte et contrôle
 
-- Sources configurées dans `collect.py` et dans la table `sources` — OpenAI, Anthropic, Google DeepMind, AWS, Microsoft Security, Cloudflare, NVIDIA et Ars Technica.
-- Le collecteur retient les publications des trois derniers jours, écarte les liens déjà présents et traite jusqu’à huit nouveautés par cycle. Il donne un premier tour à chaque éditeur avant d’utiliser les places restantes. Avant de rédiger une nouvelle fiche, le collecteur rapproche son titre et son extrait des fiches des sept derniers jours, y compris celles du même passage. Qwen compare les fiches les plus proches pour distinguer doublon et information nouvelle. En production, une URL reconnue comme doublon est rattachée à la fiche existante dans Supabase. Si le rapprochement reste incertain, la fiche reprend uniquement les informations de la source.
-- Qwen3 1.7B Q8 utilise le titre, le fournisseur et un extrait public de 1 600 caractères au maximum. Le code fournit l’URL et la date. Les illustrations locales dans `images/` sont générées avec ImageGen et choisies par sujet.
-- Un second passage du même modèle évalue la pertinence, la fidélité à l’extrait et l’utilité des impacts. Des contrôles de langue, de format et de chiffres complètent ce passage. Le modèle peut se tromper. Il ne recoupe pas les faits avec une autre source.
-- Les articles hors sujet sont écartés. Le fil affiche les synthèses qui passent les contrôles (`ai_checked`). En cas de doute ou d’échec de la synthèse, la fiche affiche le titre d’origine, l’éditeur, la date et le lien. Les anciennes fiches récupèrent leur titre quand leur URL réapparaît dans une source. Si le titre est indisponible, la fiche indique « Lire la source ».
+Les huit connecteurs initiaux de `collect.py`, le registre `sources.tsv` et les comptes de `watch.py` sont inscrits dans la table `sources`. Désactiver une ligne en base interrompt son suivi. « État de la veille » expose les dates les plus récentes et les échecs du dernier passage. Un flux accessible peut être ancien, partiel ou limité à des extraits. Google Scholar ne dispose ici d’aucun flux configuré. Le lecteur de publications publiques de X suspend les requêtes en cas de refus ou de limitation. Aucun accès payant ou authentifié à ces sources.
+
+- Les articles horodatés sont sélectionnés sur les dernières 24 heures. Les publications sans heure restent datées au jour et sont admises aujourd’hui et hier à Paris. Les signaux de découverte ne suffisent pas à dater un article. Les liens, dates et visuels viennent des publications.
+- Le classement utilise le type de source, le sujet et des indices d’impact, avec une pénalité pour les contenus spéculatifs et les publications en série. Les tendances de popularité ne donnent aucun bonus. Jusqu’à huit candidats par cycle sont examinés. Les rubriques marketing, promotions et mises à jour mineures sont filtrées par règles puis par le modèle.
+- Une URL déjà connue est exclue. Les titres et extraits sont rapprochés des fiches de la semaine et de la collecte courante. Les rapprochements sémantiques de Qwen et les concordances d’entités et d’événements servent à réunir plusieurs liens. Seules des couvertures concordantes de médias distincts sans reprise détectée sont signalées comme telles. Ce contrôle repose sur des extraits et peut manquer des reprises ou rapprocher deux annonces distinctes.
+- Qwen3 1.7B Q8 et llama.cpp tournent localement sur le processeur du runner. Deux contrôles distincts portent sur la carte courte et le décryptage. Si l’un échoue, son texte est écarté. Le titre d’origine est conservé si la carte courte échoue. Les analyses de contexte chiffrées dans `editorial/context.json` ont leurs propres liens datés. Les maintenir au fil des publications des organismes. Les rubriques insuffisamment documentées sont signalées. Les textes produits automatiquement peuvent contenir des erreurs.
+- La migration 5 ajoute le dossier, la photo, les liens groupés, le classement et le relevé des sources. Les 15 fiches locales de `feed.js` et les compléments de `editorial/archive.json` mettent à jour uniquement les analyses manquantes dont l’identifiant et l’URL concordent. Les anciennes fiches regroupées restent accessibles par lien et dans les favoris.
+- La photo provient des métadonnées de l’article sur des domaines autorisés. Le navigateur la demande directement à l’hébergeur sans transmettre de référent. En cas d’absence ou d’échec, la carte s’affiche sans visuel.
 
 ## Exécution locale
 
@@ -27,6 +30,7 @@ Avec Chrome installé, `npm test` vérifie la connexion Google simulée, l’imp
 Avec Python 3.12 sur Ubuntu x64 ou Windows x64 (installer `tzdata` sous Windows), lancer les commandes depuis la racine.
 
 ```sh
+python3 -m pip install -r requirements.txt
 python3 -m unittest discover -s tests
 python3 collect.py --preview
 python3 collect.py --limit 1

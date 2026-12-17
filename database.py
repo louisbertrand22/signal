@@ -4,6 +4,10 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 import psycopg
+from psycopg.types.json import Jsonb
+
+import briefing
+import watch
 
 MIGRATIONS = Path(__file__).parent / "supabase" / "migrations"
 
@@ -74,11 +78,13 @@ def insert_cards(conn, cards, model=None):
         conn.execute("""
             insert into public.ai_analysis
               (article_id, title, summary, impact_ceo, impact_dsi, generated, reviewed, model,
-               meaning, impact_board, ai_checked, source_title)
-            values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+               meaning, impact_board, ai_checked, source_title, brief, image_url, coverage, importance)
+            values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
         """, (card["id"], card["title"], card["summary"], card["CEO"], card["DSI"],
               card.get("generated", False), card.get("reviewed", False), model,
-              card.get("meaning"), card.get("board"), card.get("ai_checked", False), card.get("source_title")))
+              card.get("meaning"), card.get("board"), card.get("ai_checked", False), card.get("source_title"),
+              Jsonb(card["brief"]) if card.get("brief") else None, card.get("image_url"),
+              Jsonb(card["coverage"]) if card.get("coverage") else None, card.get("importance", 0)))
         total += 1
     return total
 
@@ -118,6 +124,27 @@ def prepare_collection(url, cards, feeds, preview, since):
                 on conflict do nothing returning version
             """).fetchone():
                 conn.execute((MIGRATIONS / "20261217000100_source_cards.sql").read_text(encoding="utf-8"))
+            if conn.execute("""
+                insert into public.signal_bootstrap (version) values (5)
+                on conflict do nothing returning version
+            """).fetchone():
+                conn.execute((MIGRATIONS / "20261217000200_briefs.sql").read_text(encoding="utf-8"))
+                # Backfill existing rows only. Keep editorial overrides, IDs and bookmarks.
+                with conn.cursor() as cursor:
+                    cursor.executemany("""
+                        update public.ai_analysis s
+                        set brief = %s, image_url = coalesce(s.image_url, %s)
+                        from public.articles a
+                        where a.id = s.article_id and a.id = %s and a.url = %s and s.brief is null
+                    """, [(Jsonb(row["brief"]), row.get("image_url"), row["id"], row["url"])
+                          for row in cards + briefing.archives() if row.get("brief")])
+                backfill_coverage(conn)
+            # Enrol newly configured feeds once. Never re-enable a disabled source.
+            with conn.cursor() as cursor:
+                cursor.executemany("""
+                    insert into public.sources(publisher, feed_url, enabled) values (%s, %s, true)
+                    on conflict do nothing
+                """, [(name, source) for name, _, source, _ in feeds])
             first_run = conn.execute("""
                 insert into public.signal_bootstrap (version) values (1)
                 on conflict do nothing returning version
@@ -137,9 +164,9 @@ def prepare_collection(url, cards, feeds, preview, since):
             """)}
             recent = [dict(id=id_, publisher=publisher, date=day.isoformat(), title=title, summary=summary)
                       for id_, publisher, day, title, summary in conn.execute("""
-                          select id, publisher, date, title, coalesce(summary, '')
+                          select id, publisher, date, coalesce(source_title, title), coalesce(summary, '')
                           from public.signal_feed
-                          where date >= %s::date and (not pending or source_title is not null)
+                          where date >= %s::date and grouped_into is null
                           order by date desc, id
                       """, (since,))]
     # Retain the publisher/domain allowlist and parser associated with each feed.
@@ -159,9 +186,53 @@ def backfill_source_titles(url, titles):
         """, [(title, link) for link, title in titles.items()])
 
 
-def publish(url, cards, duplicates):
+def backfill_coverage(conn):
+    # Three views on the same Lyria release. Retain the original deep links and private interactions.
+    ids = ["b56d6877563cbbc3d76b", "6aa745407325e8c679d1", "65243fa546e0dd39e442"]
+    rows = conn.execute("""
+        select id,publisher,url,date,published_at,title from public.signal_feed where id = any(%s)
+    """, (ids,)).fetchall()
+    if not any(row[0] == ids[0] for row in rows):
+        return
+    refs = [watch.reference(dict(publisher=name, url=url, title=title, date=day.isoformat(),
+                                 published_at=stamp.isoformat() if stamp else None))
+            for _, name, url, day, stamp, title in sorted(rows, key=lambda row: ids.index(row[0]))]
+    conn.execute("""
+        update public.ai_analysis set coverage = %s,
+          grouped_into = case when article_id <> %s then %s end
+        where article_id = any(%s) and coverage is null
+    """, (Jsonb(dict(sources=refs, checks=[])), ids[0], ids[0], ids))
+
+
+def report_watch(url, reports):
+    with connect(url) as conn, conn.cursor() as cursor:
+        cursor.executemany("""
+            insert into public.signal_watch (publisher, report) values (%s, %s)
+            on conflict(publisher) do update set report=excluded.report, checked_at=now()
+        """, [(r["publisher"], Jsonb(r)) for r in reports])
+
+
+def add_references(conn, additions):
+    for article_id, ref in additions:
+        row = conn.execute("""
+            select publisher,url,date,published_at,title,coverage from public.signal_feed where id = %s
+        """, (article_id,)).fetchone()
+        if not row:
+            continue
+        name, url, day, stamp, title, coverage = row
+        primary = watch.reference(dict(publisher=name, url=url, date=day.isoformat(), title=title,
+                                       published_at=stamp.isoformat() if stamp else None))
+        coverage = coverage or dict(sources=[primary], checks=[])
+        if not any(r["url"].rstrip("/") == ref["url"].rstrip("/") for r in coverage["sources"]):
+            coverage["sources"].append(ref)
+            conn.execute("update public.ai_analysis set coverage = %s where article_id = %s",
+                         (Jsonb(coverage), article_id))
+
+
+def publish(url, cards, duplicates, additions=()):
     with connect(url) as conn:
         count = insert_cards(conn, cards, model="Qwen3-1.7B-Q8_0")
+        add_references(conn, additions)
         if duplicates:
             with conn.cursor() as cursor:
                 cursor.executemany("""

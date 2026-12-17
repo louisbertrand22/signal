@@ -11,7 +11,29 @@ window.signalFeed = [
     "DSI": "Comment évaluer la fiabilité de Daybreak dans un environnement complexe ?",
     "generated": true,
     "meaning": "L’équipe évalue quelles alertes de sécurité examiner en priorité.",
-    "board": "Mesurer le temps de tri gagné et le nombre d’alertes importantes manquées."
+    "board": "Mesurer le temps de tri gagné et le nombre d’alertes importantes manquées.",
+    "brief": {
+      "faits": "Brex teste Daybreak pour classer les alertes de sécurité de ses applications avant examen par les ingénieurs.",
+      "entreprise": "Brex propose aux entreprises des cartes de paiement et une plateforme de gestion des dépenses. Dans son bilan 2024, la société revendiquait plus de 30 000 entreprises clientes.",
+      "secteur": "Dans le rapport Verizon DBIR 2025, un tiers intervient dans 30 % des violations de données étudiées. Microsoft, CrowdStrike et les spécialistes de la sécurité cloud se disputent les budgets de protection. Les prestataires de sécurité relient leurs outils aux identités et aux applications des clients.",
+      "objectifs": "Réserver le temps des spécialistes aux anomalies les plus importantes.",
+      "technologie": "L’outil propose un ordre d’examen des alertes que les ingénieurs peuvent confronter à leur propre tri.",
+      "valeur": "Les équipes pourraient traiter plus tôt les défauts qui exposent les données des clients.",
+      "si": "Comparer les classements sur des incidents connus et contrôler un échantillon des alertes minorées.",
+      "metiers": "Le travail pourrait se déplacer de la lecture exhaustive vers l’arbitrage des cas ambigus.",
+      "historique": "Dans l’édition 2024, Verizon élargissait la définition des incidents impliquant des tiers, qui représentaient 15 % des violations étudiées. Leur part a doublé dans l’édition 2025.",
+      "strategie": "Chez un acteur des paiements, le coût d’une alerte manquée rend le tri particulièrement sensible.",
+      "critique": "Un tri rapide libère du temps mais peut dissimuler un incident grave. Il s’agit d’un essai chez un client.",
+      "messages": "Mesurer les alertes critiques manquées en même temps que le temps gagné.",
+      "references": {
+        "faits": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+        "entreprise": "https://www.brex.com/2024",
+        "secteur": "https://www.verizon.com/business/resources/Tb76/reports/2025-dbir-data-breach-investigations-report.pdf#page=15",
+        "historique": "https://www.verizon.com/business/resources/T789/reports/2024-dbir-data-breach-investigations-report.pdf#page=8"
+      },
+      "origin": "archive"
+    },
+    "image_url": "https://images.ctfassets.net/kftzwdyauwt9/7omwz5toXEEIoR80XCUdPR/10f86cf2d5f268d2e521761b6064b08b/Brex-Focus-SEO.png?w=1600&h=900&fit=fill"
   },
   {
     "id": "b9e09e746230010f2793",
@@ -26,7 +48,29 @@ window.signalFeed = [
     "generated": true,
     "reviewed": true,
     "meaning": "Deux interlocuteurs peuvent échanger dans leur langue pendant un appel téléphonique.",
-    "board": "Comparer le coût par appel traduit à celui du recours à un interprète."
+    "board": "Comparer le coût par appel traduit à celui du recours à un interprète.",
+    "brief": {
+      "faits": "Deutsche Telekom présente avec OpenAI une traduction en direct intégrée aux appels téléphoniques.",
+      "entreprise": "Deutsche Telekom est un opérateur intégré de téléphonie fixe, mobile et d’accès à Internet. Son rapport 2025 fait état de plus de 273 millions de clients mobiles. OpenAI fournit les modèles.",
+      "secteur": "La GSMA comptait 5,8 milliards d’abonnés mobiles uniques dans le monde en 2024. Les opérateurs comme Orange et Deutsche Telekom font face aux applications d’appel et aux traducteurs intégrés aux téléphones. Les fournisseurs de modèles peuvent équiper ces différents canaux.",
+      "objectifs": "Permettre une conversation multilingue sans imposer un téléphone particulier.",
+      "technologie": "Le réseau transmet la voix au modèle puis restitue à chaque interlocuteur une traduction audio.",
+      "valeur": "Un service client pourrait accueillir plus de langues sans demander à l’appelant d’installer une application.",
+      "si": "Vérifier la latence, le traitement des enregistrements et les mots propres à chaque métier.",
+      "metiers": "Les centres de contact pourraient réserver les interprètes aux situations sensibles.",
+      "historique": "En 2023, la GSMA recensait 5,6 milliards d’abonnés uniques. Sur un parc déjà très étendu, intégrer la traduction à l’appel offre une voie de différenciation sans imposer l’installation d’une application.",
+      "strategie": "L’opérateur cherche à différencier l’appel classique face aux messageries qui intègrent déjà des assistants.",
+      "critique": "L’accès est simple mais une erreur sur un montant peut avoir des conséquences commerciales.",
+      "messages": "Tester les noms et montants et prévoir une reprise par un conseiller bilingue.",
+      "references": {
+        "faits": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+        "entreprise": "https://corporate-media.telekom.com/adobe/assets/urn%3Aaaid%3Aaem%3A61d5ecdd-8be5-4026-aef7-780027d2d83f/original/as/DT%2025%20Annual%20Report.data.pdf#page=40",
+        "secteur": "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-economy/wp-content/uploads/2025/04/030325-The-Mobile-Economy-2025.pdf#page=7",
+        "historique": "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-economy/wp-content/uploads/2024/02/260224-The-Mobile-Economy-2024.pdf#page=8"
+      },
+      "origin": "archive"
+    },
+    "image_url": "https://images.ctfassets.net/kftzwdyauwt9/7a167cvwcnjPwXHAPjX8h3/8af485d502f7687f26be2e80ff4f416f/Deutsche-Telekom-Option-A-SEO-review-v3.png?w=1600&h=900&fit=fill"
   },
   {
     "id": "5c98ca0221c1bb3d9010",
@@ -42,7 +86,29 @@ window.signalFeed = [
     "reviewed": true,
     "meaning": "Le détenteur des données peut laisser le coût des lectures à l’équipe qui les consulte.",
     "board": "Affecter les frais de lecture aux projets et les comparer au coût d’une copie locale.",
-    "published_at": "2026-12-15T22:56:00+00:00"
+    "published_at": "2026-12-15T22:56:00+00:00",
+    "brief": {
+      "faits": "HealthOmics peut lire directement des données S3 en mode Requester Pays sans les recopier au préalable.",
+      "entreprise": "AWS, filiale cloud d’Amazon, loue du calcul, du stockage et des services administrés aux entreprises. Le segment a réalisé 128,7 milliards de dollars de ventes en 2025, en hausse de 20 %.",
+      "secteur": "Synergy estime le marché mondial des infrastructures cloud à 419 milliards de dollars en 2025. Au dernier trimestre, AWS, Microsoft et Google en représentaient respectivement 28 %, 21 % et 14 %. Les intégrateurs configurent les services pour les DSI, qui arbitrent entre exploitation interne et services administrés.",
+      "objectifs": "Simplifier l’accès aux collections partagées entre organisations.",
+      "technologie": "Le compte demandeur assume les frais associés aux requêtes sur le stockage distant.",
+      "valeur": "Le propriétaire partage un jeu de données et les partenaires évitent des copies redondantes.",
+      "si": "Contrôler les permissions, le compte facturé et la version des fichiers distants.",
+      "metiers": "Les budgets de stockage pourraient se déplacer vers les dépenses variables de consultation.",
+      "historique": "Dans l’UE, la part des entreprises achetant des services cloud a progressé de 7,4 points entre 2023 et 2025 pour atteindre 52,7 %. Les décisions d’achat portent aussi sur la gestion du parc déjà installé.",
+      "strategie": "AWS réduit le coût d’entrée pour les clients qui travaillent sur des collections externes.",
+      "critique": "Moins de copies simplifie la gestion mais des lectures répétées peuvent coûter davantage.",
+      "messages": "Comparer le coût cumulé des lectures à celui d’une copie locale autorisée.",
+      "references": {
+        "faits": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-healthomics-s3-requester-pays/",
+        "entreprise": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/",
+        "secteur": "https://www.srgresearch.com/articles/genai-helps-drive-quarterly-cloud-revenues-to-119-billion-as-growth-rate-jumped-yet-again-in-q4",
+        "historique": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20260203-1"
+      },
+      "origin": "archive"
+    },
+    "image_url": null
   },
   {
     "id": "ff54bb598a14b0133036",
@@ -58,7 +124,29 @@ window.signalFeed = [
     "reviewed": true,
     "meaning": "Ce classement fournit un repère pour sélectionner des outils à tester sur les usages IA de l’entreprise.",
     "board": "Identifier les fonctions déjà couvertes par les licences de sécurité existantes.",
-    "published_at": "2026-12-15T19:15:00+00:00"
+    "published_at": "2026-12-15T19:15:00+00:00",
+    "brief": {
+      "faits": "Microsoft indique figurer parmi les leaders du classement KuppingerCole sur la gestion de la sécurité des systèmes d’IA.",
+      "entreprise": "Microsoft vend des services cloud, des logiciels et des outils de cybersécurité intégrés à Azure et Microsoft 365. Le groupe a réalisé 281,7 milliards de dollars de chiffre d’affaires sur l’exercice 2025.",
+      "secteur": "Dans le rapport Verizon DBIR 2025, un tiers intervient dans 30 % des violations de données étudiées. Microsoft, CrowdStrike et les spécialistes de la sécurité cloud se disputent les budgets de protection. Les prestataires de sécurité relient leurs outils aux identités et aux applications des clients.",
+      "objectifs": "Faire reconnaître la couverture de sa suite pour les agents et données sensibles.",
+      "technologie": "Les outils rapprochent les identités, les ressources cloud et les droits des agents pour signaler les configurations à risque.",
+      "valeur": "Un responsable sécurité pourrait repérer plus facilement des accès excessifs chez ses équipes et partenaires.",
+      "si": "Comparer la couverture réelle des agents Microsoft et de ceux des autres fournisseurs.",
+      "metiers": "Les achats pourraient regrouper plusieurs contrôles dans un contrat commun.",
+      "historique": "Dans l’édition 2024, Verizon élargissait la définition des incidents impliquant des tiers, qui représentaient 15 % des violations étudiées. Leur part a doublé dans l’édition 2025.",
+      "strategie": "Microsoft cherche à prolonger ses outils de sécurité existants vers les nouveaux usages de l’IA.",
+      "critique": "Le classement aide à établir une sélection mais le fournisseur relaie lui-même le résultat.",
+      "messages": "Vérifier la couverture sur ses propres agents avant de consolider les licences.",
+      "references": {
+        "faits": "https://www.microsoft.com/en-us/security/blog/2026/12/15/microsoft-named-an-overall-leader-in-the-kuppingercole-analysts-leadership-compass-ai-spm-2026/",
+        "entreprise": "https://www.microsoft.com/investor/reports/ar25/",
+        "secteur": "https://www.verizon.com/business/resources/Tb76/reports/2025-dbir-data-breach-investigations-report.pdf#page=15",
+        "historique": "https://www.verizon.com/business/resources/T789/reports/2024-dbir-data-breach-investigations-report.pdf#page=8"
+      },
+      "origin": "archive"
+    },
+    "image_url": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/12/KuppingerCole-2.jpg"
   },
   {
     "id": "e86aae62215a24bc76a7",
@@ -74,7 +162,29 @@ window.signalFeed = [
     "reviewed": true,
     "meaning": "Les équipes qui utilisent NGINX doivent déterminer si les configurations étudiées concernent leurs services.",
     "board": "Chiffrer le coût d’une interruption et identifier les applications à traiter en priorité.",
-    "published_at": "2026-12-15T18:00:00+00:00"
+    "published_at": "2026-12-15T18:00:00+00:00",
+    "brief": {
+      "faits": "OpenAI publie une évaluation d’une vulnérabilité HTTP/2 de NGINX avec GPT‑6 Cyber et réexamine son niveau de risque.",
+      "entreprise": "OpenAI développe les modèles GPT, ChatGPT et des outils pour développeurs. Son rapport de 2025 recense plus d’un million d’entreprises clientes, tous produits confondus.",
+      "secteur": "Dans le rapport Verizon DBIR 2025, un tiers intervient dans 30 % des violations de données étudiées. Microsoft, CrowdStrike et les spécialistes de la sécurité cloud se disputent les budgets de protection. Les prestataires de sécurité relient leurs outils aux identités et aux applications des clients.",
+      "objectifs": "Mieux prioriser les corrections des serveurs exposés.",
+      "technologie": "L’analyse porte sur le traitement de plusieurs échanges au sein d’une connexion Web.",
+      "valeur": "Les exploitants peuvent réexaminer l’ordre des mises à jour protégeant les services clients.",
+      "si": "Rapprocher l’inventaire des versions des avis officiels de maintenance et tester les correctifs.",
+      "metiers": "Les responsables de service pourraient avancer une fenêtre de maintenance.",
+      "historique": "Dans l’édition 2024, Verizon élargissait la définition des incidents impliquant des tiers, qui représentaient 15 % des violations étudiées. Leur part a doublé dans l’édition 2025.",
+      "strategie": "OpenAI cherche à montrer l’intérêt de ses modèles pour l’évaluation défensive des risques.",
+      "critique": "Une évaluation plus précise aide au tri mais une étude ciblée ne démontre pas une compromission chez les clients.",
+      "messages": "Vérifier les versions réellement concernées et la bonne application des correctifs.",
+      "references": {
+        "faits": "https://openai.com/index/dynamic-weird-machine-programming",
+        "entreprise": "https://openai.com/business/guides-and-resources/the-state-of-enterprise-ai-2025-report/",
+        "secteur": "https://www.verizon.com/business/resources/Tb76/reports/2025-dbir-data-breach-investigations-report.pdf#page=15",
+        "historique": "https://www.verizon.com/business/resources/T789/reports/2024-dbir-data-breach-investigations-report.pdf#page=8"
+      },
+      "origin": "archive"
+    },
+    "image_url": "https://images.ctfassets.net/kftzwdyauwt9/6d9tdxmDBdbL2DutOYBSfU/3283c238f891d74f56a0124f12097157/dynamic-weird-machine-programming-social.png?w=1600&h=900&fit=fill"
   },
   {
     "id": "6aa745407325e8c679d1",
@@ -90,7 +200,29 @@ window.signalFeed = [
     "reviewed": true,
     "meaning": "Une équipe créative peut retravailler une piste ou adapter des paroles sans reprendre tout le morceau.",
     "board": "Comparer le coût par version localisée, en incluant la vérification des droits.",
-    "published_at": "2026-12-15T18:00:00+00:00"
+    "published_at": "2026-12-15T18:00:00+00:00",
+    "brief": {
+      "faits": "Google introduit Lyria 4 dans Flow Music avec des références audio, la retouche des pistes et la traduction de paroles en conservant la mélodie.",
+      "entreprise": "Google associe recherche, logiciels et cloud aux travaux de Google DeepMind. Sa maison mère Alphabet a réalisé 403 milliards de dollars de chiffre d’affaires en 2025. Ce total englobe les autres activités du groupe.",
+      "secteur": "L’IFPI chiffre les revenus mondiaux de la musique enregistrée à 31,7 milliards de dollars en 2025. Google, Suno et Udio proposent des outils de génération aux créateurs. Studios, labels et ayants droit interviennent avant la diffusion sur les plateformes.",
+      "objectifs": "Rapprocher génération musicale et révision en studio.",
+      "technologie": "Le modèle prépare la structure du morceau puis permet de modifier séparément certaines parties à partir de consignes.",
+      "valeur": "Une marque et son studio pourraient adapter une campagne à plusieurs langues en conservant son identité sonore.",
+      "si": "Conserver les originaux et suivre les droits attachés à chaque piste importée et exportée.",
+      "metiers": "La localisation d’une chanson pourrait inclure une première maquette automatique avant validation par les artistes.",
+      "historique": "La croissance des revenus mondiaux de la musique enregistrée a atteint 10,2 % en 2023 et 6,4 % en 2025. La négociation des licences pour les modèles d’IA ajoute un enjeu de rémunération des catalogues.",
+      "strategie": "Google cherche à intégrer la génération dans les outils de production déjà utilisés par les créateurs.",
+      "critique": "Des révisions ciblées évitent de tout refaire mais la prosodie et les droits demandent une vérification par langue.",
+      "messages": "Tester la qualité des retouches et les conditions de diffusion sur un projet autorisé.",
+      "references": {
+        "faits": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/",
+        "entreprise": "https://abc.xyz/investor/events/event-details/2026/2025-Q4-Earnings-Call-2026-Dr_C033hS6/default.aspx",
+        "secteur": "https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/",
+        "historique": "https://www.ifpi.org/ifpi-global-music-report-global-recorded-music-revenues-grew-10-2-in-2023/"
+      },
+      "origin": "archive"
+    },
+    "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Lyria_4_x_Flow_Music_copy.width-1300.png"
   },
   {
     "id": "b56d6877563cbbc3d76b",
@@ -106,7 +238,29 @@ window.signalFeed = [
     "reviewed": true,
     "meaning": "Un monteur peut cibler un passage à modifier et garder le reste de la composition.",
     "board": "Mesurer le temps de retouche et le nombre de reprises avant validation.",
-    "published_at": "2026-12-15T18:00:00+00:00"
+    "published_at": "2026-12-15T18:00:00+00:00",
+    "brief": {
+      "faits": "Google DeepMind présente Lyria 4, un modèle de génération musicale permettant de modifier des passages précis.",
+      "entreprise": "Google associe recherche, logiciels et cloud aux travaux de Google DeepMind. Sa maison mère Alphabet a réalisé 403 milliards de dollars de chiffre d’affaires en 2025. Ce total englobe les autres activités du groupe.",
+      "secteur": "L’IFPI chiffre les revenus mondiaux de la musique enregistrée à 31,7 milliards de dollars en 2025. Google, Suno et Udio proposent des outils de génération aux créateurs. Studios, labels et ayants droit interviennent avant la diffusion sur les plateformes.",
+      "objectifs": "Mieux conserver les éléments que le créateur juge satisfaisants.",
+      "technologie": "Les consignes guident la composition et délimitent les parties du morceau à réviser.",
+      "valeur": "Un studio peut proposer des variations à un client sans reprendre toute la composition.",
+      "si": "Vérifier la compatibilité des exports avec le logiciel de montage audio.",
+      "metiers": "Les créateurs pourraient facturer davantage la direction et les révisions que la première maquette.",
+      "historique": "La croissance des revenus mondiaux de la musique enregistrée a atteint 10,2 % en 2023 et 6,4 % en 2025. La négociation des licences pour les modèles d’IA ajoute un enjeu de rémunération des catalogues.",
+      "strategie": "La retouche est un moyen de prolonger l’usage du modèle au-delà de la génération initiale.",
+      "critique": "Le contrôle annoncé est prometteur mais la cohérence entre segments reste à écouter sur des projets complexes.",
+      "messages": "Mesurer le nombre de retouches nécessaires pour livrer un morceau exploitable.",
+      "references": {
+        "faits": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+        "entreprise": "https://abc.xyz/investor/events/event-details/2026/2025-Q4-Earnings-Call-2026-Dr_C033hS6/default.aspx",
+        "secteur": "https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/",
+        "historique": "https://www.ifpi.org/ifpi-global-music-report-global-recorded-music-revenues-grew-10-2-in-2023/"
+      },
+      "origin": "archive"
+    },
+    "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/lyria_blog_social-share_16-9.width-1300.png"
   },
   {
     "id": "d479c9a88cf521215d7c",
@@ -121,7 +275,29 @@ window.signalFeed = [
     "generated": true,
     "meaning": "Les chercheurs peuvent s’appuyer sur ces outils pour explorer des hypothèses avant de les tester.",
     "board": "Comparer les coûts de calcul et de validation par hypothèse étudiée.",
-    "published_at": "2026-12-15T17:30:00+00:00"
+    "published_at": "2026-12-15T17:30:00+00:00",
+    "brief": {
+      "faits": "DeepMind décrit des usages de Gemini 4 et d’Antigravity dans la recherche, notamment en physique quantique et en simulation.",
+      "entreprise": "Google associe recherche, logiciels et cloud aux travaux de Google DeepMind. Sa maison mère Alphabet a réalisé 403 milliards de dollars de chiffre d’affaires en 2025. Ce total englobe les autres activités du groupe.",
+      "secteur": "En 2026, 32,5 % des entreprises de l’UE d’au moins dix salariés utilisent l’IA selon Eurostat. OpenAI, Google et Anthropic fournissent des modèles aux éditeurs. Les intégrateurs les relient aux données des clients et vendent des applications spécialisées.",
+      "objectifs": "Raccourcir les itérations entre formulation d’une hypothèse et calcul.",
+      "technologie": "Le modèle propose des modifications de code que l’environnement de développement permet de tester.",
+      "valeur": "Les chercheurs et partenaires peuvent comparer plus rapidement des hypothèses calculables.",
+      "si": "Versionner les scripts, paramètres, données et résultats obtenus sans assistance.",
+      "metiers": "Les laboratoires pourraient consacrer davantage de temps à la validation indépendante des simulations.",
+      "historique": "Dans l’UE, la part des entreprises utilisatrices est passée de 13,5 % en 2024 à 20 % en 2025, puis à 32,5 % en 2026. Ces déclarations d’usage ne mesurent pas la rentabilité.",
+      "strategie": "Google illustre son offre intégrée avec des travaux scientifiques exigeants.",
+      "critique": "Des exemples choisis montrent des possibilités mais ne mesurent pas la fiabilité sur des recherches inédites.",
+      "messages": "Exiger une reproduction indépendante des résultats avant de les exploiter.",
+      "references": {
+        "faits": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+        "entreprise": "https://abc.xyz/investor/events/event-details/2026/2025-Q4-Earnings-Call-2026-Dr_C033hS6/default.aspx",
+        "secteur": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
+        "historique": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2"
+      },
+      "origin": "archive"
+    },
+    "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/accelerating-science__header__16x9.width-1300.png"
   },
   {
     "id": "mendix",
@@ -135,7 +311,29 @@ window.signalFeed = [
     "DSI": "Sur un projet pilote, vérifiez que les applis créées par des agents passent par vos revues de code, tests et validations de mise en production.",
     "url": "https://news.siemens.com/lt-lt/siemens-mendix-headless/",
     "meaning": "Le développement d’applications métier pourrait passer en partie par les assistants de code déjà utilisés en interne.",
-    "board": "Suivre sur un pilote le coût de maintenance et le temps de revue des changements proposés."
+    "board": "Suivre sur un pilote le coût de maintenance et le temps de revue des changements proposés.",
+    "brief": {
+      "faits": "Siemens annonce une bêta publique de Mendix sans interface graphique pour le 18 décembre 2026. La disponibilité générale est prévue au premier trimestre 2027.",
+      "entreprise": "Siemens commercialise des logiciels industriels et des solutions d’automatisation. Mendix est sa plateforme de développement visuel. Le groupe a réalisé 78,9 milliards d’euros de chiffre d’affaires sur l’exercice 2025.",
+      "secteur": "Dans l’enquête Stack Overflow 2025, 84 % des répondants utilisent ou envisagent d’utiliser l’IA pour développer. GitHub Copilot, Codex et Claude Code se disputent l’environnement de travail. Les équipes clientes restent tributaires des dépôts, des outils de test et des responsables de validation.",
+      "objectifs": "Permettre aux agents de développement de modifier les applications Mendix.",
+      "technologie": "Une interface en ligne de commande manipule le même modèle applicatif que l’éditeur visuel Studio Pro.",
+      "valeur": "Développeurs et équipes métier peuvent travailler sur une base commune avec des outils différents.",
+      "si": "Limiter les droits de l’agent et vérifier les changements du modèle dans la chaîne de livraison.",
+      "metiers": "Les équipes métier pourraient confier des tâches répétitives aux agents et garder la validation fonctionnelle.",
+      "historique": "Cette proportion était de 76 % en 2024. Malgré la progression des usages envisagés, l’opinion favorable des répondants a reculé depuis 2023. La qualité des changements livrés devient un critère d’achat.",
+      "strategie": "Siemens ouvre Mendix aux assistants externes tout en conservant la gouvernance sur sa plateforme.",
+      "critique": "La souplesse augmente mais la bêta ne garantit pas encore la stabilité des automatisations.",
+      "messages": "Tester la réversibilité des modifications sur une application secondaire.",
+      "references": {
+        "faits": "https://news.siemens.com/lt-lt/siemens-mendix-headless/",
+        "entreprise": "https://press.siemens.com/global/en/pressrelease/siemens-healthineers-become-healthineers",
+        "secteur": "https://survey.stackoverflow.co/2025/",
+        "historique": "https://survey.stackoverflow.co/2025/"
+      },
+      "origin": "archive"
+    },
+    "image_url": "https://assets.new.siemens.com/dam-asset/7e5e75fe-0cd7-42c8-ab08-6cb4b37e4555/siemens-mendix-headless.png?auto=format%2Ccompress&w=1200&h=630&fit=crop&crop=faces%2Cedges&q=60"
   },
   {
     "id": "dbe3e58ab6846be2558e",
@@ -151,7 +349,29 @@ window.signalFeed = [
     "reviewed": true,
     "meaning": "Une mise à jour fournie par un prestataire peut exposer plusieurs entreprises clientes à la fois.",
     "board": "Estimer le coût de remise en service si un outil commun doit être isolé.",
-    "published_at": "2026-12-14T18:45:07+00:00"
+    "published_at": "2026-12-14T18:45:07+00:00",
+    "brief": {
+      "faits": "Microsoft décrit la diffusion d’un logiciel malveillant par une mise à jour d’outil de diagnostic. Certains indices suggèrent l’usage d’un agent IA.",
+      "entreprise": "Microsoft vend des services cloud, des logiciels et des outils de cybersécurité intégrés à Azure et Microsoft 365. Le groupe a réalisé 281,7 milliards de dollars de chiffre d’affaires sur l’exercice 2025.",
+      "secteur": "Dans le rapport Verizon DBIR 2025, un tiers intervient dans 30 % des violations de données étudiées. Microsoft, CrowdStrike et les spécialistes de la sécurité cloud se disputent les budgets de protection. Les prestataires de sécurité relient leurs outils aux identités et aux applications des clients.",
+      "objectifs": "Aider les organisations à reconnaître et contenir les incidents liés à un fournisseur de confiance.",
+      "technologie": "Un mécanisme de mise à jour légitime peut distribuer du code indésirable lorsqu’un maillon est compromis.",
+      "valeur": "Les clients et prestataires peuvent rapprocher leur historique de mises à jour des alertes observées.",
+      "si": "Inventorier les installations concernées et vérifier les consignes de remédiation de l’éditeur.",
+      "metiers": "Les achats pourraient exiger de leurs prestataires une notification plus rapide des incidents.",
+      "historique": "Dans l’édition 2024, Verizon élargissait la définition des incidents impliquant des tiers, qui représentaient 15 % des violations étudiées. Leur part a doublé dans l’édition 2025.",
+      "strategie": "Microsoft valorise la surveillance continue des outils installés chez ses clients.",
+      "critique": "Les traces orientent les vérifications mais ne prouvent pas à elles seules le rôle exact de l’IA.",
+      "messages": "Traiter l’exposition avérée indépendamment de l’attribution à un agent.",
+      "references": {
+        "faits": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+        "entreprise": "https://www.microsoft.com/investor/reports/ar25/",
+        "secteur": "https://www.verizon.com/business/resources/Tb76/reports/2025-dbir-data-breach-investigations-report.pdf#page=15",
+        "historique": "https://www.verizon.com/business/resources/T789/reports/2024-dbir-data-breach-investigations-report.pdf#page=8"
+      },
+      "origin": "archive"
+    },
+    "image_url": null
   },
   {
     "id": "astra",
@@ -164,7 +384,29 @@ window.signalFeed = [
     "DSI": "Rejouez vos cas de test sur les deux versions et comparez la précision, le temps de réponse et le coût par résultat validé.",
     "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
     "meaning": "Les équipes utilisant l’API peuvent comparer ce modèle à celui qui traite déjà leurs dossiers complexes.",
-    "board": "Mesurer le coût par dossier validé, en comptant les nouvelles tentatives et la relecture."
+    "board": "Mesurer le coût par dossier validé, en comptant les nouvelles tentatives et la relecture.",
+    "brief": {
+      "faits": "Les notes de publication d’OpenAI annoncent GPT‑6.3 Astra dans son API pour le code, l’analyse et la recherche.",
+      "entreprise": "OpenAI développe les modèles GPT, ChatGPT et des outils pour développeurs. Son rapport de 2025 recense plus d’un million d’entreprises clientes, tous produits confondus.",
+      "secteur": "En 2026, 32,5 % des entreprises de l’UE d’au moins dix salariés utilisent l’IA selon Eurostat. OpenAI, Google et Anthropic fournissent des modèles aux éditeurs. Les intégrateurs les relient aux données des clients et vendent des applications spécialisées.",
+      "objectifs": "Proposer un moteur pour les tâches complexes.",
+      "technologie": "Les applications sélectionnent le modèle avec un identifiant et lui transmettent leurs requêtes via les interfaces compatibles.",
+      "valeur": "Un éditeur peut évaluer la nouvelle version au sein de ses outils existants.",
+      "si": "Comparer la qualité, les limites et le coût par réponse avec le modèle en production.",
+      "metiers": "Les équipes pourraient revoir les tâches confiées à un assistant si la qualité progresse.",
+      "historique": "Dans l’UE, la part des entreprises utilisatrices est passée de 13,5 % en 2024 à 20 % en 2025, puis à 32,5 % en 2026. Ces déclarations d’usage ne mesurent pas la rentabilité.",
+      "strategie": "La distribution par API facilite l’adoption chez les éditeurs déjà intégrés.",
+      "critique": "Le changement est facile à essayer mais disponibilité, tarifs et compatibilité dépendent du canal choisi.",
+      "messages": "Conditionner la migration à un test comparatif reproductible.",
+      "references": {
+        "faits": "https://help.openai.com/en/articles/9624314-model-release-notes",
+        "entreprise": "https://openai.com/business/guides-and-resources/the-state-of-enterprise-ai-2025-report/",
+        "secteur": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
+        "historique": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2"
+      },
+      "origin": "archive"
+    },
+    "image_url": null
   },
   {
     "id": "ibm-aws",
@@ -177,7 +419,29 @@ window.signalFeed = [
     "DSI": "Avant un pilote, cartographiez les accès de l’agent aux systèmes existants et clarifiez qui gère les incidents et les mises à jour.",
     "url": "https://fr.newsroom.ibm.com/IBM-et-AWS-lancent-un-nouveau-groupe-dedie-a-la-transformation-afin-daider-les-entreprises-a-deployer-a-grande-echelle-des-agents-dIA-certifies-et-a-se-preparer-aux-Quantum-Risks",
     "meaning": "Les entreprises ayant des systèmes historiques peuvent envisager un accompagnement commun pour leurs projets de modernisation.",
-    "board": "Isoler les coûts de migration, d’exploitation et de sortie dans chaque proposition."
+    "board": "Isoler les coûts de migration, d’exploitation et de sortie dans chaque proposition.",
+    "brief": {
+      "faits": "IBM et AWS annoncent une équipe commune, IBM AWS Transformation Group, consacrée aux agents d’IA dans les processus métier.",
+      "entreprise": "IBM combine conseil, infrastructures et logiciels pour les grands comptes. En 2025, le groupe a réalisé 67,5 milliards de dollars de chiffre d’affaires. AWS intervient ici comme partenaire cloud.",
+      "secteur": "Synergy estime le marché mondial des infrastructures cloud à 419 milliards de dollars en 2025. Au dernier trimestre, AWS, Microsoft et Google en représentaient respectivement 28 %, 21 % et 14 %. Les intégrateurs configurent les services pour les DSI, qui arbitrent entre exploitation interne et services administrés.",
+      "objectifs": "Associer conseil sectoriel et infrastructure cloud dans un projet commun.",
+      "technologie": "Des agents relient des modèles aux données et aux applications selon des règles de décision.",
+      "valeur": "Le client pourrait coordonner intégration et exploitation avec moins d’interlocuteurs.",
+      "si": "Définir les droits des agents, les interfaces de sortie et le partage des responsabilités entre fournisseurs.",
+      "metiers": "Les directions métier pourraient confier des étapes de traitement à un service intégré.",
+      "historique": "Dans l’UE, la part des entreprises achetant des services cloud a progressé de 7,4 points entre 2023 et 2025 pour atteindre 52,7 %. Les décisions d’achat portent aussi sur la gestion du parc déjà installé.",
+      "strategie": "Les deux partenaires cherchent à transformer les expérimentations en contrats de déploiement.",
+      "critique": "Une équipe commune facilite la coordination mais peut augmenter les coûts de changement de partenaire.",
+      "messages": "Négocier des indicateurs de résultat et une solution de sortie avant extension.",
+      "references": {
+        "faits": "https://fr.newsroom.ibm.com/IBM-et-AWS-lancent-un-nouveau-groupe-dedie-a-la-transformation-afin-daider-les-entreprises-a-deployer-a-grande-echelle-des-agents-dIA-certifies-et-a-se-preparer-aux-Quantum-Risks",
+        "entreprise": "https://newsroom.ibm.com/2026-01-28-IBM-RELEASES-FOURTH-QUARTER-RESULTS",
+        "secteur": "https://www.srgresearch.com/articles/genai-helps-drive-quarterly-cloud-revenues-to-119-billion-as-growth-rate-jumped-yet-again-in-q4",
+        "historique": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20260203-1"
+      },
+      "origin": "archive"
+    },
+    "image_url": null
   },
   {
     "id": "zscaler",
@@ -190,7 +454,29 @@ window.signalFeed = [
     "DSI": "Vérifiez sur un agent pilote si vos journaux permettent de relier chaque action à son identité, à l’outil utilisé et aux données consultées.",
     "url": "https://ir.zscaler.com/news-releases/news-release-details/zscaler-unveils-new-innovations-secure-agentic-enterprise",
     "meaning": "Les équipes de contrôle pourraient retracer les actions des agents lorsqu’ils accèdent aux outils de l’entreprise.",
-    "board": "Comparer le temps d’investigation et le coût de conservation des journaux."
+    "board": "Comparer le temps d’investigation et le coût de conservation des journaux.",
+    "brief": {
+      "faits": "Zscaler présente des fonctions de détection des agents IA, de contrôle de leurs actions et de reconstitution des incidents.",
+      "entreprise": "Zscaler sécurise les accès aux applications et aux données depuis le cloud. Son chiffre d’affaires a atteint 2,67 milliards de dollars sur l’exercice 2025, en hausse de 23 %.",
+      "secteur": "Dans le rapport Verizon DBIR 2025, un tiers intervient dans 30 % des violations de données étudiées. Microsoft, CrowdStrike et les spécialistes de la sécurité cloud se disputent les budgets de protection. Les prestataires de sécurité relient leurs outils aux identités et aux applications des clients.",
+      "objectifs": "Donner aux responsables sécurité une vue des actions autonomes.",
+      "technologie": "Les journaux associent une identité d’agent aux accès et opérations qu’il déclenche.",
+      "valeur": "L’entreprise et ses prestataires pourraient retracer plus vite l’origine d’une action contestée.",
+      "si": "Vérifier la couverture des agents tiers et définir des durées de conservation des traces.",
+      "metiers": "Les équipes d’audit pourraient demander un historique par délégation et par responsable.",
+      "historique": "Dans l’édition 2024, Verizon élargissait la définition des incidents impliquant des tiers, qui représentaient 15 % des violations étudiées. Leur part a doublé dans l’édition 2025.",
+      "strategie": "Zscaler étend son offre de contrôle des accès aux identités non humaines.",
+      "critique": "La traçabilité facilite les enquêtes mais crée de nouveaux journaux potentiellement sensibles.",
+      "messages": "Tester la reconstitution de bout en bout d’une action impliquant plusieurs agents.",
+      "references": {
+        "faits": "https://ir.zscaler.com/news-releases/news-release-details/zscaler-unveils-new-innovations-secure-agentic-enterprise",
+        "entreprise": "https://ir.zscaler.com/news-releases/news-release-details/zscaler-reports-fourth-quarter-and-fiscal-2025-financial-results",
+        "secteur": "https://www.verizon.com/business/resources/Tb76/reports/2025-dbir-data-breach-investigations-report.pdf#page=15",
+        "historique": "https://www.verizon.com/business/resources/T789/reports/2024-dbir-data-breach-investigations-report.pdf#page=8"
+      },
+      "origin": "archive"
+    },
+    "image_url": null
   },
   {
     "id": "gemini-live-4",
@@ -203,7 +489,29 @@ window.signalFeed = [
     "DSI": "Testez les délais de traduction et les erreurs sur les noms de produits, les montants et les numéros de commande dans vos langues prioritaires.",
     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
     "meaning": "Un centre de contact pourrait traiter davantage de demandes multilingues pendant l’appel.",
-    "board": "Mesurer le coût par demande résolue, y compris les appels transférés à un interprète."
+    "board": "Mesurer le coût par demande résolue, y compris les appels transférés à un interprète.",
+    "brief": {
+      "faits": "Google présente Gemini 4 Live et Live Translate pour la voix, la traduction en direct et les interactions avec des lunettes connectées.",
+      "entreprise": "Google associe recherche, logiciels et cloud aux travaux de Google DeepMind. Sa maison mère Alphabet a réalisé 403 milliards de dollars de chiffre d’affaires en 2025. Ce total englobe les autres activités du groupe.",
+      "secteur": "La GSMA comptait 5,8 milliards d’abonnés mobiles uniques dans le monde en 2024. Les opérateurs comme Orange et Deutsche Telekom font face aux applications d’appel et aux traducteurs intégrés aux téléphones. Les fournisseurs de modèles peuvent équiper ces différents canaux.",
+      "objectifs": "Rendre les échanges multilingues plus fluides pendant une activité.",
+      "technologie": "Le modèle traite en continu le son et peut tenir compte d’éléments visuels selon l’appareil.",
+      "valeur": "Un technicien pourrait obtenir des explications à distance tout en gardant les mains libres.",
+      "si": "Vérifier les permissions audio et vidéo, la latence et le traitement des conversations.",
+      "metiers": "Le support terrain pourrait partager plus facilement des compétences entre pays.",
+      "historique": "En 2023, la GSMA recensait 5,6 milliards d’abonnés uniques. Sur un parc déjà très étendu, intégrer la traduction à l’appel offre une voie de différenciation sans imposer l’installation d’une application.",
+      "strategie": "Google cherche à intégrer Gemini aux appareils utilisés en déplacement.",
+      "critique": "Le contexte visuel enrichit l’échange mais peut exposer des informations filmées involontairement.",
+      "messages": "Tester le service en conditions bruyantes et encadrer la capture d’images.",
+      "references": {
+        "faits": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+        "entreprise": "https://abc.xyz/investor/events/event-details/2026/2025-Q4-Earnings-Call-2026-Dr_C033hS6/default.aspx",
+        "secteur": "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-economy/wp-content/uploads/2025/04/030325-The-Mobile-Economy-2025.pdf#page=7",
+        "historique": "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-economy/wp-content/uploads/2024/02/260224-The-Mobile-Economy-2024.pdf#page=8"
+      },
+      "origin": "archive"
+    },
+    "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/A2A__S2ST_Bundle__blog_header__light__static_.width-1300.png"
   },
   {
     "id": "claude-52",
@@ -216,6 +524,28 @@ window.signalFeed = [
     "DSI": "Vérifiez les conditions d’accès de chaque modèle avant de choisir celui à tester sur des corrections de code déjà validées par votre équipe.",
     "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
     "meaning": "Les équipes peuvent évaluer les modèles sur des dossiers dont elles connaissent déjà la réponse attendue.",
-    "board": "Comparer les coûts d’utilisation et de contrôle humain sur un même lot de dossiers."
+    "board": "Comparer les coûts d’utilisation et de contrôle humain sur un même lot de dossiers.",
+    "brief": {
+      "faits": "Anthropic présente Claude Fable 5.2 et Mythos 5.2 pour des tâches techniques, financières et scientifiques.",
+      "entreprise": "Anthropic commercialise la famille Claude via son interface et ses API. En septembre 2025, l’entreprise indiquait servir plus de 300 000 clients professionnels.",
+      "secteur": "En 2026, 32,5 % des entreprises de l’UE d’au moins dix salariés utilisent l’IA selon Eurostat. OpenAI, Google et Anthropic fournissent des modèles aux éditeurs. Les intégrateurs les relient aux données des clients et vendent des applications spécialisées.",
+      "objectifs": "Convaincre les équipes spécialisées d’évaluer ces modèles sur leurs travaux exigeants.",
+      "technologie": "Les modèles traitent les instructions et le contexte fournis pour produire une réponse ou du code à vérifier.",
+      "valeur": "Les équipes et partenaires pourraient préparer plus vite des premières analyses à relire.",
+      "si": "Rejouer les dossiers représentatifs sur chaque version et vérifier les conditions d’accès.",
+      "metiers": "La revue des livrables pourrait prendre davantage de place dans le travail des experts.",
+      "historique": "Dans l’UE, la part des entreprises utilisatrices est passée de 13,5 % en 2024 à 20 % en 2025, puis à 32,5 % en 2026. Ces déclarations d’usage ne mesurent pas la rentabilité.",
+      "strategie": "Anthropic cible les activités où une réponse correcte a une valeur économique élevée.",
+      "critique": "Les évaluations de l’éditeur orientent les essais mais ne garantissent pas la précision sur les données du client.",
+      "messages": "Comparer le coût par résultat validé par un expert.",
+      "references": {
+        "faits": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+        "entreprise": "https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation",
+        "secteur": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
+        "historique": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2"
+      },
+      "origin": "archive"
+    },
+    "image_url": "https://assets.claude.com/21b3240f9264f8e4c8ab1390e2702cf1401b2367.jpg"
   }
 ];

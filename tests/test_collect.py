@@ -110,6 +110,8 @@ class FeedTest(unittest.TestCase):
             with (patch.dict(os.environ, SUPABASE_DB_URL="test"),
                   patch.dict("sys.modules", database=database),
                   patch.object(collect, "OUTPUT", path),
+                  patch("collect.briefing.enrich"),
+                  patch("collect.find_coverage", return_value=([], [])),
                   patch("collect.fetch", return_value=[original, duplicate, uncertain]),
                   patch("collect.prepare", return_value=Path("llama-server")),
                   patch("collect.subprocess.Popen", return_value=Mock(poll=Mock(return_value=None))),
@@ -118,7 +120,8 @@ class FeedTest(unittest.TestCase):
                   patch("collect.generate", side_effect=[card, dict(card, id="uncertain")]) as generate):
                 collect.update(8, False)
         self.assertEqual([call.args[0]["id"] for call in generate.call_args_list], ["abc", "uncertain"])
-        _, cards, duplicates = database.publish.call_args.args
+        _, cards, duplicates, additions = database.publish.call_args.args
+        self.assertEqual(additions[0][1]["url"], duplicate["url"])
         self.assertEqual(duplicates, [("https://arstechnica.com/acme", "abc")])
         self.assertTrue(cards[0]["ai_checked"])
         self.assertFalse(cards[1]["ai_checked"])
@@ -136,6 +139,8 @@ class FeedTest(unittest.TestCase):
             with (patch.dict(os.environ, SUPABASE_DB_URL=""),
                   patch.object(collect, "OUTPUT", path),
                   patch.object(collect, "FEEDS", [collect.FEEDS[3]]),
+                  patch("collect.briefing.enrich"),
+                  patch("collect.find_coverage", return_value=([], [])),
                   patch("collect.fetch", return_value=[article]),
                   patch("collect.prepare", return_value=Path("llama-server")),
                   patch("collect.subprocess.Popen", return_value=Mock(poll=Mock(return_value=None))),
@@ -143,7 +148,7 @@ class FeedTest(unittest.TestCase):
                   patch("collect.generate", side_effect=ValueError("Invalid generated fields"))):
                 collect.update(8, False)
             cards = json.loads(path.read_text().removeprefix(collect.PREFIX).removesuffix(";"))
-        self.assertEqual(cards, [collect.source_card(article)])
+        self.assertEqual({k: cards[0][k] for k in collect.source_card(article)}, collect.source_card(article))
         self.assertIn("source_title", build_sql(cards))
 
     def test_import_matches_feed(self):

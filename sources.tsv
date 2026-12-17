@@ -1,0 +1,76 @@
+# Groupe	Sujet	Source	Adresse publique	Connecteur
+media	tech	Reuters	https://www.reuters.com/arc/outboundfeeds/news-sitemap/?outputType=xml	news
+media	tech	Bloomberg Technology	https://feeds.bloomberg.com/technology/news.rss	rss
+media	tech	The Information	https://www.theinformation.com/feed	rss
+media	tech	MIT Technology Review	https://www.technologyreview.com/feed/	rss
+media	tech	TechCrunch	https://techcrunch.com/feed/	rss
+media	tech	The Verge	https://www.theverge.com/rss/index.xml	rss
+media	tech	WIRED	https://www.wired.com/feed/rss	rss
+media	tech	Financial Times	https://www.ft.com/technology?format=rss	rss
+media	tech	IEEE Spectrum	https://spectrum.ieee.org/feeds/feed.rss	rss
+media	tech	SemiAnalysis	https://newsletter.semianalysis.com/feed	rss
+media	tech	CNBC Technology	https://www.cnbc.com/id/19854910/device/rss/rss.html	rss
+primary	ai	Anthropic News	https://www.anthropic.com/news	html
+primary	ai	DeepMind	https://deepmind.google/blog/rss.xml	rss
+primary	ai	Google Research	https://research.google/blog/rss/	rss
+primary	ai	Meta AI	https://ai.meta.com/blog/	html
+primary	tech	Microsoft Research	https://www.microsoft.com/en-us/research/feed/	rss
+primary	models	Mistral AI	https://mistral.ai/news	html
+primary	tech	Apple	https://www.apple.com/newsroom/rss-feed.rss	rss
+primary	tech	Google	https://blog.google/rss/	rss
+primary	cloud	AWS Blogs	https://aws.amazon.com/blogs/aws/feed/	rss
+primary	ai	Hugging Face	https://huggingface.co/blog/feed.xml	rss
+primary	models	DeepSeek	https://api.github.com/orgs/deepseek-ai/repos?sort=created	github
+primary	ai	xAI	https://x.ai/news	html
+primary	models	Qwen	https://qwenlm.github.io/blog/	html
+primary	cloud	Alibaba Cloud	https://www.alibabacloud.com/blog	html
+primary	tech	AMD	https://ir.amd.com/news-events/press-releases/rss	rss
+primary	tech	Intel	https://www.intc.com/news-events/press-releases/rss	rss
+primary	tech	TSMC	https://pr.tsmc.com/english	html
+primary	tech	ASML	https://www.asml.com/en/news/press-releases	html
+discovery	tech	Techmeme	https://www.techmeme.com/feed.xml	rss
+discovery	tech	Hacker News	https://hnrss.org/newest?count=100	rss
+discovery	tech	GitHub Trending	https://github.com/trending	trending
+discovery	tech	Product Hunt	https://www.producthunt.com/feed	rss
+discovery	ai	Hugging Face Papers	https://huggingface.co/api/daily_papers	papers
+research	ai	arXiv	https://rss.arxiv.org/rss/cs.AI+cs.RO+cs.LG+quant-ph	rss
+discovery	ai	Papers with Code	https://paperswithcode.com/	html
+discovery	ai	Artificial Analysis	https://artificialanalysis.ai/articles	html
+discovery	ai	LMArena	https://arena.ai/blog	html
+research	tech	Nature	https://www.nature.com/nature.rss	rss
+research	tech	Science	https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=science	rss
+discovery	tech	Google Scholar	https://scholar.google.com/	scholar
+research	ai	Stanford HAI	https://hai.stanford.edu/news	html
+research	tech	MIT CSAIL	https://www.csail.mit.edu/news	html
+research	ai	NeurIPS	https://blog.neurips.cc/feed/	rss
+research	ai	ICML	https://blog.icml.cc/feed/	rss
+research	ai	ICLR	https://blog.iclr.cc/feed/	rss
+analysis	tech	TLDR	https://tldr.tech/api/rss/tech	rss
+analysis	ai	The Batch	https://www.deeplearning.ai/the-batch/	html
+analysis	ai	Import AI	https://jack-clark.net/feed/	rss
+analysis	tech	Stratechery	https://stratechery.com/feed/	rss
+analysis	tech	The Pragmatic Engineer	https://newsletter.pragmaticengineer.com/feed	rss
+analysis	ai	Latent Space	https://www.latent.space/feed	rss
+analysis	ai	Ahead of AI	https://magazine.sebastianraschka.com/feed	rss
+analysis	ai	One Useful Thing	https://www.oneusefulthing.org/feed	rss
+analysis	ai	The Decoder	https://the-decoder.com/feed/	rss
+analysis	ai	Interconnects	https://www.interconnects.ai/feed	rss
+media	tech	Next	https://next.ink/feed/	rss
+media	tech	Numerama	https://www.numerama.com/feed/	rss
+media	tech	Le Monde Pixels	https://www.lemonde.fr/pixels/rss_full.xml	rss
+media	tech	Les Échos	https://services.lesechos.fr/rss/les-echos_tech-medias.xml	rss
+media	tech	L’Usine Digitale	https://www.usine-digitale.fr/rss/	rss
+media	tech	Maddyness	https://www.maddyness.com/feed/	rss
+media	tech	Les Numériques	https://www.lesnumeriques.com/rss.xml	rss
+media	tech	Frandroid	https://www.frandroid.com/feed	rss
+analysis	ai	Andrej Karpathy	https://karpathy.ai/	html
+analysis	ai	Simon Willison	https://simonwillison.net/atom/everything/	rss
+analysis	tech	Benedict Evans	https://www.ben-evans.com/benedictevans?format=rss	rss
+analysis	cyber	Brian Krebs	https://krebsonsecurity.com/feed/	rss
+analysis	cyber	Troy Hunt	https://www.troyhunt.com/rss/	rss
+analysis	tech	Jeff Geerling	https://www.jeffgeerling.com/blog.xml	rss
+media	tech	SpaceNews	https://spacenews.com/feed/	rss
+media	tech	BioPharma Dive	https://www.biopharmadive.com/feeds/news/	rss
+media	tech	Utility Dive	https://www.utilitydive.com/feeds/news/	rss
+media	cyber	The Record	https://therecord.media/feed	rss
+primary	tech	ESA	https://www.esa.int/rssfeed/Our_Activities/Space_Science	rss
