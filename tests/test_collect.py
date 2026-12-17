@@ -103,7 +103,7 @@ class FeedTest(unittest.TestCase):
         card = dict(original, title="Acme ouvre le stockage", summary="Acme ouvre un service.",
                     ai_checked=True)
         database = Mock()
-        database.prepare_collection.return_value = ([collect.FEEDS[3]], set(), [])
+        database.prepare_collection.return_value = ([collect.FEEDS[3]], set(), [], set())
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "feed.js"
             path.write_text(collect.PREFIX + "[];")
@@ -122,6 +122,29 @@ class FeedTest(unittest.TestCase):
         self.assertEqual(duplicates, [("https://arstechnica.com/acme", "abc")])
         self.assertTrue(cards[0]["ai_checked"])
         self.assertFalse(cards[1]["ai_checked"])
+
+        self.assertEqual(cards[1]["title"], uncertain["headline"])
+        self.assertEqual(cards[1]["source_title"], uncertain["headline"])
+        self.assertIsNone(cards[1]["summary"])
+
+    def test_update_publishes_source_when_generation_fails(self):
+        today = datetime.now(collect.PARIS).date().isoformat()
+        article = dict(self.item, date=today, published_at=None)
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "feed.js"
+            path.write_text(collect.PREFIX + "[];")
+            with (patch.dict(os.environ, SUPABASE_DB_URL=""),
+                  patch.object(collect, "OUTPUT", path),
+                  patch.object(collect, "FEEDS", [collect.FEEDS[3]]),
+                  patch("collect.fetch", return_value=[article]),
+                  patch("collect.prepare", return_value=Path("llama-server")),
+                  patch("collect.subprocess.Popen", return_value=Mock(poll=Mock(return_value=None))),
+                  patch("collect.wait_for_model", return_value=True),
+                  patch("collect.generate", side_effect=ValueError("Invalid generated fields"))):
+                collect.update(8, False)
+            cards = json.loads(path.read_text().removeprefix(collect.PREFIX).removesuffix(";"))
+        self.assertEqual(cards, [collect.source_card(article)])
+        self.assertIn("source_title", build_sql(cards))
 
     def test_import_matches_feed(self):
         cards = json.loads(collect.OUTPUT.read_text().removeprefix(collect.PREFIX).strip().removesuffix(";"))

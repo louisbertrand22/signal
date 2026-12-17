@@ -74,11 +74,11 @@ def insert_cards(conn, cards, model=None):
         conn.execute("""
             insert into public.ai_analysis
               (article_id, title, summary, impact_ceo, impact_dsi, generated, reviewed, model,
-               meaning, impact_board, ai_checked)
-            values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+               meaning, impact_board, ai_checked, source_title)
+            values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
         """, (card["id"], card["title"], card["summary"], card["CEO"], card["DSI"],
               card.get("generated", False), card.get("reviewed", False), model,
-              card.get("meaning"), card.get("board"), card.get("ai_checked", False)))
+              card.get("meaning"), card.get("board"), card.get("ai_checked", False), card.get("source_title")))
         total += 1
     return total
 
@@ -108,36 +108,55 @@ def prepare_collection(url, cards, feeds, preview, since):
                             where article_id = %(id)s and title = %(title)s and summary = %(summary)s
                               and (meaning is null or impact_board is null)
                         """, card)
+            if conn.execute("""
+                insert into public.signal_bootstrap (version) values (3)
+                on conflict do nothing returning version
+            """).fetchone():
+                conn.execute((MIGRATIONS / "20261216000400_article_duplicates.sql").read_text(encoding="utf-8"))
+            if conn.execute("""
+                insert into public.signal_bootstrap (version) values (4)
+                on conflict do nothing returning version
+            """).fetchone():
+                conn.execute((MIGRATIONS / "20261217000100_source_cards.sql").read_text(encoding="utf-8"))
             first_run = conn.execute("""
                 insert into public.signal_bootstrap (version) values (1)
                 on conflict do nothing returning version
             """).fetchone()
             if first_run:
                 print("Cartes locales importées :", insert_cards(conn, cards))
-            if conn.execute("""
-                insert into public.signal_bootstrap (version) values (3)
-                on conflict do nothing returning version
-            """).fetchone():
-                conn.execute((MIGRATIONS / "20261216000400_article_duplicates.sql").read_text(encoding="utf-8"))
         active = dict(conn.execute("select publisher, feed_url from public.sources where enabled").fetchall())
         known = {row[0] for row in conn.execute("select rtrim(url, '/') from public.articles")}
         if conn.execute("select to_regclass('public.article_duplicates') is not null").fetchone()[0]:
             known.update(row[0] for row in conn.execute(
                 "select source_url from public.article_duplicates"))
         recent = []
+        missing_titles = set()
         if not preview:
+            missing_titles = {row[0] for row in conn.execute("""
+                select rtrim(url, '/') from public.signal_feed where pending and source_title is null
+            """)}
             recent = [dict(id=id_, publisher=publisher, date=day.isoformat(), title=title, summary=summary)
                       for id_, publisher, day, title, summary in conn.execute("""
-                          select a.id, a.publisher, a.published_on, ai.title, ai.summary
-                          from public.articles a join public.ai_analysis ai on ai.article_id = a.id
-                          where a.published_on >= %s::date and (ai.reviewed or ai.ai_checked)
-                          order by a.published_on desc, a.id
+                          select id, publisher, date, title, coalesce(summary, '')
+                          from public.signal_feed
+                          where date >= %s::date and (not pending or source_title is not null)
+                          order by date desc, id
                       """, (since,))]
     # Retain the publisher/domain allowlist and parser associated with each feed.
     sources = [source for source in feeds if active.get(source[0]) == source[2]]
     for publisher in active.keys() - {source[0] for source in sources}:
         print("Source sans connecteur compatible :", publisher)
-    return sources, known, recent
+    return sources, known, recent, missing_titles
+
+
+def backfill_source_titles(url, titles):
+    with connect(url) as conn, conn.cursor() as cursor:
+        cursor.executemany("""
+            update public.ai_analysis ai set source_title = %s
+            from public.articles a
+            where ai.article_id = a.id and rtrim(a.url, '/') = %s
+              and ai.generated and not ai.reviewed and not ai.ai_checked and ai.source_title is null
+        """, [(title, link) for link, title in titles.items()])
 
 
 def publish(url, cards, duplicates):

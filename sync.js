@@ -49,7 +49,7 @@ async function readFeed() {
   }
   // Keep the API compatible while an existing database is being migrated.
   return rows.sort((a, b) => b.date.localeCompare(a.date)
-    || (Date.parse(b.published_at) || 0) - (Date.parse(a.published_at) || 0));
+    || (Date.parse(b.published_at) || 0) - (Date.parse(a.published_at) || 0)).map(displayArticle);
 }
 
 async function readProfile(id) {
