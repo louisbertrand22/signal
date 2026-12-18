@@ -20,7 +20,8 @@ if (url || key) {
     minify: true,
     define: { PROJECT_URL: JSON.stringify(url), PUBLIC_KEY: JSON.stringify(key) },
   });
-  page = page.replace('</body>', '<script src="sync.js"></script>\n</body>');
+  page = page.replace('<html lang="fr">', '<html lang="fr" data-live-feed>')
+    .replace('</body>', '<script id="live-sync" src="sync.js"></script>\n</body>');
 } else {
   try {
     await unlink('dist/sync.js');

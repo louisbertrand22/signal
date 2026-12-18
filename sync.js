@@ -57,8 +57,9 @@ refreshRanking = async () => {
 };
 
 async function readFeed() {
+  const signal = AbortSignal.timeout(10_000);
   const rows = await pages(() => db.from('signal_feed').select('*')
-    .order('date', { ascending: false }).order('id'));
+    .order('date', { ascending: false }).order('id').abortSignal(signal));
   if (rows.some(row => !/^[a-zA-Z0-9_-]+$/.test(row.id)
       || (row.published_at != null && !Number.isFinite(Date.parse(row.published_at)))
       || !Object.hasOwn(topics, row.topic) || !/^https:\/\//.test(row.url)
@@ -70,6 +71,14 @@ async function readFeed() {
     || (b.importance || 0) - (a.importance || 0)
     || (Date.parse(b.published_at) || 0) - (Date.parse(a.published_at) || 0)).map(displayArticle);
 }
+
+const startupFallback = 'Fil en direct indisponible. Les actualités enregistrées sont affichées.';
+let firstFeed = feedStarting ? readFeed() : null;
+firstFeed?.then(finishFeedStartup, () => {
+  if (!feedStarting) return;
+  notice.textContent = startupFallback;
+  finishFeedStartup();
+});
 
 async function readProfile(id) {
   const interactions = table => pages(() => db.from(table).select('article_id')
@@ -92,8 +101,11 @@ async function refresh() {
   loaded = false;
   updateMerge();
   try {
-    const [feed, profile] = await Promise.all([readFeed(), user ? readProfile(user.id) : null]);
+    const request = firstFeed || readFeed();
+    firstFeed = null;
+    const [feed, profile] = await Promise.all([request, user ? readProfile(user.id) : null]);
     if (version !== generation) return;
+    feedStarting = false;
     articles = feed;
     if (profile) Object.assign(state, profile);
     loaded = true;
@@ -103,8 +115,10 @@ async function refresh() {
     render();
   } catch {
     if (version === generation) {
-      notice.textContent = user ? 'Synchronisation indisponible. Rechargez la page pour réessayer.'
-        : 'Actualisation indisponible. Le dernier fil disponible reste affiché.';
+      if (notice.textContent !== startupFallback) {
+        notice.textContent = user ? 'Synchronisation indisponible. Rechargez la page pour réessayer.'
+          : 'Actualisation indisponible. Le dernier fil disponible reste affiché.';
+      }
     }
   }
 }

@@ -54,7 +54,24 @@ const state = {
   saved: new Set(Array.isArray(stored?.saved) ? stored.saved : []),
   page: 'feed', topic: 'all',
 };
-let articles = window.signalFeed.map(displayArticle);
+let feedStarting = document.documentElement.hasAttribute('data-live-feed');
+const bundledFeed = () => (window.signalFeed || []).map(displayArticle);
+let articles = feedStarting ? [] : bundledFeed();
+
+function finishFeedStartup(feed = bundledFeed()) {
+  if (!feedStarting) return;
+  feedStarting = false;
+  articles = feed;
+  render();
+}
+
+if (feedStarting) {
+  window.addEventListener('error', event => {
+    if (event.target?.id !== 'live-sync') return;
+    $('#notice').textContent = 'Fil en direct indisponible. Les actualités enregistrées sont affichées.';
+    finishFeedStartup();
+  }, true);
+}
 let syncAccount;
 let refreshRanking;
 let refreshFeed;
@@ -486,6 +503,12 @@ function updateActions(root) {
 
 // Preserve open carousels, focus and scroll position when the feed refreshes in the background.
 function renderCards(list) {
+  if (feedStarting) {
+    if (!stories.firstElementChild) {
+      stories.innerHTML = '<p class="empty" role="status">Chargement des dernières actualités…</p>';
+    }
+    return;
+  }
   const existing = new Map([...stories.querySelectorAll('.card')].map(node => [node.dataset.id, node]));
   const top = mobileLayout.matches ? main.getBoundingClientRect().top : 0;
   const anchor = stories.getBoundingClientRect().top < top
@@ -553,7 +576,7 @@ function render() {
     else button.removeAttribute('aria-current');
   });
   const list = visibleArticles();
-  $('#results').hidden = page !== 'explore';
+  $('#results').hidden = feedStarting || page !== 'explore';
   $('#results').textContent = `${list.length} résultat${list.length > 1 ? 's' : ''}`;
   for (const action of ['saved', 'liked']) {
     $('#' + action + '-total').textContent = articles.filter(a => state[action].has(a.id)).length;
@@ -621,8 +644,8 @@ main.addEventListener('touchend', async () => {
   pull.textContent = 'Actualisation…';
   try {
     if (refreshFeed) await refreshFeed();
-    else {
-      articles = window.signalFeed.map(displayArticle);
+    else if (!feedStarting) {
+      articles = bundledFeed();
       render();
       notify('Mode local · Actualités enregistrées sur l’appareil');
     }

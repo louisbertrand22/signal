@@ -16,7 +16,9 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
     entryPoints: ['sync.js'], bundle: true, write: false,
     define: { PROJECT_URL: JSON.stringify(project), PUBLIC_KEY: JSON.stringify('sb_publishable_test') },
   });
-  const html = (await readFile('index.html', 'utf8')).replace('</body>', '<script src="sync.js"></script></body>');
+  const html = (await readFile('index.html', 'utf8'))
+    .replace('<html lang="fr">', '<html lang="fr" data-live-feed>')
+    .replace('</body>', '<script id="live-sync" src="sync.js"></script></body>');
   const article = {
     id: 'live', title: 'Une actu de test', publisher: 'Alibaba Cloud', topic: 'tech',
     date: '2026-12-16', published_at: '2026-12-16T18:46:05Z', url: 'https://example.org/news',
@@ -35,6 +37,8 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
   const liked = new Set();
   let sourceLikes = 0;
   let rankingOffline = false;
+  let feedOffline = false;
+  const initialFeed = Promise.withResolvers();
   const errors = [];
   let azureEnabled = false;
   let oauth;
@@ -44,7 +48,7 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
   page.setDefaultTimeout(7500);
   page.on('pageerror', e => errors.push(e.message));
   await page.routeWebSocket(/.*/, ws => ws.close());
-  await page.route('**/*', route => {
+  await page.route('**/*', async route => {
     const req = route.request();
     const url = new URL(req.url());
     const path = url.pathname;
@@ -67,9 +71,13 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
     }
     if (path === '/auth/v1/user') return route.fulfill({ json: user });
     if (path === '/auth/v1/logout') return route.fulfill({ status: 204 });
-    if (path === '/rest/v1/signal_feed') return route.fulfill({ json: [
-      article, sourceCard, { ...article, id: 'alternate', grouped_into: 'live' },
-    ] });
+    if (path === '/rest/v1/signal_feed') {
+      await initialFeed.promise;
+      if (feedOffline) return route.fulfill({ status: 503, json: {} });
+      return route.fulfill({ json: [
+        article, sourceCard, { ...article, id: 'alternate', grouped_into: 'live' },
+      ] });
+    }
     if (path === '/rest/v1/signal_watch') return route.fulfill({ json: [{
       checked_at: '2026-12-16T18:46:05Z', report: { publisher: 'X', url: 'https://x.com', note: 'Inaccessible', total: 0 },
     }] });
@@ -97,6 +105,11 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
   await page.goto(origin + '#error=access_denied&error_description=Cancelled');
   await page.getByText(/Connexion annulée/).waitFor();
   await page.locator('#account [data-close]').click();
+  await page.getByText('Chargement des dernières actualités…').waitFor();
+  assert.equal(await page.locator('#stories .card, #latest button').count(), 0);
+  initialFeed.resolve();
+  await page.locator('#stories .card[data-id=live]').waitFor();
+  assert.equal(await page.locator('#stories .card').first().getAttribute('data-id'), 'live');
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.locator('html[data-theme=dark]').waitFor();
   await page.emulateMedia({ colorScheme: 'light' });
@@ -220,6 +233,12 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
   await page.locator('#logout').click();
   await page.waitForFunction(() => window.signalUser === null);
   await card.waitFor();
+
+  feedOffline = true;
+  await page.reload();
+  await page.getByText('Fil en direct indisponible. Les actualités enregistrées sont affichées.').waitFor();
+  await page.locator('#stories .card').first().waitFor();
+  assert.equal(await card.count(), 0);
   assert.deepEqual(errors, []);
 });
 
