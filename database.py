@@ -159,6 +159,16 @@ def prepare_collection(url, cards, feeds, preview, since):
                 where s.article_id = a.id and (s.brief is null or
                   (s.generated and not s.reviewed and s.brief->>'origin' in ('source', 'ai')))
             """, (Jsonb(editions),))
+            # Backfill only the missing paragraph on matching archived facts.
+            conn.execute("""
+                update public.ai_analysis s
+                set brief = s.brief || jsonb_build_object('analyse', e.brief->'analyse')
+                from public.articles a join jsonb_to_recordset(%s) as e(id text, url text, brief jsonb)
+                    on a.id = e.id and a.url = e.url
+                where s.article_id = a.id and s.brief->>'origin' = 'archive'
+                  and s.brief->>'faits' = e.brief->>'faits'
+                  and s.brief->>'analyse' is null and e.brief->>'analyse' is not null
+            """, (Jsonb(editions),))
             # Enrol newly configured feeds once. Never re-enable a disabled source.
             with conn.cursor() as cursor:
                 cursor.executemany("""

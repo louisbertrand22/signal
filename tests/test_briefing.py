@@ -18,10 +18,16 @@ class EditorialTest(unittest.TestCase):
 
     def test_existing_dossiers(self):
         local = json.loads(collect.OUTPUT.read_text().removeprefix(collect.PREFIX).strip().removesuffix(";"))
+        analyses = set()
         for row in local + briefing.archives():
             if row.get("brief", {}).get("origin") != "archive":
                 continue
             self.assertTrue(all(row["brief"][key] for key in briefing.FIELDS))
+            analysis = row["brief"]["analyse"]
+            self.assertNotIn(analysis, analyses)
+            analyses.add(analysis)
+            self.assertNotEqual(analysis, row["brief"]["faits"])
+            self.assertGreaterEqual(analysis.count("."), 2)
             self.assertEqual(row["brief"]["references"]["faits"], row["url"])
             self.assertEqual(briefing.photo(row["url"], row["image_url"]), row["image_url"])
 
@@ -34,17 +40,35 @@ class EditorialTest(unittest.TestCase):
             self.assertIsNone(briefing.photo(url, src))
 
     def test_unknown_numbers_and_rejected_prose(self):
-        output = {key: "Les détails pour le service " + key for key in briefing.FIELDS}
-        output["valeur"] = "La réduction atteint 37 % pour les clients."
+        output = dict(faits="Apple et Micron annoncent un accord de fourniture de mémoire.",
+                      analyse="Apple pourrait réserver la mémoire de ses appareils à l’avance. "
+                              "Les volumes livrés dépendraient encore de la cadence des usines de Micron.",
+                      messages="Vérifier les délais de livraison avant de modifier les commandes.",
+                      si="Tester la compatibilité de 37 appareils.")
         for valid in (True, False):
             ask = Mock(side_effect=[output, {"faits_fideles": valid, "analyse_utile": True}])
             with patch("briefing.read_page", return_value=(None, "")):
                 card = collect.source_card(self.apple)
                 briefing.enrich(self.apple, card, ask)
-            self.assertIsNone(card["brief"]["valeur"])
-            self.assertEqual(bool(card["brief"]["critique"]), valid)
+            self.assertIsNone(card["brief"]["si"])
+            self.assertEqual(bool(card["brief"]["analyse"]), valid)
+            self.assertEqual(card["brief"]["origin"], "ai" if valid else "source")
             self.assertTrue(card["brief"]["references"]["entreprise"].startswith("https://"))
             self.assertFalse(card["ai_checked"])
+
+        for analysis in ("", "Un changement majeur pour les entreprises.", output["faits"] * 2,
+                         output["analyse"] + " La livraison prendra 37 jours."):
+            ask = Mock(return_value=dict(output, analyse=analysis))
+            self.assertEqual(briefing.generate(self.apple, "", ask), {})
+            self.assertEqual(ask.call_count, 1)
+        for invalid in (dict(messages="L’observation précise serait que le tri pourrait être plus rapide."),
+                        dict(faits="Le tri sélectionne les alertes, garantissant une correction rapide."),
+                        dict(messages="Comparer le temps entre l’arrivée au cinéma et l’entrée en salle pour chaque type de billet.")):
+            ask = Mock(return_value={**output, **invalid})
+            self.assertEqual(briefing.generate(self.apple, "", ask), {})
+            self.assertEqual(ask.call_count, 1)
+        ask = Mock(side_effect=[output, {"faits_fideles": True, "analyse_utile": False}])
+        self.assertEqual(briefing.generate(self.apple, "", ask), {})
 
     def test_date_domain_and_tracking(self):
         data = b"""<rss version="2.0"><channel><item><title>News about a chip</title>
