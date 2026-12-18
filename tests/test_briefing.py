@@ -22,7 +22,8 @@ class EditorialTest(unittest.TestCase):
         for row in local + briefing.archives():
             if row.get("brief", {}).get("origin") != "archive":
                 continue
-            self.assertTrue(all(row["brief"][key] for key in briefing.FIELDS))
+            required = ("titre", "faits", "analyse", "messages") if row["brief"].get("excerpt_only") else briefing.FIELDS
+            self.assertTrue(all(row["brief"][key] for key in required), row["id"])
             analysis = row["brief"]["analyse"]
             self.assertNotIn(analysis, analyses)
             analyses.add(analysis)

@@ -1678,5 +1678,551 @@
       "entreprise": "Le texte émane d’une commission démocrate mise en place en 2025. Il concerne les entreprises qui développent ou utilisent des systèmes d’IA aux États-Unis.",
       "nature": "Proposition politique"
     }
+  },
+  {
+    "id": "ac8581b91ffff254d48e",
+    "url": "https://www.alibabacloud.com/blog/happywan-and-wan3-0-launch-on-alibaba-cloud-ai-gateway_603913",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Alibaba Cloud ajoute deux options de création vidéo",
+      "faits": "Alibaba Cloud annonce l’arrivée de HappyWan et Wan3.0 sur sa passerelle AI Gateway.",
+      "analyse": "Une équipe vidéo pourrait soumettre la même scène aux deux modèles depuis un point d’accès commun. Le moins cher à chaque essai peut devenir le plus coûteux si la scène doit être refaite plusieurs fois pour respecter le scénario.",
+      "messages": "Comparer le coût par séquence validée, retouches et essais rejetés compris.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "aa11cd67b12e6f1f01fc",
+    "url": "https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Micron mise sur la fabrication de puces dans l’État de New York",
+      "faits": "CNBC décrit un projet de 100 milliards de dollars de Micron dans une région historiquement industrielle.",
+      "analyse": "Un chantier de cette ampleur peut d’abord profiter aux entreprises de construction. Les emplois durables liés à la fabrication des puces dépendront ensuite des lignes réellement ouvertes et des compétences disponibles sur place. L’enveloppe annoncée ne donne pas le montant déjà dépensé dans la région.",
+      "messages": "Suivre les commandes locales et les embauches permanentes à chaque phase du projet.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "e297fc9192f6624ce790",
+    "url": "https://arstechnica.com/space/2026/12/rocket-report-europe-reuse-plans-keep-flailing-can-we-fix-the-launch-crisis/",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Pourquoi l’Europe peine à réutiliser ses fusées",
+      "faits": "Ars Technica revient sur les difficultés des projets européens de réutilisation et sur les besoins de lancement.",
+      "analyse": "Récupérer un étage de fusée ne fait économiser un lancement que si sa remise en état coûte moins cher que la construction d’un étage neuf. Si les inspections durent plusieurs mois, la flotte risque aussi de manquer de véhicules disponibles pour les missions suivantes.",
+      "messages": "Mesurer le coût et le délai entre la récupération d’un étage et son prochain vol.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "2c99498adffc5182c031",
+    "url": "https://therecord.media/british-brands-report-wave-of-christmas-breaches",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Une vague d’incidents informatiques touche des marques britanniques",
+      "faits": "The Record rapporte que plus de vingt marques ont été touchées en dix jours à l’approche de Noël.",
+      "analyse": "Un client qui attend plusieurs colis peut recevoir des messages plausibles au nom de différentes enseignes. Les signalements rapprochés compliquent le tri entre avis authentiques et tentatives de fraude. Ils ne prouvent pas que les incidents ont une origine commune.",
+      "messages": "Consulter les avis de chaque marque depuis son site et vérifier quelles données sont concernées.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "66c1a34dcbeab010ba6e",
+    "url": "https://www.theinformation.com/briefings/alibabas-annualized-revenue-ai-products-crosses-4-5-billion",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Les revenus de l’IA chez Alibaba franchissent un seuil",
+      "faits": "Selon The Information, les revenus annualisés des produits d’IA d’Alibaba dépassent 4,5 milliards de dollars.",
+      "analyse": "Annualiser revient à projeter un rythme de ventes récent sur une année. Si un gros client a concentré ses achats sur la période observée, la projection peut dépasser les recettes que le groupe réalisera sur douze mois. Elle ne renseigne pas non plus sur le coût des calculs fournis.",
+      "messages": "Comparer cette projection aux revenus encaissés sur plusieurs trimestres et aux dépenses de calcul.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "6042733aae2d2744fac3",
+    "url": "https://www.lesnumeriques.com/intelligence-artificielle/elon-musk-sa-colossale-centrale-ia-pollue-19-fois-plus-que-permis-son-entreprise-attaque-le-chercheur-qui-l-a-reperee-n269781.html",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Les émissions d’une centrale alimentant l’IA sont contestées",
+      "faits": "Les Numériques rapporte une estimation d’émissions équivalant à 19 fois le niveau autorisé et une contestation de l’entreprise d’Elon Musk.",
+      "analyse": "Pour apprécier ce chiffre, il faut savoir si l’étude et le permis portent sur les mêmes installations et la même durée. Une mesure prise lors d’un pic et une moyenne sur l’année peuvent conduire à des conclusions différentes. Le désaccord laisse ouverte la question des mesures correctives éventuelles.",
+      "messages": "Rapprocher le périmètre du permis, la période de mesure et les résultats d’un contrôle indépendant.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "93c9b132b2917bd27e50",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-18/singapore-banks-suffer-44-billion-rout-as-ai-lending-fears-grow",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Les banques de Singapour reculent en Bourse sur fond de craintes liées à l’IA",
+      "faits": "Bloomberg fait état d’une baisse de 44 milliards de dollars de la valeur boursière des banques de Singapour dans un contexte d’inquiétudes sur les prêts liés à l’IA.",
+      "analyse": "Des investisseurs peuvent vendre leurs actions s’ils redoutent que des emprunteurs peinent à rembourser leurs projets d’IA. La baisse du cours traduit alors leur anticipation du risque. Elle ne signifie pas que les banques ont déjà perdu ce montant sur les prêts accordés.",
+      "messages": "Examiner les montants prêtés aux projets concernés, les impayés et les provisions de chaque banque.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "a1ee70686af9263910d8",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-18/japan-s-renesas-to-buy-us-software-firm-aras-for-2-25-billion",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Renesas prévoit de racheter l’éditeur de logiciels Aras",
+      "faits": "Bloomberg rapporte un projet d’acquisition d’Aras par le groupe japonais Renesas pour 2,25 milliards de dollars.",
+      "analyse": "Un fabricant de puces qui possède aussi des outils logiciels pourrait intervenir plus tôt dans les choix de conception de ses clients. Pour une équipe qui travaille avec plusieurs fournisseurs, l’intérêt du rapprochement dépendra de la compatibilité des logiciels avec les composants concurrents.",
+      "messages": "Vérifier le calendrier de finalisation et les engagements de compatibilité pris auprès des clients d’Aras.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "7746de6878ba81a6a938",
+    "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Thinking Machines ouvre un essai limité de son modèle en temps réel",
+      "faits": "Selon TechCrunch, le modèle devient accessible à un groupe restreint environ sept mois après sa première présentation.",
+      "analyse": "Un assistant qui répond pendant une conversation doit pouvoir suivre une correction sans repartir de zéro. Une démonstration isolée renseigne peu sur cette capacité lorsque les échanges se prolongent ou que le réseau ralentit. Seuls les participants à l’essai peuvent pour l’instant l’évaluer directement.",
+      "messages": "Mesurer le délai de réponse et les corrections perdues pendant des échanges prolongés.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "5eb8fac4063efce300d8",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-18/baillie-gifford-raises-anthropic-stake-stays-bullish-on-nvidia",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Baillie Gifford renforce sa participation dans Anthropic",
+      "faits": "Selon Bloomberg, le gestionnaire augmente sa participation dans Anthropic et reste optimiste sur NVIDIA.",
+      "analyse": "Ces deux positions exposent le portefeuille à des étapes différentes du même investissement. Un concepteur de modèles achète de la puissance de calcul que vendent les fournisseurs de puces. Si la demande ralentit, les deux activités pourraient souffrir ensemble, même si leurs revenus proviennent de clients différents.",
+      "messages": "Évaluer la part du portefeuille qui dépend d’une poursuite des dépenses de calcul.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "46e102dd84ea8b6c4035",
+    "url": "https://arxiv.org/abs/2612.27779",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Une prépublication explore l’apprentissage quantique interactif",
+      "faits": "Des chercheurs présentent sur arXiv une approche qui associe un mécanisme récurrent au contrôle de l’intrication quantique.",
+      "analyse": "Dans une suite de décisions, la mémoire des étapes précédentes pourrait aider le système à adapter le traitement suivant. Pour attribuer un éventuel progrès à la partie quantique, il faudrait mesurer ce qu’obtient une méthode classique dotée d’une mémoire comparable. Le dépôt sur arXiv laisse cette comparaison à examiner.",
+      "messages": "Comparer les résultats à tâche identique en comptant les ressources nécessaires aux deux méthodes.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "01ca888760d9f9790fd1",
+    "url": "https://www.alibabacloud.com/blog/stop-being-the-go-between-for-ai-human-agent-teamwork-with-qoderwake-groups_603914",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "QoderWake Groups réunit humains et agents dans un espace partagé",
+      "faits": "Alibaba Cloud présente un outil pour faire travailler plusieurs agents et leurs utilisateurs dans un même groupe.",
+      "analyse": "Un développeur pourrait demander à un agent de préparer une modification et à un autre de la vérifier sans retransmettre le contexte à chaque étape. Si le premier se trompe, le second risque aussi de reprendre son hypothèse. Il faut pouvoir retrouver la demande initiale et la personne qui a validé le résultat.",
+      "messages": "Vérifier qu’un membre du groupe peut identifier et annuler une décision prise par erreur.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "49d3192a83baa81345f6",
+    "url": "https://www.theinformation.com/briefings/new-york-city-council-passes-law-regulating-amazon-deliveries",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "New York vote un encadrement des livraisons d’Amazon",
+      "faits": "The Information rapporte que le conseil municipal de New York a adopté un texte sur les livraisons d’Amazon.",
+      "analyse": "Le vote précise la direction prise par la ville pour encadrer la livraison sous-traitée. Si les responsabilités changent, le donneur d’ordre et ses prestataires pourraient devoir revoir leurs contrats. La date du vote ne suffit pas à fixer celle des premières obligations.",
+      "messages": "Vérifier la date d’entrée en vigueur et les responsabilités prévues pour chaque intervenant.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "21b3cb183fdf5a4e73dd",
+    "url": "https://www.cnbc.com/2026/12/17/schwab-says-thinkorswim-outage-is-due-to-suspicious-activity-found-during-cybersecurity-review.html",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Charles Schwab explique la panne de Thinkorswim",
+      "faits": "Selon CNBC, Charles Schwab relie l’interruption de sa plateforme de courtage à une activité suspecte repérée lors d’un contrôle de sécurité.",
+      "analyse": "Pendant une interruption, un investisseur peut ignorer si un ordre envoyé juste avant la panne a été exécuté. Le transmettre à nouveau sans confirmation risquerait de doubler sa position. Le signalement d’une activité suspecte ne permet pas à lui seul de conclure à un vol de données.",
+      "messages": "Contrôler l’historique des ordres et les confirmations du courtier avant de renouveler une instruction.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "6336f4b7be6d8b1f50ab",
+    "url": "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Des clients de Mercor suspendent des projets après un incident de sécurité",
+      "faits": "Mercor a reconnu ces suspensions, rapporte TechCrunch. L’annonce ne précise pas ici quand les travaux reprendront.",
+      "analyse": "Un client qui confie des données à un prestataire peut devoir interrompre ses propres travaux pendant que celui-ci enquête. Même si le service fonctionne encore, la reprise peut dépendre de la capacité à déterminer quels accès ont été touchés. Une suspension ne signifie pas forcément la perte du contrat.",
+      "messages": "Identifier les projets concernés et les garanties demandées par chaque client pour reprendre le travail.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "95676a7ec439b74439c5",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-17/nvidia-touts-13-billion-hugging-face-deal-amid-huang-scrutiny",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "NVIDIA défend son opération avec Hugging Face",
+      "faits": "Bloomberg rapporte que NVIDIA met en avant une opération de 13 milliards de dollars avec Hugging Face alors que Jensen Huang fait l’objet d’un examen attentif.",
+      "analyse": "Les équipes qui utilisent Hugging Face pour essayer des modèles sur différents matériels ont intérêt à conserver ce choix. Un rapprochement avec NVIDIA pourrait privilégier certains outils dans les exemples ou les intégrations. Le montant de l’opération ne permet pas de prédire une telle évolution.",
+      "messages": "Suivre la prise en charge des autres matériels et les conditions d’accès aux modèles.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "dc9ca9e2892dbc61e61d",
+    "url": "https://www.cnbc.com/2026/12/17/anthropic-claude-quick-write-voice-mode.html",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Anthropic étend les fonctions vocales de Claude",
+      "faits": "CNBC rapporte l’annonce de nouvelles fonctions vocales, dont Quick Write, quelques jours après le lancement de Skydive par OpenAI.",
+      "analyse": "Dicter un brouillon peut aider à rédiger un message loin du clavier. Pour un compte rendu qui comporte des noms propres ou des montants, la correction des erreurs de transcription peut absorber le temps gagné. La proximité des deux annonces ne dit rien de la qualité respective des outils.",
+      "messages": "Comparer le temps nécessaire pour produire un texte prêt à envoyer, relecture comprise.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "19655416972b3f5d4a84",
+    "url": "https://www.lesnumeriques.com/objet-connecte/govee-une-faille-de-securite-exposait-37-millions-d-objets-connectes-et-votre-adresse-mais-tout-ne-sera-pas-regle-avant-2027-n269770.html",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Une faille chez Govee exposait des appareils et des adresses",
+      "faits": "Selon Les Numériques, 37 millions d’objets connectés étaient exposés et certains correctifs ne sont attendus qu’en 2027.",
+      "analyse": "Associer un appareil à une adresse relie une faiblesse informatique à un domicile précis. Un propriétaire a donc besoin de savoir si son modèle reste exposé, même après une annonce de correction générale. Le nombre d’appareils potentiellement concernés ne mesure pas le nombre de foyers effectivement touchés.",
+      "messages": "Vérifier les avis du fabricant pour la référence exacte et la version installée de chaque appareil.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "445462b4d032ce410191",
+    "url": "https://www.frandroid.com/marques/3369797_lenovo-lance-une-boite-de-300-g-qui-fait-tourner-des-ia-de-125-milliards-de-parametres",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Lenovo présente un boîtier compact pour exécuter des modèles d’IA",
+      "faits": "Frandroid décrit un appareil de 300 grammes capable de faire fonctionner des modèles comptant jusqu’à 125 milliards de paramètres.",
+      "analyse": "Un boîtier dédié pourrait permettre de traiter des documents à proximité du poste de travail. La taille maximale du modèle indique ce que la machine peut charger, sans préciser à quelle vitesse elle répondra. Un modèle plus petit pourrait donc rester préférable pour une conversation fluide.",
+      "messages": "Mesurer le délai avant la première réponse et la qualité sur les documents réellement utilisés.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "dd2636b538bb0e657c46",
+    "url": "https://www.ft.com/content/f52c7fca-9a64-40e5-a237-71c60d5e36ba",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Que peut apporter l’IA dans une usine ?",
+      "faits": "Le Financial Times examine le passage de l’IA aux ateliers de production. L’extrait disponible ne documente pas de contrat particulier.",
+      "analyse": "Sur une ligne de production, une alerte erronée peut immobiliser plusieurs postes en même temps. Un système de contrôle qui détecte davantage de défauts pourrait donc aussi faire perdre du temps si les opérateurs doivent vérifier trop de fausses alertes. Le bilan dépend du coût de chaque type d’erreur.",
+      "messages": "Comparer les défauts évités aux arrêts inutiles sur une ligne pilote.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "1469eee7245802b591ff",
+    "url": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Pocket prépare un agent pour automatiser le travail",
+      "faits": "Selon TechCrunch, Pocket revendique 600 000 appareils vendus et prépare le lancement d’un agent destiné aux tâches professionnelles.",
+      "analyse": "Pocket pourrait proposer son nouvel outil à des personnes qui utilisent déjà ses appareils. Mais passer de la capture d’informations à l’exécution d’une tâche suppose que l’utilisateur accepte de déléguer des actions et d’ouvrir des accès. Les ventes cumulées ne donnent donc pas le nombre de futurs utilisateurs de l’agent.",
+      "messages": "Suivre les activations puis les tâches réellement déléguées par les utilisateurs réguliers.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "c8211d830694383dd428",
+    "url": "https://next.ink/274561/passer-root-en-un-clin-doeil-encore-une-sale-faille-dans-le-noyau-linux/",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Linux fait face à une nouvelle faille d’élévation de privilèges",
+      "faits": "Next rapporte une vulnérabilité du noyau Linux qui peut donner accès aux droits d’administration du système.",
+      "analyse": "Sur une machine partagée, les droits limités d’un compte servent à protéger les fichiers et les applications des autres utilisateurs. Si cette séparation cède, le risque peut s’étendre à toute la machine. L’exposition dépend notamment du noyau effectivement utilisé et des correctifs du distributeur.",
+      "messages": "Comparer les versions en service aux avis des distributeurs et vérifier les mises à jour appliquées.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "91f49ab01fbec99142d6",
+    "url": "https://www.utilitydive.com/news/louisiana-psc-approves-52-gw-entergy-gas-plants-for-meta-data-center-campu/886172/",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "La Louisiane autorise sept centrales à gaz pour Meta",
+      "faits": "Selon Utility Dive, les régulateurs de Louisiane ont approuvé sept projets de centrales à gaz d’Entergy destinées à alimenter les installations de Meta.",
+      "analyse": "Un centre de données peut avoir besoin d’électricité avant que les nouvelles centrales soient raccordées. Si les calendriers divergent dans l’autre sens, le fournisseur pourrait financer des capacités encore inutilisées. L’autorisation ne précise pas à elle seule qui supporterait le coût de ce décalage.",
+      "messages": "Comparer les échéances de raccordement et les engagements d’achat d’électricité de Meta.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "1b73e2cca2d743db2d7c",
+    "url": "https://techcrunch.com/2026/12/17/crux-raises-100m-series-c-to-help-finance-energy-for-the-ai-buildout/",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Crux lève 100 millions de dollars pour le financement de l’énergie",
+      "faits": "TechCrunch rapporte une levée de fonds de série C destinée à soutenir l’activité de Crux face aux besoins énergétiques de l’IA.",
+      "analyse": "Un producteur d’énergie peut avoir trouvé un acheteur sans avoir encore réuni les fonds pour construire son installation. Un intermédiaire comme Crux pourrait aider à combler cet écart. L’argent levé par Crux pour sa propre activité ne correspond cependant pas au montant déjà versé aux projets.",
+      "messages": "Suivre les projets qui obtiennent un financement définitif puis commencent leurs travaux.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "df4c7e3043852d3a1b08",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-17/-acquihire-deals-must-face-antitrust-scrutiny-us-agencies-say",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Les autorités américaines s’intéressent aux rachats visant des équipes",
+      "faits": "Selon Bloomberg, des agences américaines estiment que les opérations destinées à recruter une équipe par acquisition doivent faire l’objet d’un examen concurrentiel.",
+      "analyse": "Une jeune entreprise peut rester juridiquement indépendante tout en perdant les personnes qui développent son produit. Si elle ne peut plus le commercialiser, un concurrent peut disparaître du marché sans rachat complet. L’effet dépend des compétences et des droits qui restent dans l’entreprise.",
+      "messages": "Examiner les équipes transférées, les licences accordées et la capacité du vendeur à poursuivre son activité.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "f22d05d4be80f1e0889a",
+    "url": "https://arstechnica.com/tech-policy/2026/12/tiktok-fined-2-billion-largest-yet-under-strict-eu-tech-law/",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "TikTok sanctionné au titre de la réglementation européenne du numérique",
+      "faits": "Ars Technica rapporte une amende dont le montant est évalué à 2 milliards de dollars et la présente comme la plus élevée à ce jour sous cette réglementation.",
+      "analyse": "Pour une plateforme, une sanction peut peser sur le budget immédiat. Si la décision exige aussi de modifier la conception du service, les conséquences peuvent se prolonger à chaque mise à jour. Le montant seul ne permet pas de savoir quelles fonctionnalités devront évoluer.",
+      "messages": "Lire les mesures correctives, les délais et les voies de recours attachés à la décision.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "e501facf08d810115e60",
+    "url": "https://techcrunch.com/2026/12/17/readwise-books-launches-its-all-in-one-alternative-to-kindle-and-goodreads/",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Readwise Books veut réunir lecture et suivi des livres",
+      "faits": "TechCrunch présente Readwise Books comme une solution de remplacement à la fois pour Kindle et pour Goodreads.",
+      "analyse": "Un lecteur pourrait passer de sa liste de livres à ses annotations sans changer d’application. Le bénéfice serait plus faible s’il devait ressaisir l’historique de ses lectures ou perdre l’accès à certains ouvrages achetés ailleurs. La possibilité de récupérer ses données devient donc centrale.",
+      "messages": "Essayer d’importer puis d’exporter une bibliothèque avec ses notes et ses marque-pages.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "51750de13d763d7bcdea",
+    "url": "https://www.numerama.com/tech/2403697-mistral-publie-deux-nouveaux-modeles-dia-en-torrent-258-go-et-63-go-a-telecharger.html",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Mistral 5 arrive en deux tailles",
+      "faits": "Numerama rapporte la disponibilité de deux modèles comptant respectivement 95 et 422 milliards de paramètres.",
+      "analyse": "Un modèle plus volumineux peut demander davantage de mémoire et limiter le nombre de requêtes traitées simultanément. Pour un service client qui répond à beaucoup de demandes similaires, la petite version pourrait être plus économique si elle résout autant de dossiers. Le nombre de paramètres ne suffit pas à les départager.",
+      "messages": "Comparer le coût par dossier résolu et le temps d’attente aux heures de pointe.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "81d2fd499ca1e726b138",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-answering-machine-detection/",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Amazon Connect étend la détection des répondeurs",
+      "faits": "AWS annonce que la détection des répondeurs couvre désormais tous les appels sortants dans Amazon Connect.",
+      "analyse": "Un centre de contact pourrait éviter de mobiliser un conseiller lorsqu’un appel arrive sur une messagerie. Mais une personne qui répond après une courte hésitation pourrait aussi être prise pour un répondeur. Une baisse du temps passé en ligne pourrait alors masquer des contacts perdus.",
+      "messages": "Mesurer combien de personnes ont été classées à tort comme des répondeurs.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "faadf24298c21ef8eda2",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-visibility-ai-agents-self-service-chat-traces-flow-logs/",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Amazon Connect permet de retracer le parcours d’un échange avec une IA",
+      "faits": "AWS ouvre l’accès aux traces des agents IA et aux journaux des étapes du dialogue pour les conversations en libre-service.",
+      "analyse": "Quand un client reçoit une réponse erronée, le problème peut venir d’une demande mal comprise ou d’une étape qui a renvoyé le mauvais dossier. Reconstituer le parcours aiderait à corriger la bonne étape. Ces traces peuvent aussi contenir des informations personnelles qu’il faudra protéger.",
+      "messages": "Rejouer une demande anonymisée et vérifier qui peut consulter les données enregistrées.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "5beef147a7815df46333",
+    "url": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "NVIDIA présente l’usage d’agents pour créer des simulations",
+      "faits": "NVIDIA décrit comment des développeurs utilisent des agents d’IA pour passer d’une idée à une simulation dans Omniverse.",
+      "analyse": "Un ingénieur pourrait explorer plusieurs dispositions d’un atelier avant de déplacer des machines. Une scène convaincante à l’écran peut cependant reposer sur des distances ou des temps de déplacement erronés. Plus les variantes sont faciles à produire, plus il importe de vérifier les hypothèses communes à toutes.",
+      "messages": "Comparer les résultats d’une simulation aux mesures d’un atelier déjà en fonctionnement.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "4e7a0194f643cd3eaf96",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-server-access-logs-field-selection-cloudwatch",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "AWS permet de choisir les champs des journaux d’accès S3",
+      "faits": "Les utilisateurs de CloudWatch peuvent sélectionner les informations enregistrées dans les journaux d’accès serveur d’Amazon S3.",
+      "analyse": "Écarter des champs rarement utilisés pourrait réduire le volume de données facturé. Mais si l’équipe retire un identifiant indispensable pour relier plusieurs accès, elle risque de ne plus pouvoir reconstituer un incident ancien. Elle ne pourra pas recréer après coup un champ qui n’a jamais été enregistré.",
+      "messages": "Rejouer une enquête connue avec les seuls champs que l’équipe prévoit de conserver.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "573b9c4505cf02a0f74a",
+    "url": "https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Google crée un fonds pour vérifier des idées proposées par l’IA",
+      "faits": "Google annonce un financement destiné à aider les scientifiques à évaluer des pistes de recherche générées par l’IA.",
+      "analyse": "Une équipe peut produire des hypothèses bien plus vite qu’elle ne peut les mettre à l’épreuve. Financer leur vérification pourrait donc aider à écarter rapidement les pistes fragiles. Compter uniquement les résultats positifs ferait perdre de vue la valeur d’une hypothèse réfutée qui évite d’autres travaux inutiles.",
+      "messages": "Suivre les résultats publiés, y compris les réfutations et les tentatives de reproduction.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "63218c0a6031bd3ff14b",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/database-cluster-groups-aurora-postgresql-preview",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "AWS teste le regroupement de bases Aurora PostgreSQL",
+      "faits": "AWS propose en avant-première des groupes de clusters de bases de données pour Amazon Aurora PostgreSQL.",
+      "analyse": "Une équipe qui gère plusieurs ensembles de bases pourrait les organiser selon les applications qu’ils servent. Avant de s’appuyer sur ces regroupements pour l’exploitation, elle doit savoir quelles opérations restent individuelles. Une erreur appliquée à tout un groupe pourrait toucher plusieurs services simultanément.",
+      "messages": "Vérifier sur des bases de test le périmètre des opérations et la possibilité de les annuler.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "928a1ed3c98153439bfd",
+    "url": "https://blog.google/products-and-platforms/platforms/google-play/2026-wrapped/",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Google Play fait le bilan de ses outils de découverte en 2026",
+      "faits": "Google présente les nouveautés introduites en 2026 pour aider les utilisateurs à découvrir des applications et les éditeurs à toucher leur public.",
+      "analyse": "Une présentation plus visible dans la boutique peut attirer davantage de visiteurs sur la fiche d’une application. Si cette présentation crée une attente que le produit ne satisfait pas, les installations peuvent augmenter sans que davantage de personnes reviennent. L’éditeur doit pouvoir suivre ce qui se passe après le téléchargement.",
+      "messages": "Comparer le retour des utilisateurs selon le parcours qui les a conduits à l’application.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "bbeffd786efe155fe774",
+    "url": "https://blog.google/company-news/outreach-and-initiatives/google-org/wellstar-small-talk-georgia-literacy/",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Google.org soutient l’apprentissage de la lecture en Géorgie",
+      "faits": "Google.org annonce son soutien à une initiative consacrée à la lecture chez les jeunes enfants dans l’État américain de Géorgie.",
+      "analyse": "Un programme qui touche les familles tôt pourrait leur donner davantage d’occasions de lire avec leurs enfants. Le nombre de familles rencontrées renseigne sur la portée du programme, tandis que la régularité des activités indique si elles se poursuivent à la maison. L’annonce seule ne documente pas de progrès de lecture.",
+      "messages": "Examiner la participation dans la durée et les indicateurs retenus pour suivre les progrès des enfants.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "e5453592470cc1dfb238",
+    "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Google Finance lance son application sur iPhone",
+      "faits": "Google présente une application iOS qui propose des données de marché en temps réel et des analyses instantanées.",
+      "analyse": "Un investisseur pourrait consulter un mouvement de cours et son interprétation au même endroit. Une explication affichée aussitôt peut pourtant attribuer la variation à une nouvelle publiée au même moment sans établir de lien causal. La provenance et l’heure de chaque donnée restent essentielles.",
+      "messages": "Vérifier l’horodatage du cours et retrouver la publication originale citée dans l’analyse.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "f1a9e310e37b85674601",
+    "url": "https://www.science.org/doi/abs/10.1126/science.aee0783?af=R",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Cancer de la prostate et environnement des cellules",
+      "faits": "Une étude publiée dans Science décrit un lien entre la matrice qui entoure les cellules et leur capacité à changer d’état dans le cancer de la prostate, via la voie YAP/TEAD.",
+      "analyse": "Pour comprendre pourquoi des cellules changent de comportement, les chercheurs peuvent devoir tenir compte du tissu qui les entoure. Deux observations réalisées dans des environnements différents pourraient donc mener à des conclusions différentes. Ce résultat ne permet pas à lui seul de prédire la réponse d’un patient à un traitement.",
+      "messages": "Distinguer les observations de recherche des résultats cliniques obtenus chez des patients.",
+      "excerpt_only": true
+    }
+  },
+  {
+    "id": "bea70d313b760d68580b",
+    "url": "https://www.apple.com/newsroom/2026/12/watch-the-2026-mls-cup-live-on-apple-tv/",
+    "image_url": null,
+    "company": null,
+    "sector": null,
+    "fields": {
+      "titre": "Apple TV annonce la diffusion en direct de la MLS Cup 2026",
+      "faits": "Apple indique que la finale du championnat nord-américain de football sera diffusée en direct sur Apple TV.",
+      "analyse": "Une finale concentre les connexions au même moment, notamment juste avant le coup d’envoi. Pour un spectateur, une difficulté d’accès de quelques minutes peut faire manquer une partie du match. La disponibilité annoncée ne renseigne pas à elle seule sur les conditions d’accès depuis chaque pays.",
+      "messages": "Vérifier les territoires couverts, l’abonnement requis et l’heure locale du coup d’envoi.",
+      "excerpt_only": true
+    }
   }
 ]
