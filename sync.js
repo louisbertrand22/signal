@@ -272,30 +272,37 @@ let feedTimer;
 let reading = false;
 function queueFeedUpdate() {
   clearTimeout(feedTimer);
-  feedTimer = setTimeout(async () => {
-    if (document.hidden || user === undefined) return;
-    if (busy || reading) return queueFeedUpdate();
-    if (!loaded) return refresh();
-    const version = generation;
-    reading = true;
-    try {
-      const feed = await readFeed();
-      if (version !== generation) return;
-      if (busy) return queueFeedUpdate();
-      if (notice.textContent === retryMessage) notice.textContent = '';
-      if (JSON.stringify(feed) !== JSON.stringify(articles)) {
-        articles = feed;
-        void refreshRanking();
-        updateMerge();
-        render();
-      }
-    } catch {
-      if (version === generation) notice.textContent = retryMessage;
-    } finally {
-      reading = false;
-    }
-  }, 600);
+  feedTimer = setTimeout(() => refreshFeed(false), 600);
 }
+
+// Pull-to-refresh shares the live feed reader without resetting the session or bookmarks.
+refreshFeed = async (manual = true) => {
+  if (document.hidden || user === undefined) return;
+  if (busy || reading) {
+    if (manual) notify('Synchronisation en cours');
+    return queueFeedUpdate();
+  }
+  if (!loaded) return refresh();
+  const version = generation;
+  reading = true;
+  try {
+    const feed = await readFeed();
+    if (version !== generation) return;
+    if (busy) return queueFeedUpdate();
+    if (notice.textContent === retryMessage) notice.textContent = '';
+    const changed = JSON.stringify(feed) !== JSON.stringify(articles);
+    if (manual || changed) void refreshRanking();
+    if (changed) {
+      articles = feed;
+      updateMerge();
+      render();
+    }
+  } catch {
+    if (version === generation) notice.textContent = retryMessage;
+  } finally {
+    reading = false;
+  }
+};
 
 let live = false;
 db.channel('signal-news')

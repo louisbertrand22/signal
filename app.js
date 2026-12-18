@@ -57,6 +57,10 @@ const state = {
 let articles = window.signalFeed.map(displayArticle);
 let syncAccount;
 let refreshRanking;
+let refreshFeed;
+const mobileLayout = matchMedia('(max-width: 849px)');
+const main = $('main');
+const scrollArea = () => mobileLayout.matches ? main : window;
 let likeCounts = new Map();
 let rankingStatus = 'Classement indisponible en mode local.';
 let sortLikes = false;
@@ -102,12 +106,10 @@ function timestamp(a, expanded = false) {
   return `<time datetime="${escapeText(hasTime ? a.published_at : a.date)}" title="${label}">${day}${time}</time>${context}`;
 }
 
-const sections = [
-  ['faits', 'Les faits'], ['entreprise', 'L’entreprise concernée'], ['secteur', 'La vision 360° du secteur'],
-  ['objectifs', 'Les objectifs de l’annonce'], ['technologie', 'La technologie'], ['valeur', 'La valeur ajoutée'],
-  ['si', 'Les impacts sur les SI'], ['metiers', 'Les impacts métiers et les potentielles disruptions'],
-  ['historique', 'La mise en perspective historique'], ['strategie', 'L’analyse stratégique'],
-  ['critique', 'L’analyse critique'], ['messages', 'Les messages clés à retenir'],
+const extraSections = [
+  ['technologie', 'Comment ça fonctionne'], ['objectifs', 'Objectif annoncé'],
+  ['metiers', 'Dans les équipes'], ['si', 'Côté informatique'],
+  ['entreprise', 'L’organisation'], ['secteur', 'Repères sur le secteur'], ['historique', 'Historique'],
 ];
 
 function safeLink(value) {
@@ -172,17 +174,33 @@ function coverage(a, expanded = false) {
 
 function dossier(a) {
   const brief = a.brief || {};
-  const fallback = { faits: a.summary || a.title, valeur: a.meaning, si: a.DSI, metiers: a.board, messages: a.CEO };
-  return `<div class="brief-head"><strong>Décryptage en 12 points</strong><button data-expand>Tout ouvrir</button></div>
-    <div class="brief">${sections.map(([key, label], index) => {
-      const text = brief[key] || fallback[key];
-      const ref = safeLink(brief.references?.[key] || (key === 'faits' ? a.url : null));
-      return `<details ${index === 0 || index === 11 ? 'open' : ''}>
-        <summary><span>${String(index + 1).padStart(2, '0')}</span>${label}</summary>
-        <p ${text ? '' : 'class="unavailable"'}>${escapeText(text || 'Les sources disponibles ne permettent pas de conclure sur ce point.')}</p>
-        ${ref ? `<a href="${escapeText(ref.href)}" target="_blank" rel="noopener noreferrer">${escapeText(ref.hostname.replace(/^www\./, ''))} ${icon('external')}</a>` : ''}
-      </details>`;
-    }).join('')}</div>`;
+  const seen = new Set([a.title]);
+  const take = value => {
+    if (!value || seen.has(value)) return '';
+    seen.add(value);
+    return `<p>${escapeText(value)}</p>`;
+  };
+  const facts = take(brief.faits || a.summary);
+  // Older dossiers predate the continuous analysis. Keep their reasoning together.
+  const analysis = brief.analyse ? take(brief.analyse)
+    : [brief.technologie, brief.strategie, brief.valeur || a.meaning, brief.critique].map(take).join('');
+  const decision = take(brief.messages || a.CEO);
+  const extra = extraSections.map(([key, label]) => {
+    if (brief.analyse && key === 'objectifs') return '';
+    const text = take(brief[key] || ({ si: a.DSI, metiers: a.board })[key]);
+    if (!text) return '';
+    const ref = safeLink(brief.references?.[key]);
+    return `<details><summary>${label}</summary>${text}
+      ${ref ? `<a href="${escapeText(ref.href)}" target="_blank" rel="noopener noreferrer">${escapeText(ref.hostname.replace(/^www\./, ''))} ${icon('external')}</a>` : ''}
+    </details>`;
+  }).join('');
+  return `<div class="brief">
+    ${facts ? `<h3>Les faits</h3>${facts}` : ''}
+    ${analysis ? `<h3>Ce que ça change</h3>${analysis}`
+      : '<p class="unavailable">Les informations disponibles ne suffisent pas à établir les conséquences de cette annonce.</p>'}
+    ${decision ? `<section class="decision"><h3>À vérifier</h3>${decision}</section>` : ''}
+    ${extra ? `<div class="brief-head"><strong>Pour aller plus loin</strong><button data-expand>Tout ouvrir</button></div>${extra}` : ''}
+  </div>`;
 }
 
 detail.addEventListener('click', event => {
@@ -343,7 +361,7 @@ function card(a, first) {
       ${coverage(a)}
       <h2 class="headline" id="title-${a.id}"><button data-open="${a.id}">${escapeText(a.title)}</button></h2>
       ${summary && summary !== a.title ? `<p class="summary">${escapeText(summary)}</p>` : ''}
-      <button class="more" data-open="${a.id}"><span>Lire le décryptage</span>${icon('arrow')}</button>
+      <button class="more" data-open="${a.id}"><span>${a.sourceOnly && !a.brief?.messages ? 'Voir les informations disponibles' : 'Lire le décryptage'}</span>${icon('arrow')}</button>
       ${a.sourceOnly && !a.brief?.messages ? `<a class="more" href="${escapeText(a.url)}" target="_blank" rel="noopener noreferrer"><span>Lire la source</span>${icon('external')}</a>` : ''}
       <div class="actions">${actionButton(a.id, 'liked')}<span class="like-count"></span>${shareButton(a.id, 'share')}${actionButton(a.id, 'saved')}</div>
     </div>
@@ -352,11 +370,6 @@ function card(a, first) {
 
 function analysis(a) {
   const img = artwork(a);
-  const impacts = [
-    ['target', 'Stratégie et clients', a.CEO],
-    ['finance', 'Finance et opérations', a.board],
-    ['shield', 'IT et risques', a.DSI],
-  ].filter(([, , text]) => text);
   const info = { archive: 'Analyse des archives assistée par IA', ai: 'Décryptage IA · Contrôle automatique',
     source: 'Analyse partielle · Données disponibles' }[a.brief?.origin] || disclosure(a);
   return `${img ? `<img class="cover" src="${img}" referrerpolicy="no-referrer" alt="">` : ''}
@@ -366,9 +379,6 @@ function analysis(a) {
       <h2 class="headline" id="detail-title">${escapeText(a.title)}</h2>
       ${a.source_title && a.source_title !== a.title ? `<details class="original-title"><summary>Titre original</summary><p>${escapeText(a.source_title)}</p></details>` : ''}
       ${dossier(a)}
-      ${impacts.length ? '<h3 class="section-title change">Pour le comité de direction</h3>' : ''}
-      ${impacts.map(([symbol, title, text]) =>
-        `<div class="impact">${icon(symbol)}<div><strong>${title}</strong><p>${escapeText(text)}</p></div></div>`).join('')}
       <p class="disclosure">Rubrique ${topics[a.topic]} · ${info}</p>
       <a class="primary" target="_blank" href="${escapeText(a.url)}" rel="noopener noreferrer">Lire la source ${icon('external')}</a>
     </div>`;
@@ -457,7 +467,8 @@ function visibleArticles() {
     } else if (state.topic !== 'all' && a.topic !== state.topic && !(state.topic === 'ai' && a.topic === 'models')) return false;
     if (!terms.length) return true;
     const fields = [a.title, a.source_title, a.summary, a.publisher, a.meaning, a.CEO, a.board, a.DSI, topics[a.topic],
-      ...sections.map(([key]) => a.brief?.[key]), ...(a.coverage?.sources || []).map(row => row.publisher)];
+      a.brief?.faits, a.brief?.analyse, a.brief?.messages, a.brief?.strategie, a.brief?.critique, a.brief?.valeur,
+      ...extraSections.map(([key]) => a.brief?.[key]), ...(a.coverage?.sources || []).map(row => row.publisher)];
     const searchable = simplify(fields.join(' '));
     return terms.every(term => searchable.includes(term));
   });
@@ -476,8 +487,9 @@ function updateActions(root) {
 // Preserve open carousels, focus and scroll position when the feed refreshes in the background.
 function renderCards(list) {
   const existing = new Map([...stories.querySelectorAll('.card')].map(node => [node.dataset.id, node]));
-  const anchor = stories.getBoundingClientRect().top < 0
-    && [...existing.values()].find(node => node.getBoundingClientRect().bottom > 0);
+  const top = mobileLayout.matches ? main.getBoundingClientRect().top : 0;
+  const anchor = stories.getBoundingClientRect().top < top
+    && [...existing.values()].find(node => node.getBoundingClientRect().bottom > top);
   const before = anchor && anchor.getBoundingClientRect().top;
   if (!list.length) {
     if (state.topic === 'popular' && !query.value.trim()) {
@@ -512,7 +524,7 @@ function renderCards(list) {
     if (current !== node) stories.insertBefore(node, current || null);
   });
   existing.forEach(node => node.remove());
-  if (anchor?.isConnected) window.scrollBy(0, anchor.getBoundingClientRect().top - before);
+  if (anchor?.isConnected) scrollArea().scrollBy(0, anchor.getBoundingClientRect().top - before);
   updateActions(stories);
 }
 
@@ -559,6 +571,66 @@ function render() {
     `<button data-open="${a.id}"><span class="meta">${escapeText(a.publisher)} · ${timestamp(a)}</span><strong>${escapeText(a.title)}</strong></button>`).join('');
   renderDetail();
 }
+
+// Keep the masthead outside the scrolling area. Claim only a downward drag at the top.
+const pull = $('#pull');
+let gesture;
+let refreshing = false;
+function resetPull() {
+  gesture = null;
+  pull.classList.remove('dragging');
+  pull.style.height = '';
+  pull.textContent = '';
+}
+
+main.addEventListener('touchstart', event => {
+  if (refreshing) return;
+  if (gesture) resetPull();
+  if (!mobileLayout.matches || main.scrollTop > 0 || event.touches.length !== 1
+      || event.target.closest('input, #watch > div')) return;
+  const { clientX, clientY } = event.touches[0];
+  gesture = { clientX, clientY, dragging: false, ready: false };
+}, { passive: true });
+
+main.addEventListener('touchmove', event => {
+  if (!gesture) return;
+  if (!event.cancelable || event.touches.length !== 1 || main.scrollTop > 0) return resetPull();
+  const { clientX, clientY } = event.touches[0];
+  const distance = clientY - gesture.clientY;
+  if (!gesture.dragging) {
+    if (Math.abs(distance) < 5 && Math.abs(clientX - gesture.clientX) < 5) return;
+    if (distance <= Math.abs(clientX - gesture.clientX)) return resetPull();
+    gesture.dragging = true;
+    pull.classList.add('dragging');
+  }
+  event.preventDefault();
+  gesture.ready = distance >= 100;
+  pull.style.height = Math.min(80, Math.max(0, distance / 2)) + 'px';
+  const label = gesture.ready ? 'Relâchez pour actualiser' : 'Tirez pour actualiser';
+  if (pull.textContent !== label) pull.textContent = label;
+}, { passive: false });
+
+main.addEventListener('touchcancel', () => { if (gesture) resetPull(); });
+main.addEventListener('touchend', async () => {
+  if (!gesture) return;
+  if (!gesture.ready) return resetPull();
+  gesture = null;
+  refreshing = true;
+  pull.classList.remove('dragging');
+  pull.style.height = '44px';
+  pull.textContent = 'Actualisation…';
+  try {
+    if (refreshFeed) await refreshFeed();
+    else {
+      articles = window.signalFeed.map(displayArticle);
+      render();
+      notify('Mode local · Actualités enregistrées sur l’appareil');
+    }
+  } finally {
+    refreshing = false;
+    resetPull();
+  }
+});
 
 let toastTimer;
 function notify(message) {
@@ -653,7 +725,6 @@ document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('c
 
 // Scrub across the bottom bar without opening intermediate pages or the keyboard.
 const navigation = $('.navigation');
-const mobileBar = matchMedia('(max-width: 849px)');
 const tabs = [...navigation.querySelectorAll('button')];
 let drag;
 let ignoreDragClick = false;
@@ -666,7 +737,7 @@ navigation.addEventListener('touchmove', event => {
 navigation.addEventListener('pointerdown', event => {
   if (!event.isPrimary || event.button !== 0) return;
   ignoreDragClick = false;
-  if (!mobileBar.matches) return;
+  if (!mobileLayout.matches) return;
   const first = tabs[0].getBoundingClientRect();
   drag = {
     id: event.pointerId, x: event.clientX, y: event.clientY, sliding: false,
@@ -714,7 +785,7 @@ function endSlide(event) {
 for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
   navigation.addEventListener(type, endSlide);
 }
-mobileBar.addEventListener('change', endSlide);
+mobileLayout.addEventListener('change', endSlide);
 window.addEventListener('blur', endSlide);
 navigation.addEventListener('click', event => {
   // A touch release can still dispatch a click on the original tab.
@@ -744,7 +815,7 @@ document.addEventListener('click', event => {
     render();
     if (rankingActive()) refreshRanking?.();
     $('.filters').scrollLeft = 0;
-    window.scrollTo(0, 0);
+    scrollArea().scrollTo(0, 0);
     (data.page === 'explore' ? query : heading).focus({ preventScroll: true });
   } else if (data.action) {
     void toggleAction(data.action, data.id);

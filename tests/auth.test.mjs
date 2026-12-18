@@ -22,7 +22,7 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
     date: '2026-12-16', published_at: '2026-12-16T18:46:05Z', url: 'https://example.org/news',
     generated: true, reviewed: false, ai_checked: true, summary: 'Test',
     image_url: 'https://cdn.arstechnica.net/broken.jpg',
-    brief: { faits: 'Les faits sont ici.', critique: '<script>danger</script>', origin: 'ai' },
+    brief: { faits: 'Les faits sont ici.', analyse: '<script>danger</script>', messages: 'Comparer les délais.', entreprise: 'Entreprise test', origin: 'ai' },
     coverage: { sources: ['Premier', 'Deuxième'].map((publisher, i) => ({
       publisher, date: '2026-12-16', url: 'https://example.org/' + i,
     })) },
@@ -38,9 +38,9 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
   const errors = [];
   let azureEnabled = false;
   let oauth;
-  const browser = await chromium.launch({ channel: 'chrome' });
+  const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
   t.after(() => browser.close());
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true });
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   page.setDefaultTimeout(7500);
   page.on('pageerror', e => errors.push(e.message));
   await page.routeWebSocket(/.*/, ws => ws.close());
@@ -123,6 +123,8 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
   await source.getByRole('button', { name: sourceCard.source_title }).click();
   assert.match(await page.locator('#analysis').innerText(), /Original source headline/);
   assert.doesNotMatch(await page.locator('#analysis').innerText(), /IA à masquer|Pour le comité/);
+  assert.equal(await page.locator('.brief .unavailable').count(), 1);
+  assert.equal(await page.locator('.brief details, .brief [data-expand]').count(), 0);
   await page.locator('#back').click();
   await page.locator('#detail').waitFor({ state: 'hidden' });
   assert.equal(await page.locator('.card').count(), 2);
@@ -134,12 +136,33 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
   await card.getByText('2 sources').click();
   assert.equal(await card.locator('.sources a').count(), 2);
   assert.equal(await card.locator('.sources a').last().getAttribute('href'), 'https://example.org/1');
+  const cdp = await page.context().newCDPSession(page);
+  const swipe = (type, y) => cdp.send('Input.dispatchTouchEvent', {
+    type: 'touch' + type, touchPoints: y ? [{ x: 180, y }] : [],
+  });
+  const top = selector => page.locator(selector).evaluate(node => node.getBoundingClientRect().top);
+  await page.locator('main').evaluate(el => el.scrollTo(0, 0));
+  const header = await top('.masthead');
+  const content = await top('#stories');
+  await swipe('Start', 260);
+  await swipe('Move', 390);
+  assert.equal(await top('.masthead'), header);
+  assert.ok(await top('#stories') > content);
+  const update = page.waitForRequest(req => req.url().startsWith(project + '/rest/v1/signal_feed'));
+  await swipe('End');
+  await update;
+  await page.locator('#pull').waitFor({ state: 'hidden' });
+  assert.equal(await top('#stories'), content);
+  assert.equal(await top('.masthead'), header);
   await card.getByText('Lire le décryptage').click();
   await page.locator('.brief').waitFor();
   await page.locator('#analysis .emblem img[src="logos/alibaba.png"]').evaluate(img => img.decode());
-  assert.equal(await page.locator('.brief details').count(), 12);
+  assert.deepEqual(await page.locator('.brief h3').allTextContents(), ['Les faits', 'Ce que ça change', 'À vérifier']);
+  assert.equal(await page.locator('.brief details').count(), 1);
+  assert.equal(await page.locator('.brief .unavailable').count(), 0);
+  assert.equal(await page.locator('.brief p').nth(1).textContent(), '<script>danger</script>');
   await page.getByText('Tout ouvrir').click();
-  assert.equal(await page.locator('.brief details[open]').count(), 12);
+  assert.equal(await page.locator('.brief details[open]').count(), 1);
   assert.equal(await page.locator('.brief script').count(), 0);
   assert.equal(await page.locator('#detail').evaluate(e => e.scrollWidth <= e.clientWidth), true);
   await page.locator('#back').click();
@@ -201,14 +224,19 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
 });
 
 test('bottom bar previews a drag and commits only on release inside the bar', async t => {
-  const browser = await chromium.launch({ channel: 'chrome' });
+  const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
   t.after(() => browser.close());
   const page = await browser.newPage({
     viewport: { width: 393, height: 852 }, isMobile: true, hasTouch: true, colorScheme: 'dark',
   });
   page.setDefaultTimeout(5000);
   await page.route(/^https?:/, route => route.abort());
-  await page.goto(new URL('../index.html', import.meta.url).href);
+  await page.route('https://signal.test/**', route => {
+    const path = new URL(route.request().url()).pathname;
+    return /^\/(index\.html|app\.js|feed\.js|styles\.css)$/.test(path)
+      ? route.fulfill({ path: path.slice(1) }) : route.abort();
+  });
+  await page.goto('https://signal.test/index.html');
   const cdp = await page.context().newCDPSession(page);
   const nav = page.locator('.navigation');
   const current = () => nav.locator('[aria-current]').getAttribute('data-page');
@@ -220,6 +248,30 @@ test('bottom bar previews a drag and commits only on release inside the bar', as
     type: 'touch' + type, touchPoints: point ? [point] : [],
   });
   const [feed, explore, saved, profile] = points;
+  const header = await page.locator('.masthead').boundingBox();
+  await touch('Start', { x: 310, y: 100 });
+  await touch('Move', { x: 100, y: 110 });
+  await touch('End');
+  assert.equal(await page.locator('#pull').textContent(), '');
+  await touch('Start', { x: 190, y: 310 });
+  await touch('Move', { x: 190, y: 480 });
+  await touch('Cancel');
+  await page.locator('#pull').waitFor({ state: 'hidden' });
+  await touch('Start', { x: 190, y: 380 });
+  await touch('Move', { x: 190, y: 430 });
+  await touch('End');
+  await page.locator('#pull').waitFor({ state: 'hidden' });
+  assert.equal(await page.locator('#status').textContent(), '');
+  await touch('Start', { x: 190, y: 500 });
+  await touch('Move', { x: 190, y: 270 });
+  await touch('End');
+  await page.waitForFunction(() => document.querySelector('main').scrollTop > 0);
+  assert.deepEqual(await page.locator('.masthead').boundingBox(), header);
+  await page.locator('main').evaluate(el => el.scrollTo(0, 0));
+  await page.locator('.card').first().getByText('Lire le décryptage').click();
+  await page.locator('.brief').getByText(/quelle faille reste ouverte/).waitFor();
+  await page.locator('#back').click();
+  await page.locator('#detail').waitFor({ state: 'hidden' });
   await touch('Start', feed);
   await touch('Move', explore);
   await nav.locator('.preview[data-page=explore]').waitFor();
