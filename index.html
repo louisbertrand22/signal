@@ -59,6 +59,10 @@
       </div>
       <p id="ranking-status" role="status" hidden></p>
       <p id="results" role="status" hidden></p>
+      <div id="feed-loading" role="status" hidden>
+        <span class="sr-only">Chargement des actualités…</span>
+        <div aria-hidden="true"></div><div aria-hidden="true"></div>
+      </div>
       <section id="stories" aria-labelledby="heading"></section>
       <button id="load-more" class="primary" hidden>Afficher plus d’actualités</button>
       <noscript><p>Activez JavaScript pour afficher les articles et utiliser les favoris.</p></noscript>
@@ -124,7 +128,7 @@
     <p id="copy-status" role="status"></p>
   </dialog>
   <div class="toast" id="status" role="status"></div>
-  <script src="feed.js"></script>
-  <script src="app.js"></script>
+  <script defer src="feed.js"></script>
+  <script defer src="app.js"></script>
 </body>
 </html>
