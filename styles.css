@@ -114,6 +114,19 @@ main { min-width: 0; padding-bottom: var(--nav); }
 .search .icon { width: 20px; height: 20px; }
 .search input { background: none; flex: 1; min-width: 0; padding: 0; border: none; outline: none; }
 
+#feed-loading > div {
+  margin: 0 11px 16px; padding: 20px; border-radius: 29px; background: var(--paper);
+  border: 1px solid var(--rim); box-shadow: var(--shine);
+}
+#feed-loading > div::before, #feed-loading > div::after {
+  content: ''; display: block; border-radius: 12px; background: var(--soft);
+}
+#feed-loading > div::before { width: 38%; height: 24px; margin-bottom: 22px; }
+#feed-loading > div::after {
+  width: 92%; height: 18px; margin-bottom: 94px;
+  box-shadow: 0 28px var(--soft), 0 66px var(--soft), 0 90px var(--soft);
+}
+
 .card {
   margin: 0 11px 16px; border: 1px solid var(--rim); border-radius: 29px; position: relative;
   box-shadow: 0 8px 22px #26481b0e, 0 1px 4px #0e45240a; background: var(--paper); isolation: isolate;

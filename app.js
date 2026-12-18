@@ -54,7 +54,10 @@ const state = {
   saved: new Set(Array.isArray(stored?.saved) ? stored.saved : []),
   page: 'feed', topic: 'all',
 };
-let articles = window.signalFeed.map(displayArticle);
+// Deferred scripts run in order after parsing, so the connected build is identifiable
+// before its sync bundle runs. Keep bundled stories out of every view until needed.
+let feedPending = Boolean($('script[src="sync.js"]'));
+let articles = feedPending ? [] : window.signalFeed.map(displayArticle);
 let syncAccount;
 let refreshRanking;
 let refreshFeed;
@@ -544,7 +547,7 @@ function render() {
   $('.filters').hidden = page === 'saved' || page === 'liked';
   $('#sort-likes').hidden = $('.filters').hidden || state.topic === 'popular';
   $('#sort-likes').setAttribute('aria-pressed', sortLikes);
-  $('#ranking-status').hidden = !rankingActive() || !rankingStatus;
+  $('#ranking-status').hidden = feedPending || !rankingActive() || !rankingStatus;
   $('#ranking-status').textContent = rankingStatus;
   $('[data-topic="all"]').textContent = page === 'explore' ? 'Tout' : 'À la une';
   document.querySelectorAll('[data-topic]').forEach(button => button.setAttribute('aria-pressed', button.dataset.topic === state.topic));
@@ -552,6 +555,9 @@ function render() {
     if (button.dataset.page === page) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   });
+  $('#feed-loading').hidden = !feedPending;
+  stories.setAttribute('aria-busy', String(feedPending));
+  if (feedPending) return;
   const list = visibleArticles();
   $('#results').hidden = page !== 'explore';
   $('#results').textContent = `${list.length} résultat${list.length > 1 ? 's' : ''}`;
@@ -570,6 +576,22 @@ function render() {
   $('#latest').innerHTML = articles.filter(a => !a.grouped_into).slice(0, 4).map(a =>
     `<button data-open="${a.id}"><span class="meta">${escapeText(a.publisher)} · ${timestamp(a)}</span><strong>${escapeText(a.title)}</strong></button>`).join('');
   renderDetail();
+}
+
+function showOfflineFeed() {
+  if (!feedPending) return;
+  feedPending = false;
+  articles = window.signalFeed.map(displayArticle);
+  $('#notice').textContent = 'Fil en ligne indisponible. Affichage des actualités enregistrées sur l’appareil.';
+  render();
+}
+
+if (feedPending) {
+  // A blocked bundle or a stalled connection must not leave the reader waiting forever.
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!refreshFeed) showOfflineFeed();
+  }, { once: true });
+  setTimeout(showOfflineFeed, 15000);
 }
 
 // Keep the masthead outside the scrolling area. Claim only a downward drag at the top.
@@ -620,6 +642,7 @@ main.addEventListener('touchend', async () => {
   pull.style.height = '44px';
   pull.textContent = 'Actualisation…';
   try {
+    if (feedPending) return;
     if (refreshFeed) await refreshFeed();
     else {
       articles = window.signalFeed.map(displayArticle);

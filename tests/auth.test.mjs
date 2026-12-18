@@ -16,7 +16,7 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
     entryPoints: ['sync.js'], bundle: true, write: false,
     define: { PROJECT_URL: JSON.stringify(project), PUBLIC_KEY: JSON.stringify('sb_publishable_test') },
   });
-  const html = (await readFile('index.html', 'utf8')).replace('</body>', '<script src="sync.js"></script></body>');
+  const html = (await readFile('index.html', 'utf8')).replace('</body>', '<script defer src="sync.js"></script></body>');
   const article = {
     id: 'live', title: 'Une actu de test', publisher: 'Alibaba Cloud', topic: 'tech',
     date: '2026-12-16', published_at: '2026-12-16T18:46:05Z', url: 'https://example.org/news',
@@ -34,6 +34,9 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
   const saved = new Set();
   const liked = new Set();
   let sourceLikes = 0;
+  const firstFeed = Promise.withResolvers();
+  let firstRanking;
+  let feedOffline = false;
   let rankingOffline = false;
   const errors = [];
   let azureEnabled = false;
@@ -67,13 +70,19 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
     }
     if (path === '/auth/v1/user') return route.fulfill({ json: user });
     if (path === '/auth/v1/logout') return route.fulfill({ status: 204 });
-    if (path === '/rest/v1/signal_feed') return route.fulfill({ json: [
-      article, sourceCard, { ...article, id: 'alternate', grouped_into: 'live' },
-    ] });
+    if (path === '/rest/v1/signal_feed') {
+      if (feedOffline) return route.fulfill({ status: 403, json: {} });
+      return firstFeed.promise.then(() => route.fulfill({ json: [
+        article, sourceCard, { ...article, id: 'alternate', grouped_into: 'live' },
+      ] }));
+    }
     if (path === '/rest/v1/signal_watch') return route.fulfill({ json: [{
       checked_at: '2026-12-16T18:46:05Z', report: { publisher: 'X', url: 'https://x.com', note: 'Inaccessible', total: 0 },
     }] });
     if (path === '/rest/v1/rpc/signal_like_counts') {
+      if (firstRanking) return firstRanking.promise.then(() => route.fulfill({ json: [
+        { article_id: 'source', like_count: sourceLikes }, { article_id: 'live', like_count: 1 },
+      ] }));
       if (rankingOffline) return route.fulfill({ status: 403, json: {} });
       return route.fulfill({ json: [
         { article_id: 'source', like_count: sourceLikes },
@@ -97,6 +106,12 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
   await page.goto(origin + '#error=access_denied&error_description=Cancelled');
   await page.getByText(/Connexion annulée/).waitFor();
   await page.locator('#account [data-close]').click();
+  await page.locator('#feed-loading').waitFor();
+  assert.equal(await page.locator('#stories .card, #stories .empty, #latest button').count(), 0);
+  assert.equal(await page.locator('#stories').getAttribute('aria-busy'), 'true');
+  firstFeed.resolve();
+  await page.locator('#feed-loading').waitFor({ state: 'hidden' });
+  assert.equal(await page.locator('#stories').getAttribute('aria-busy'), 'false');
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.locator('html[data-theme=dark]').waitFor();
   await page.emulateMedia({ colorScheme: 'light' });
@@ -201,7 +216,14 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
   await card.getByText('1 J’aime').waitFor();
   await popular.click();
   assert.deepEqual(await order(), ['source', 'live']);
+  firstRanking = Promise.withResolvers();
+  const response = page.waitForResponse(r => r.url().includes('/rest/v1/signal_feed'));
   await page.reload();
+  await response;
+  await page.locator('#feed-loading').waitFor();
+  assert.deepEqual(await order(), []);
+  firstRanking.resolve();
+  firstRanking = null;
   await source.getByText('3 J’aime').waitFor();
   assert.equal(await sort.getAttribute('aria-pressed'), 'true');
   assert.deepEqual(await order(), ['source', 'live']);
@@ -220,6 +242,11 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
   await page.locator('#logout').click();
   await page.waitForFunction(() => window.signalUser === null);
   await card.waitFor();
+  feedOffline = true;
+  await page.reload();
+  await page.locator('#notice').getByText(/actualités enregistrées/).waitFor();
+  assert.equal(await page.locator('#feed-loading').isVisible(), false);
+  assert.equal(await page.locator('.card').count(), 15);
   assert.deepEqual(errors, []);
 });
 

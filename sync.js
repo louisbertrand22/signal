@@ -92,17 +92,22 @@ async function refresh() {
   loaded = false;
   updateMerge();
   try {
-    const [feed, profile] = await Promise.all([readFeed(), user ? readProfile(user.id) : null]);
+    const initial = feedPending;
+    const [feed, profile] = await Promise.all([
+      readFeed(), user ? readProfile(user.id) : null, initial ? refreshRanking() : null,
+    ]);
     if (version !== generation) return;
     articles = feed;
+    feedPending = false;
     if (profile) Object.assign(state, profile);
     loaded = true;
-    void refreshRanking();
+    if (!initial) void refreshRanking();
     notice.textContent = '';
     updateMerge();
     render();
   } catch {
     if (version === generation) {
+      if (feedPending) return showOfflineFeed();
       notice.textContent = user ? 'Synchronisation indisponible. Rechargez la page pour réessayer.'
         : 'Actualisation indisponible. Le dernier fil disponible reste affiché.';
     }
