@@ -17,6 +17,8 @@ let user;
 let generation = 0;
 let busy = false;
 let loaded = false;
+let profileReadAt = 0;
+const usePublicCache = typeof USE_PUBLIC_CACHE !== 'undefined' && USE_PUBLIC_CACHE;
 
 function deviceState() {
   let data;
@@ -56,8 +58,32 @@ refreshRanking = async () => {
   if (rankingActive()) render();
 };
 
-async function readFeed() {
-  const rows = await pages(() => db.from('signal_feed').select('*')
+async function publicRows(view) {
+  const rows = [];
+  let after;
+  const signal = AbortSignal.timeout(12000);
+  do {
+    const url = new URL('/api/signal-public', location.origin);
+    url.searchParams.set('view', view);
+    if (after) url.searchParams.set('after', after);
+    const response = await fetch(url, { credentials: 'omit', signal });
+    if (!response.ok) throw new Error('Veille indisponible');
+    const page = await response.json();
+    if (!Array.isArray(page.rows) || (page.next && page.next === after)) throw new Error('Réponse invalide');
+    rows.push(...page.rows);
+    after = page.next;
+  } while (after);
+  return rows;
+}
+
+let feedRequest;
+function readFeed() {
+  feedRequest ??= fetchFeed().finally(() => { feedRequest = null; });
+  return feedRequest;
+}
+
+async function fetchFeed() {
+  const rows = usePublicCache ? await publicRows('feed') : await pages(() => db.from('signal_feed').select('*')
     .order('date', { ascending: false }).order('id'));
   if (rows.some(row => !/^[a-zA-Z0-9_-]+$/.test(row.id)
       || (row.published_at != null && !Number.isFinite(Date.parse(row.published_at)))
@@ -99,7 +125,10 @@ async function refresh() {
     if (version !== generation) return;
     articles = feed;
     feedPending = false;
-    if (profile) Object.assign(state, profile);
+    if (profile) {
+      Object.assign(state, profile);
+      profileReadAt = Date.now();
+    }
     loaded = true;
     if (!initial) void refreshRanking();
     notice.textContent = '';
@@ -268,7 +297,9 @@ db.auth.onAuthStateChange((_event, session) => {
   setTimeout(() => sessionChanged(session), 0);
 });
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && !busy && user !== undefined) void refresh();
+  if (document.hidden || busy || user === undefined) return;
+  if (user && Date.now() - profileReadAt >= 60_000) void refresh();
+  else void refreshFeed(false);
 });
 
 // A burst of inserts in one collection transaction should trigger just one read.
@@ -310,17 +341,25 @@ refreshFeed = async (manual = true) => {
 };
 
 let live = false;
-db.channel('signal-news')
-  .on('postgres_changes', { event: '*', schema: 'public', table: 'ai_analysis' }, queueFeedUpdate)
-  .subscribe(status => {
-    live = status === 'SUBSCRIBED';
-    if (live) queueFeedUpdate();
-  });
-// Retry if a proxy blocks WebSockets or the publication is not configured.
+if (!usePublicCache) {
+  db.channel('signal-news')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'ai_analysis' }, queueFeedUpdate)
+    .subscribe(status => {
+      live = status === 'SUBSCRIBED';
+      if (live) queueFeedUpdate();
+    });
+}
 setInterval(() => {
-  if (!document.hidden) void refreshRanking();
-  if (!document.hidden && (!live || !loaded || notice.textContent === retryMessage)) queueFeedUpdate();
+  if (document.hidden) return;
+  void refreshRanking();
+  if (!usePublicCache && (!live || !loaded || notice.textContent === retryMessage)) queueFeedUpdate();
 }, 60_000);
+// The shared feed needs no Supabase Realtime connection per reader.
+if (usePublicCache) {
+  setInterval(() => {
+    if (!document.hidden) queueFeedUpdate();
+  }, 120_000);
+}
 
 const watchPanel = document.querySelector('#watch');
 watchPanel.hidden = false;
@@ -329,7 +368,8 @@ watchPanel.addEventListener('toggle', async () => {
   const display = watchPanel.querySelector('div');
   display.textContent = 'Lecture du dernier relevé…';
   try {
-    const reports = await pages(() => db.from('signal_watch').select('report,checked_at').order('publisher'));
+    const reports = usePublicCache ? await publicRows('watch')
+      : await pages(() => db.from('signal_watch').select('report,checked_at').order('publisher'));
     if (!reports.length) throw new Error();
     const available = reports.filter(row => row.report.total > 0).length;
     const latest = new Date(Math.max(...reports.map(row => Date.parse(row.checked_at))));
