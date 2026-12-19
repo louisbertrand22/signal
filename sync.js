@@ -3,7 +3,6 @@ import { createClient } from '@supabase/supabase-js';
 const db = createClient(PROJECT_URL, PUBLIC_KEY);
 const microsoft = document.querySelector('#microsoft-login');
 const account = document.querySelector('#account');
-const form = document.querySelector('#login');
 const member = document.querySelector('#member');
 const identity = document.querySelector('#identity');
 const guestMessage = identity.textContent;
@@ -202,8 +201,6 @@ function sessionChanged(session) {
   document.querySelector('#profile').setAttribute('aria-label', user ? 'Mon compte' : 'Profil, mode invité');
   document.querySelector('#guest').hidden = Boolean(user);
   document.querySelector('#unavailable').hidden = true;
-  document.querySelectorAll('[data-auth]').forEach(button => button.disabled = false);
-  form.hidden = true;
   member.hidden = !user;
   identity.textContent = user?.email ?? guestMessage;
   syncAccount = user ? change : null;
@@ -211,8 +208,8 @@ function sessionChanged(session) {
   if (!user && authError) {
     history.replaceState(null, '', location.pathname);
     accountMessage.textContent = authError === 'access_denied'
-      ? 'Connexion annulée. Vous pouvez réessayer ou utiliser votre e-mail.'
-      : 'Connexion impossible. Réessayez ou utilisez votre e-mail.';
+      ? 'Connexion annulée. Vous pouvez réessayer.'
+      : 'Connexion impossible. Réessayez avec votre compte Microsoft EPITA.';
     authError = null;
     if (!account.open) document.querySelector('#profile').click();
   }
@@ -244,7 +241,7 @@ microsoft.addEventListener('click', async () => {
     });
     if (error) throw error;
   } catch {
-    accountMessage.textContent = 'Connexion Microsoft EPITA indisponible. Réessayez ou utilisez votre e-mail.';
+    accountMessage.textContent = 'Connexion Microsoft EPITA indisponible. Réessayez dans un instant.';
     microsoft.disabled = false;
   }
 });
@@ -255,37 +252,6 @@ window.addEventListener('pageshow', event => {
   }
 });
 
-document.querySelectorAll('[data-auth]').forEach(button => {
-  button.onclick = () => {
-    const signup = button.dataset.auth === 'signup';
-    form.dataset.mode = button.dataset.auth;
-    form.querySelector('button').textContent = signup ? 'Confirmer mon inscription' : 'Connexion';
-    form.elements.password.autocomplete = signup ? 'new-password' : 'current-password';
-    accountMessage.textContent = '';
-    form.hidden = false;
-    form.elements.email.focus();
-  };
-});
-
-form.addEventListener('submit', async event => {
-  event.preventDefault();
-  const signup = form.dataset.mode === 'signup';
-  const credentials = Object.fromEntries(new FormData(form));
-  form.querySelectorAll('button').forEach(button => button.disabled = true);
-  try {
-    const result = signup
-      ? await db.auth.signUp({ ...credentials, options: { emailRedirectTo: location.origin } })
-      : await db.auth.signInWithPassword(credentials);
-    if (result.error) throw result.error;
-    form.reset();
-    if (!result.data.session) accountMessage.textContent = 'Consultez votre messagerie pour confirmer votre inscription.';
-  } catch {
-    accountMessage.textContent = signup ? 'Inscription impossible. Vérifiez votre adresse et votre mot de passe.'
-      : 'Connexion impossible. Vérifiez vos identifiants et la confirmation de votre e-mail.';
-  } finally {
-    form.querySelectorAll('button').forEach(button => button.disabled = false);
-  }
-});
 merge.addEventListener('click', () => change({ importing: true }));
 document.querySelector('#logout').addEventListener('click', async () => {
   const { error } = await db.auth.signOut({ scope: 'local' });

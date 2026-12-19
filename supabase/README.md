@@ -22,7 +22,7 @@ Le premier import apporte 15 cartes et huit flux actifs sur une installation vie
 
 ## 2. Application web
 
-Dans **Supabase → Authentication → URL Configuration**, régler **Site URL** sur `https://signal-chi-plum.vercel.app` pour que les liens de confirmation reviennent sur Signal. Conserver le fournisseur e-mail activé.
+Dans **Supabase → Authentication → URL Configuration**, régler **Site URL** sur `https://www.signal-app.fr` pour que les redirections reviennent sur Signal.
 
 Dans [Vercel → Signal → Settings → Environment Variables](https://vercel.com/louisbertrand22s-projects/signal/settings/environment-variables), ajouter les deux valeurs publiques pour Production, puis redéployer le dernier commit de main.
 
@@ -39,13 +39,13 @@ Les deux valeurs sont intégrées au JavaScript public. Le build refuse une conf
 2. Dans **Authentication** pour l’application Entra, ajouter une plateforme **Web**. Copier exactement l’URI fournie par **Supabase → Authentication → Providers → Azure**, de la forme `https://REFERENCE.supabase.co/auth/v1/callback`.
 3. Dans le manifeste Entra, ajouter les claims facultatifs `email` et `xms_edov` au jeton d’identité et `xms_edov` au jeton d’accès. Supabase utilise `xms_edov` pour vérifier le domaine de l’adresse renvoyée par Microsoft. [Configuration des claims Azure dans Supabase](https://supabase.com/docs/guides/auth/social-sign-in/auth-azure#guarding-against-unverified-email-domains)
 4. Dans **Certificates & secrets**, créer un secret client et noter sa date d’expiration. Dans **Supabase → Authentication → Providers → Azure**, renseigner l’**Application (client) ID**, la **valeur** du secret client et **Azure Tenant URL** avec `https://login.microsoftonline.com/<Directory (tenant) ID>`. Enregistrer et activer le fournisseur seulement avec l’identifiant du tenant EPITA. Conserver la valeur du secret dans Supabase.
-5. Dans **Supabase → Authentication → URL Configuration**, autoriser le retour vers `https://signal-chi-plum.vercel.app/` et, pour les essais locaux, `http://localhost:8080/`. Le bouton de Signal utilise le fournisseur Azure et demande le scope `email`.
+5. Dans **Supabase → Authentication → URL Configuration**, autoriser le retour vers `https://www.signal-app.fr/` et, pour les essais locaux, `http://localhost:8080/`. Le bouton de Signal utilise le fournisseur Azure et demande le scope `email`.
 
-Le tenant EPITA contrôle l’accès par Microsoft. Signal accepte également les comptes par e-mail.
+Le tenant EPITA contrôle l’accès par Microsoft. Dans **Supabase → Authentication → Sign In / Providers**, désactiver le fournisseur **Email** et garder **Azure** activé pour que Microsoft soit le seul mode de connexion. Garder la création de nouveaux comptes autorisée pour le premier accès des utilisateurs Microsoft.
 
 ## 4. Vérifier le parcours
 
-Enregistrer un article en mode invité. Ouvrir Profil, choisir « Continuer avec Microsoft EPITA » et vérifier le retour sur Signal avec un compte EPITA. Tester le refus avec un compte Microsoft personnel, puis l’inscription par e-mail. Dans **Mon compte**, le bouton d’import apparaît si le navigateur contient des likes ou favoris absents du compte. L’import ajoute les choix locaux de cet appareil, et conserve la copie invitée après déconnexion. Les modifications suivantes sont enregistrées en base. Tester depuis un second navigateur avec le même compte, puis avec un autre compte pour vérifier l’isolation.
+Enregistrer un article en mode invité. Ouvrir Profil, choisir « Continuer avec Microsoft EPITA » et vérifier le retour sur Signal avec un compte EPITA. Tester le refus avec un compte Microsoft personnel et vérifier que le fournisseur Email est désactivé. Dans **Mon compte**, le bouton d’import apparaît si le navigateur contient des likes ou favoris absents du compte. L’import ajoute les choix locaux de cet appareil, et conserve la copie invitée après déconnexion. Les modifications suivantes sont enregistrées en base. Tester depuis un second navigateur avec le même compte, puis avec un autre compte pour vérifier l’isolation.
 
 Sur Vercel, le navigateur lit le fil public et le relevé des sources via `/api/signal-public`. La fonction utilise la clé publique existante. Le CDN conserve les réponses du fil pendant une minute et le relevé des sources pendant cinq minutes. L’onglet visible actualise le fil toutes les deux minutes. Les builds connectés hors Vercel lisent Supabase directement et gardent leur abonnement Realtime. Les favoris et les J’aime personnels continuent de passer par la session Supabase. En cas d’indisponibilité, le dernier fil affiché ou le fichier embarqué reste visible. Le fichier embarqué est une copie de secours datant du dernier déploiement.
 

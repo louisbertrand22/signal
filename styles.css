@@ -243,7 +243,7 @@ aside h2::before { content: ''; display: inline-block; vertical-align: middle; w
 .primary { display: flex; justify-content: center; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 12px; border-radius: 12px; background: var(--selected); color: var(--selected-text); font-weight: 700; }
 .primary .icon { width: 22px; height: 22px; }
 .sheet { width: min(440px, 100%); max-width: 100%; padding: 14px 22px calc(22px + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; margin: auto auto 0; max-height: 90dvh; }
-.sheet-head, .sheet-row, .auth-actions { display: flex; align-items: center; gap: 10px; }
+.sheet-head, .sheet-row { display: flex; align-items: center; gap: 10px; }
 .sheet-head { justify-content: space-between; }
 .sheet-head button { margin-right: -10px; }
 .sheet p, #account-message { color: var(--muted); margin: 8px 0 16px; overflow-wrap: anywhere; }
@@ -263,10 +263,6 @@ aside h2::before { content: ''; display: inline-block; vertical-align: middle; w
 .privacy section { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
 .privacy p + p, .privacy li + li { margin-top: 10px; }
 .privacy ul { margin: 0; padding-inline-start: 1.25em; }
-.sheet input { padding: 10px; width: 100%; margin: 5px 0 12px; border: 1px solid #aeb8b2; border-radius: 8px; }
-.auth-actions { margin-block: 10px 16px; }
-.auth-actions button { padding: 10px 4px; font-size: .91rem; }
-.auth-actions button + button { color: #003e2b; background: var(--lime); }
 #microsoft-login { color: #092b24; background: #fff; border: 1px solid var(--line); }
 #load-more { width: calc(100% - 32px); margin: 20px 16px; }
 #merge { margin-bottom: 16px; }

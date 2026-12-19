@@ -1,10 +1,10 @@
 # Signal
 
-[Signal](https://signal-chi-plum.vercel.app/) est un fil de veille tech en français pour les comités de direction. Chaque fiche présente l’annonce, l’éditeur, la date et, quand la source la précise, l’heure de Paris. Le décryptage présente les faits, explique ce qu’ils changent concrètement pour les personnes concernées et indique quel point vérifier avant de décider. Les repères sur le secteur et les pistes techniques restent accessibles sous « Pour aller plus loin ».
+[Signal](https://signal-app.fr/) est un fil de veille tech en français pour les comités de direction. Chaque fiche présente l’annonce, l’éditeur, la date et, quand la source la précise, l’heure de Paris. Le décryptage présente les faits, explique ce qu’ils changent concrètement pour les personnes concernées et indique quel point vérifier avant de décider. Les repères sur le secteur et les pistes techniques restent accessibles sous « Pour aller plus loin ».
 
 Sur mobile, le bandeau reste fixe. En haut du fil, tirer le contenu vers le bas puis relâcher pour actualiser les données sans recharger la page. En mode local, seules les fiches embarquées sont disponibles.
 
-Le fil propose des carrousels, une recherche, des filtres, des liens partageables, des mentions J’aime et des favoris. Le mode invité stocke les choix sur l’appareil. Après connexion avec un compte Microsoft EPITA ou par e-mail, les favoris sont privés et synchronisés par Supabase. L’import des choix invités est facultatif.
+Le fil propose des carrousels, une recherche, des filtres, des liens partageables, des mentions J’aime et des favoris. Le mode invité stocke les choix sur l’appareil. Après connexion avec un compte Microsoft EPITA, les favoris sont privés et synchronisés par Supabase. L’import des choix invités est facultatif.
 
 Le thème suit celui de l’appareil jusqu’au premier choix manuel. Le navigateur mémorise le thème et le tri « Plus aimées d’abord ». Ce tri conserve les articles sans vote à la suite et respecte l’ordre éditorial à égalité. La rubrique « Les plus aimées » affiche uniquement les articles ayant reçu au moins une mention.
 
