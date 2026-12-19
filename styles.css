@@ -249,6 +249,20 @@ aside h2::before { content: ''; display: inline-block; vertical-align: middle; w
 .sheet p, #account-message { color: var(--muted); margin: 8px 0 16px; overflow-wrap: anywhere; }
 .sheet-row { width: 100%; padding: 15px 0; border-top: 1px solid var(--line); font-weight: 650; }
 .sheet-row span:last-child:not([data-icon]) { margin-left: auto; color: var(--muted); }
+.privacy-link { display: inline-flex; align-items: center; min-height: 36px; margin-bottom: 8px; }
+.privacy-link, .privacy a { color: var(--forest); text-decoration: underline; text-underline-offset: .2em; }
+.privacy {
+  width: min(100%, 680px);
+  margin-inline: auto;
+  padding: calc(20px + env(safe-area-inset-top)) var(--gutter) calc(36px + env(safe-area-inset-bottom));
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.privacy h1 { padding: 0; margin: 16px 0 8px; }
+.privacy h2 { font-size: 1.25rem; margin-bottom: 6px; }
+.privacy section { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.privacy p + p, .privacy li + li { margin-top: 10px; }
+.privacy ul { margin: 0; padding-inline-start: 1.25em; }
 .sheet input { padding: 10px; width: 100%; margin: 5px 0 12px; border: 1px solid #aeb8b2; border-radius: 8px; }
 .auth-actions { margin-block: 10px 16px; }
 .auth-actions button { padding: 10px 4px; font-size: .91rem; }
