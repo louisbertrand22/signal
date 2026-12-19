@@ -23,6 +23,8 @@ const icons = {
   finance: '<ellipse cx="9" cy="6" rx="7" ry="3"/><path d="M2 6v11c0 3 5 4 9 3M2 11c0 2 3 3 7 3M16 6v3"/><circle cx="16.5" cy="15.5" r="5.5"/>',
   shield: '<path d="M12 2 3 5v6c0 5 4 9 9 11 5-2 9-6 9-11V5zM8 12l3 3 5-6"/>',
   link: '<path d="m10 14 4-4m-6 1-3 3a4 4 0 0 0 6 6l4-4m1-3 3-3a4 4 0 0 0-6-6L9 8"/>',
+  report: '<path d="M5 21V4m0 1c5-5 9 4 15-1v10c-6 5-10-4-15 1"/>',
+  inbox: '<path d="M3 13 6 4h12l3 9v7H3zM3 13h5l2 3h4l2-3h5"/>',
   logout: '<path d="M10 3H4v18h6m-1-9h12m-5-5 5 5-5 5"/>',
 };
 const icon = name => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">${icons[name]}</svg>`;

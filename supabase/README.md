@@ -51,6 +51,10 @@ Sur Vercel, le navigateur lit le fil public et le relevé des sources via `/api/
 
 Sur une base de test, [tests/access.sql](tests/access.sql) vérifie les permissions dans une transaction annulée. Pour un import manuel ultérieur, `python supabase/import_feed.py` produit `supabase/import_feed.sql` à partir des cartes de la branche courante. L’import ajoute les URL et identifiants absents.
 
+## Signalements
+
+La version 8 du collecteur applique la migration des signalements. Depuis Profil, invités et membres peuvent envoyer un texte de 2 000 caractères maximum. Les messages ne passent pas par le cache du fil. La fonction `signal_is_report_admin()` vérifie dans Supabase l’adresse confirmée et l’identité Microsoft correspondante avant de permettre la lecture. La liste des deux adresses autorisées se trouve dans la migration. Toute modification de cette liste sur une base existante nécessite une nouvelle migration. Vérifier les permissions avec [tests/reports.sql](tests/reports.sql) sur une base de test isolée.
+
 ## Contrat pour le développement
 
 | Objet | Usage |

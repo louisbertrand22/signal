@@ -1,6 +1,8 @@
+import { setupReports } from './reports.js';
 import { createClient } from '@supabase/supabase-js';
 
 const db = createClient(PROJECT_URL, PUBLIC_KEY);
+const updateReportAccess = setupReports(db);
 const microsoft = document.querySelector('#microsoft-login');
 const account = document.querySelector('#account');
 const member = document.querySelector('#member');
@@ -192,9 +194,10 @@ async function change({ action, id, importing }) {
 
 function sessionChanged(session) {
   const next = session?.user ?? null;
-  if (next?.id === user?.id && user !== undefined) return;
+  if (next?.id === user?.id && next?.email === user?.email && user !== undefined) return;
   user = next;
   window.signalUser = user;
+  void updateReportAccess(user);
   microsoft.disabled = false;
   if (account.open && user) account.close();
   document.querySelector('#profile-title').textContent = user ? 'Mon compte' : 'Mode invité';

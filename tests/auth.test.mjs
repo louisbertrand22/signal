@@ -41,6 +41,8 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
   let rankingOffline = false;
   const errors = [];
   let azureEnabled = false;
+  let admin = false;
+  const reports = [];
   let oauth;
   const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
   t.after(() => browser.close());
@@ -75,6 +77,15 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
       return route.abort();
     }
     if (url.origin !== project) return route.abort();
+    if (path === '/rest/v1/rpc/signal_is_report_admin') return route.fulfill({ json: admin });
+    if (path === '/rest/v1/signal_reports') {
+      if (req.method() === 'POST') {
+        reports.push(req.postDataJSON());
+        return route.fulfill({ status: 201 });
+      }
+      assert.equal(admin, true);
+      return route.fulfill({ json: reports.map(row => ({ ...row, created_at: '2026-12-19T13:00:00Z', id: 1 })) });
+    }
     if (path === '/auth/v1/settings') return route.fulfill({ json: { external: { azure: azureEnabled } } });
     if (path === '/auth/v1/authorize') {
       oauth = url;
@@ -187,6 +198,15 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
   await page.locator('#back').click();
   await card.locator('[data-action=saved]').click();
   await page.locator('#profile').click();
+  assert.equal(await page.locator('#open-inbox').isVisible(), false);
+  await page.locator('#open-report').click();
+  await page.locator('#report-message').fill('   ');
+  assert.equal(await page.locator('#report-form button').isDisabled(), true);
+  const report = 'Les favoris disparaissent. <script>test</script>';
+  await page.locator('#report-message').fill(report);
+  await page.locator('#report-form button').click();
+  await page.locator('#account-message').getByText(/envoyé/).waitFor();
+  assert.deepEqual(reports, [{ message: report }]);
   const microsoftLogin = page.getByRole('button', { name: 'Continuer avec Microsoft EPITA' });
   assert.equal(await page.locator('#guest button').count(), 1);
   assert.equal(await page.locator('#account input[type="email"], #account input[type="password"]').count(), 0);
@@ -200,6 +220,7 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
   assert.equal(oauth.searchParams.get('scopes'), 'email');
   assert.equal(oauth.searchParams.get('redirect_to'), origin);
   await page.locator('#profile').click();
+  assert.equal(await page.locator('#open-inbox').isVisible(), false);
   await page.locator('#merge').click();
   await page.locator('#merge').waitFor({ state: 'hidden' });
   assert(saved.has('live'));
@@ -222,6 +243,7 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
   await card.getByText('1 J’aime').waitFor();
   await popular.click();
   assert.deepEqual(await order(), ['source', 'live']);
+  admin = true;
   firstRanking = Promise.withResolvers();
   const response = page.waitForResponse(r => r.url() === origin + 'api/signal-public?view=feed');
   await page.reload();
@@ -245,9 +267,16 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
   await card.waitFor({ state: 'hidden' });
   assert.equal(saved.size, 0);
   await page.locator('#profile').click();
+  await page.locator('#open-inbox').click();
+  await page.locator('#report-list article').waitFor();
+  assert.equal(await page.locator('#report-list p').textContent(), report);
+  assert.equal(await page.locator('#report-list script').count(), 0);
+  await page.locator('#inbox [data-close]').click();
   await page.locator('#logout').click();
   await page.waitForFunction(() => window.signalUser === null);
   await card.waitFor();
+  assert.equal(await page.locator('#open-inbox').evaluate(el => el.hidden), true);
+  assert.equal(await page.locator('#report-list article').count(), 0);
   feedOffline = true;
   await page.reload();
   await page.locator('#notice').getByText(/actualités enregistrées/).waitFor();

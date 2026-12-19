@@ -145,6 +145,11 @@ def prepare_collection(url, cards, feeds, preview, since):
                 on conflict do nothing returning version
             """).fetchone():
                 conn.execute((MIGRATIONS / "20261217000300_like_counts.sql").read_text(encoding="utf-8"))
+            if conn.execute("""
+                insert into public.signal_bootstrap (version) values (8)
+                on conflict do nothing returning version
+            """).fetchone():
+                conn.execute((MIGRATIONS / "20261219000100_reports.sql").read_text(encoding="utf-8"))
             # Reconcile late arrivals and editorial corrections in one statement. Never
             # replace an existing archive entry or a human review with generated prose.
             archive = briefing.archives()

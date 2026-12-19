@@ -249,6 +249,21 @@ aside h2::before { content: ''; display: inline-block; vertical-align: middle; w
 .sheet p, #account-message { color: var(--muted); margin: 8px 0 16px; overflow-wrap: anywhere; }
 .sheet-row { width: 100%; padding: 15px 0; border-top: 1px solid var(--line); font-weight: 650; }
 .sheet-row span:last-child:not([data-icon]) { margin-left: auto; color: var(--muted); }
+#open-inbox span:last-child {
+  font-size: .75rem; background: var(--hint); color: var(--forest); padding: 4px 9px; border-radius: 12px;
+}
+#report-form label { display: block; font-weight: 650; margin: 18px 0 8px; }
+#report-message {
+  display: block; width: 100%; resize: vertical; font: inherit; line-height: 1.5; color: inherit;
+  background: var(--soft); border: 1px solid var(--line); padding: 12px; border-radius: 14px;
+}
+#report-count { font-size: .8rem; color: var(--muted); text-align: right; margin-top: 5px; }
+#report-help { font-size: .9rem; line-height: 1.45; }
+#report-status:empty, #inbox-status:empty { display: none; }
+#report-list article { padding-top: 14px; border-top: 1px solid var(--line); }
+#report-list article:first-child { margin-top: 12px; }
+#report-list time { color: var(--forest); font-size: .83rem; font-weight: 650; }
+#report-list p { white-space: pre-wrap; line-height: 1.5; color: var(--ink); }
 .privacy-link { display: inline-flex; align-items: center; min-height: 36px; margin-bottom: 8px; }
 .privacy-link, .privacy a { color: var(--forest); text-decoration: underline; text-underline-offset: .2em; }
 .privacy {
