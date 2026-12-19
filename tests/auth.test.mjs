@@ -14,7 +14,8 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
     encoded({ sub: user.id, exp: Math.floor(Date.now() / 1000) + 3600 }), encoded('test')].join('.');
   const { outputFiles } = await build({
     entryPoints: ['sync.js'], bundle: true, write: false,
-    define: { PROJECT_URL: JSON.stringify(project), PUBLIC_KEY: JSON.stringify('sb_publishable_test') },
+    define: { PROJECT_URL: JSON.stringify(project), PUBLIC_KEY: JSON.stringify('sb_publishable_test'),
+      USE_PUBLIC_CACHE: 'true' },
   });
   const html = (await readFile('index.html', 'utf8')).replace('</body>', '<script defer src="sync.js"></script></body>');
   const article = {
@@ -54,6 +55,18 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
     if (url.origin === new URL(origin).origin) {
       if (path === '/') return route.fulfill({ contentType: 'text/html', body: html });
       if (path === '/sync.js') return route.fulfill({ contentType: 'text/javascript', body: outputFiles[0].text });
+      if (path === '/api/signal-public' && url.searchParams.get('view') === 'feed') {
+        assert.equal(req.headers().authorization, undefined);
+        if (feedOffline) return route.fulfill({ status: 502, json: {} });
+        return firstFeed.promise.then(() => route.fulfill({ json: { rows: [
+          article, sourceCard, { ...article, id: 'alternate', grouped_into: 'live' },
+        ], next: null } }));
+      }
+      if (path === '/api/signal-public' && url.searchParams.get('view') === 'watch') {
+        return route.fulfill({ json: { rows: [{
+          checked_at: '2026-12-16T18:46:05Z', report: { publisher: 'X', url: 'https://x.com', note: 'Inaccessible', total: 0 },
+        }], next: null } });
+      }
       if (path === '/logos/aws.png') return route.abort();
       if (/^\/logos\/[a-z]+\.(png|ico|webp|jpg)$/.test(path)) return route.fulfill({ path: path.slice(1) });
       if (/^\/(app\.js|feed\.js|styles\.css|images\/\w+\.webp)$/.test(path)) {
@@ -70,15 +83,6 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
     }
     if (path === '/auth/v1/user') return route.fulfill({ json: user });
     if (path === '/auth/v1/logout') return route.fulfill({ status: 204 });
-    if (path === '/rest/v1/signal_feed') {
-      if (feedOffline) return route.fulfill({ status: 403, json: {} });
-      return firstFeed.promise.then(() => route.fulfill({ json: [
-        article, sourceCard, { ...article, id: 'alternate', grouped_into: 'live' },
-      ] }));
-    }
-    if (path === '/rest/v1/signal_watch') return route.fulfill({ json: [{
-      checked_at: '2026-12-16T18:46:05Z', report: { publisher: 'X', url: 'https://x.com', note: 'Inaccessible', total: 0 },
-    }] });
     if (path === '/rest/v1/rpc/signal_like_counts') {
       if (firstRanking) return firstRanking.promise.then(() => route.fulfill({ json: [
         { article_id: 'source', like_count: sourceLikes }, { article_id: 'live', like_count: 1 },
@@ -163,7 +167,7 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
   await swipe('Move', 390);
   assert.equal(await top('.masthead'), header);
   assert.ok(await top('#stories') > content);
-  const update = page.waitForRequest(req => req.url().startsWith(project + '/rest/v1/signal_feed'));
+  const update = page.waitForRequest(req => req.url() === origin + 'api/signal-public?view=feed');
   await swipe('End');
   await update;
   await page.locator('#pull').waitFor({ state: 'hidden' });
@@ -217,7 +221,7 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
   await popular.click();
   assert.deepEqual(await order(), ['source', 'live']);
   firstRanking = Promise.withResolvers();
-  const response = page.waitForResponse(r => r.url().includes('/rest/v1/signal_feed'));
+  const response = page.waitForResponse(r => r.url() === origin + 'api/signal-public?view=feed');
   await page.reload();
   await response;
   await page.locator('#feed-loading').waitFor();

@@ -18,7 +18,8 @@ if (url || key) {
     outfile: 'dist/sync.js',
     bundle: true,
     minify: true,
-    define: { PROJECT_URL: JSON.stringify(url), PUBLIC_KEY: JSON.stringify(key) },
+    define: { PROJECT_URL: JSON.stringify(url), PUBLIC_KEY: JSON.stringify(key),
+      USE_PUBLIC_CACHE: JSON.stringify(process.env.VERCEL === '1') },
   });
   page = page.replace('</body>', '<script defer src="sync.js"></script>\n</body>');
 } else {
