@@ -329,26 +329,3 @@ if (usePublicCache) {
     if (!document.hidden) queueFeedUpdate();
   }, 120_000);
 }
-
-const watchPanel = document.querySelector('#watch');
-watchPanel.hidden = false;
-watchPanel.addEventListener('toggle', async () => {
-  if (!watchPanel.open) return;
-  const display = watchPanel.querySelector('div');
-  display.textContent = 'Lecture du dernier relevé…';
-  try {
-    const reports = usePublicCache ? await publicRows('watch')
-      : await pages(() => db.from('signal_watch').select('report,checked_at').order('publisher'));
-    if (!reports.length) throw new Error();
-    const available = reports.filter(row => row.report.total > 0).length;
-    const latest = new Date(Math.max(...reports.map(row => Date.parse(row.checked_at))));
-    const date = latest.toLocaleString('fr-FR', { timeZone: 'Europe/Paris', dateStyle: 'medium', timeStyle: 'short' });
-    display.innerHTML = `<strong>${available} sur ${reports.length} avec des éléments datés</strong>
-      <p>Dernier relevé le ${date} à Paris. Les agrégateurs servent au repérage. La date de publication vient de la source.</p>
-      ${reports.sort((a, b) => Number(!!b.report.note) - Number(!!a.report.note)).map(({ report: row }) =>
-        `<a href="${escapeText(safeLink(row.url)?.href)}" rel="noopener noreferrer" target="_blank">
-          <strong>${escapeText(row.publisher)}</strong><small>${escapeText(row.note || `${row.total} éléments datés · dernier le ${row.latest}`)}</small></a>`).join('')}`;
-  } catch {
-    display.textContent = 'Le relevé des sources est temporairement indisponible.';
-  }
-});

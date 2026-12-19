@@ -64,11 +64,6 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
           article, sourceCard, { ...article, id: 'alternate', grouped_into: 'live' },
         ], next: null } }));
       }
-      if (path === '/api/signal-public' && url.searchParams.get('view') === 'watch') {
-        return route.fulfill({ json: { rows: [{
-          checked_at: '2026-12-16T18:46:05Z', report: { publisher: 'X', url: 'https://x.com', note: 'Inaccessible', total: 0 },
-        }], next: null } });
-      }
       if (path === '/logos/aws.png') return route.abort();
       if (/^\/logos\/[a-z]+\.(png|ico|webp|jpg)$/.test(path)) return route.fulfill({ path: path.slice(1) });
       if (/^\/(app\.js|feed\.js|styles\.css|images\/\w+\.webp)$/.test(path)) {
@@ -158,9 +153,7 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
   await page.locator('#back').click();
   await page.locator('#detail').waitFor({ state: 'hidden' });
   assert.equal(await page.locator('.card').count(), 2);
-  await page.locator('#watch summary').click();
-  await page.locator('#watch').getByText('Inaccessible').waitFor();
-  await page.locator('#watch summary').click();
+  assert.equal(await page.locator('#watch').count(), 0);
   await card.locator('.carousel').waitFor({ state: 'detached' });
   assert.equal(await source.locator('img').count(), 0);
   await card.getByText('2 sources').click();
@@ -187,7 +180,7 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
   await card.getByText('Lire le décryptage').click();
   await page.locator('.brief').waitFor();
   await page.locator('#analysis .emblem img[src="logos/alibaba.png"]').evaluate(img => img.decode());
-  assert.deepEqual(await page.locator('.brief h3').allTextContents(), ['Les faits', 'Ce que ça change', 'À vérifier']);
+  assert.deepEqual(await page.locator('.brief h3').allTextContents(), ['Les faits', 'Ce que ça change', 'Les messages clés à retenir']);
   assert.equal(await page.locator('.brief details').count(), 1);
   assert.equal(await page.locator('.brief .unavailable').count(), 0);
   assert.equal(await page.locator('.brief p').nth(1).textContent(), '<script>danger</script>');
@@ -200,13 +193,14 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
   await page.locator('#profile').click();
   assert.equal(await page.locator('#open-inbox').isVisible(), false);
   await page.locator('#open-report').click();
+  await page.locator('#report-category').selectOption('suggestion');
   await page.locator('#report-message').fill('   ');
   assert.equal(await page.locator('#report-form button').isDisabled(), true);
   const report = 'Les favoris disparaissent. <script>test</script>';
   await page.locator('#report-message').fill(report);
   await page.locator('#report-form button').click();
   await page.locator('#account-message').getByText(/envoyé/).waitFor();
-  assert.deepEqual(reports, [{ message: report }]);
+  assert.deepEqual(reports, [{ category: 'suggestion', message: report }]);
   const microsoftLogin = page.getByRole('button', { name: 'Continuer avec Microsoft EPITA' });
   assert.equal(await page.locator('#guest button').count(), 1);
   assert.equal(await page.locator('#account input[type="email"], #account input[type="password"]').count(), 0);
@@ -269,6 +263,7 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
   await page.locator('#profile').click();
   await page.locator('#open-inbox').click();
   await page.locator('#report-list article').waitFor();
+  assert.equal(await page.locator('#report-list strong').textContent(), 'Recommandation');
   assert.equal(await page.locator('#report-list p').textContent(), report);
   assert.equal(await page.locator('#report-list script').count(), 0);
   await page.locator('#inbox [data-close]').click();
@@ -332,6 +327,11 @@ test('bottom bar previews a drag and commits only on release inside the bar', as
   await page.locator('main').evaluate(el => el.scrollTo(0, 0));
   await page.locator('.card').first().getByText('Lire le décryptage').click();
   await page.locator('.brief').getByText(/quelle faille reste ouverte/).waitFor();
+  assert.equal(await page.locator('.brief [data-section]').count(), 12);
+  await page.getByText('Tout ouvrir').click();
+  assert.equal(await page.locator('.brief details[open]').count(), 10);
+  assert.equal(await page.locator('.brief [data-section=secteur] a').count(), 1);
+  await page.getByText('Tout fermer').click();
   await page.locator('#back').click();
   await page.locator('#detail').waitFor({ state: 'hidden' });
   await touch('Start', feed);

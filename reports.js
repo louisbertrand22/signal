@@ -2,6 +2,13 @@
 export function setupReports(db) {
   const report = document.querySelector('#report');
   const message = document.querySelector('#report-message');
+  const category = document.querySelector('#report-category');
+  const problemHint = message.placeholder;
+  function updateHint() {
+    message.placeholder = category.value === 'suggestion'
+      ? 'Que pourrait-on améliorer dans Signal ? En quoi cela vous aiderait-il ?' : problemHint;
+  }
+  category.onchange = updateHint;
   const form = document.querySelector('#report-form');
   const submit = form.querySelector('button');
   const status = document.querySelector('#report-status');
@@ -30,21 +37,22 @@ export function setupReports(db) {
     event.preventDefault();
     if (submit.disabled) return;
     const version = session;
-    message.readOnly = true;
+    message.readOnly = category.disabled = true;
     updateForm();
     status.textContent = 'Envoi en cours…';
     try {
-      await db.from('signal_reports').insert({ message: message.value.trim() }).throwOnError();
+      await db.from('signal_reports').insert({ category: category.value, message: message.value.trim() }).throwOnError();
       if (version !== session) return;
       form.reset();
+      updateHint();
       status.textContent = '';
       report.close();
-      document.querySelector('#account-message').textContent = 'Merci, votre signalement a été envoyé.';
+      document.querySelector('#account-message').textContent = 'Merci, votre message a été envoyé.';
     } catch {
       if (version === session) status.textContent = 'Envoi impossible. Votre texte est conservé ici pour réessayer.';
     } finally {
       if (version === session) {
-        message.readOnly = false;
+        message.readOnly = category.disabled = false;
         updateForm();
       }
     }
@@ -61,9 +69,9 @@ export function setupReports(db) {
     if (admin.hidden || !inbox.open) return;
     const version = ++request;
     more.hidden = true;
-    inboxStatus.textContent = 'Chargement des signalements…';
+    inboxStatus.textContent = 'Chargement des messages…';
     try {
-      let query = db.from('signal_reports').select('id,created_at,message').order('id', { ascending: false });
+      let query = db.from('signal_reports').select('id,created_at,category,message').order('id', { ascending: false });
       if (cursor) query = query.lt('id', cursor);
       const { data } = await query.limit(26).throwOnError();
       if (version !== request || !inbox.open) return;
@@ -74,16 +82,18 @@ export function setupReports(db) {
         time.textContent = date.format(new Date(row.created_at));
         const body = document.createElement('p');
         body.textContent = row.message;
-        article.append(time, body);
+        const tag = document.createElement('strong');
+        tag.textContent = row.category === 'suggestion' ? 'Recommandation' : 'Problème';
+        article.append(tag, time, body);
         list.append(article);
         cursor = row.id;
       }
-      inboxStatus.textContent = list.childElementCount ? '' : 'Aucun signalement pour le moment.';
+      inboxStatus.textContent = list.childElementCount ? '' : 'Aucun message pour le moment.';
       more.textContent = 'Voir les précédents';
       more.hidden = data.length <= 25;
     } catch {
       if (version !== request) return;
-      inboxStatus.textContent = 'Lecture des signalements impossible.';
+      inboxStatus.textContent = 'Lecture des messages impossible.';
       more.textContent = 'Réessayer';
       more.hidden = false;
     }
@@ -103,7 +113,8 @@ export function setupReports(db) {
     inbox.close();
     report.close();
     form.reset();
-    message.readOnly = false;
+    updateHint();
+    message.readOnly = category.disabled = false;
     status.textContent = '';
     updateForm();
     if (!user) return;

@@ -112,9 +112,16 @@ function timestamp(a, expanded = false) {
 }
 
 const extraSections = [
-  ['technologie', 'Comment ça fonctionne'], ['objectifs', 'Objectif annoncé'],
-  ['metiers', 'Dans les équipes'], ['si', 'Côté informatique'],
-  ['entreprise', 'L’organisation'], ['secteur', 'Repères sur le secteur'], ['historique', 'Historique'],
+  ['entreprise', 'L’entreprise ou l’acteur concerné'],
+  ['secteur', 'Le secteur à 360°'],
+  ['objectifs', 'Les objectifs de l’annonce'],
+  ['technologie', 'La technologie et son fonctionnement'],
+  ['valeur', 'La valeur ajoutée'],
+  ['si', 'Les impacts sur les systèmes d’information'],
+  ['metiers', 'Les métiers et les modèles économiques'],
+  ['historique', 'Les évolutions des dernières années'],
+  ['strategie', 'L’analyse stratégique'],
+  ['critique', 'L’analyse critique'],
 ];
 
 function safeLink(value) {
@@ -179,32 +186,32 @@ function coverage(a, expanded = false) {
 
 function dossier(a) {
   const brief = a.brief || {};
-  const seen = new Set([a.title]);
+  const seen = new Set();
   const take = value => {
     if (!value || seen.has(value)) return '';
     seen.add(value);
     return `<p>${escapeText(value)}</p>`;
   };
-  const facts = take(brief.faits || a.summary);
-  // Older dossiers predate the continuous analysis. Keep their reasoning together.
-  const analysis = brief.analyse ? take(brief.analyse)
-    : [brief.technologie, brief.strategie, brief.valeur || a.meaning, brief.critique].map(take).join('');
+  const facts = take(brief.faits || a.summary || a.title);
+  const analysis = take(brief.analyse);
+  const takeaway = take(brief.synthese);
   const decision = take(brief.messages || a.CEO);
+  const fallback = { si: a.DSI, metiers: a.board, valeur: a.meaning };
   const extra = extraSections.map(([key, label]) => {
-    if (brief.analyse && key === 'objectifs') return '';
-    const text = take(brief[key] || ({ si: a.DSI, metiers: a.board })[key]);
+    const text = take(brief[key] || fallback[key]);
     if (!text) return '';
     const ref = safeLink(brief.references?.[key]);
-    return `<details><summary>${label}</summary>${text}
+    return `<details data-section="${key}"><summary>${label}</summary>${text}
       ${ref ? `<a href="${escapeText(ref.href)}" target="_blank" rel="noopener noreferrer">${escapeText(ref.hostname.replace(/^www\./, ''))} ${icon('external')}</a>` : ''}
     </details>`;
   }).join('');
   return `<div class="brief">
-    ${facts ? `<h3>Les faits</h3>${facts}` : ''}
+    <section data-section="faits"><h3>Les faits</h3>${facts}</section>
     ${analysis ? `<h3>Ce que ça change</h3>${analysis}`
-      : '<p class="unavailable">Les informations disponibles ne suffisent pas à établir les conséquences de cette annonce.</p>'}
-    ${decision ? `<section class="decision"><h3>À vérifier</h3>${decision}</section>` : ''}
+      : '<p class="unavailable">Décryptage partiel. Seuls les éléments disponibles sont présentés.</p>'}
     ${extra ? `<div class="brief-head"><strong>Pour aller plus loin</strong><button data-expand>Tout ouvrir</button></div>${extra}` : ''}
+    ${takeaway || decision ? `<section class="decision" data-section="messages"><h3>Les messages clés à retenir</h3>${takeaway}
+      ${decision ? `<strong>À vérifier</strong>${decision}` : ''}</section>` : ''}
   </div>`;
 }
 
@@ -342,7 +349,7 @@ function card(a, first) {
   const image = artwork(a);
   const slides = [
     ['Visuel de la source', ''],
-    ['À retenir', a.brief?.messages || a.meaning || a.CEO],
+    ['À retenir', a.brief?.synthese || a.brief?.messages || a.meaning || a.CEO],
     ['Impacts sur les SI', a.brief?.si || a.DSI],
   ].filter(([, value], i) => !i || value);
   const summary = a.brief?.faits || a.summary;
@@ -472,7 +479,7 @@ function visibleArticles() {
     } else if (state.topic !== 'all' && a.topic !== state.topic && !(state.topic === 'ai' && a.topic === 'models')) return false;
     if (!terms.length) return true;
     const fields = [a.title, a.source_title, a.summary, a.publisher, a.meaning, a.CEO, a.board, a.DSI, topics[a.topic],
-      a.brief?.faits, a.brief?.analyse, a.brief?.messages, a.brief?.strategie, a.brief?.critique, a.brief?.valeur,
+      a.brief?.faits, a.brief?.analyse, a.brief?.messages, a.brief?.synthese,
       ...extraSections.map(([key]) => a.brief?.[key]), ...(a.coverage?.sources || []).map(row => row.publisher)];
     const searchable = simplify(fields.join(' '));
     return terms.every(term => searchable.includes(term));
@@ -611,7 +618,7 @@ main.addEventListener('touchstart', event => {
   if (refreshing) return;
   if (gesture) resetPull();
   if (!mobileLayout.matches || main.scrollTop > 0 || event.touches.length !== 1
-      || event.target.closest('input, #watch > div')) return;
+      || event.target.closest('input')) return;
   const { clientX, clientY } = event.touches[0];
   gesture = { clientX, clientY, dragging: false, ready: false };
 }, { passive: true });
