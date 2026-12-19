@@ -733,8 +733,6 @@ async function share(a) {
 
 profileMenu.addEventListener('close', () => {
   document.querySelectorAll('[data-profile]').forEach(button => button.setAttribute('aria-expanded', 'false'));
-  $('#login').hidden = true;
-  $('#login').reset();
   $('#account-message').textContent = '';
 });
 document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('click', event => {

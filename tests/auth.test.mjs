@@ -188,6 +188,8 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
   await card.locator('[data-action=saved]').click();
   await page.locator('#profile').click();
   const microsoftLogin = page.getByRole('button', { name: 'Continuer avec Microsoft EPITA' });
+  assert.equal(await page.locator('#guest button').count(), 1);
+  assert.equal(await page.locator('#account input[type="email"], #account input[type="password"]').count(), 0);
   await microsoftLogin.click();
   await page.getByText(/Connexion Microsoft EPITA indisponible/).waitFor();
   assert.equal(oauth, undefined);

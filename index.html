@@ -97,19 +97,10 @@
     <button class="sheet-row" data-page="saved"><span data-icon="bookmark"></span>Mes favoris<span id="saved-total"></span></button>
     <button class="sheet-row" data-page="liked"><span data-icon="heart"></span>Mes J’aime<span id="liked-total"></span></button>
     <div id="guest">
-      <p>Connectez-vous pour retrouver vos favoris sur tous vos appareils.</p>
+      <p>Connectez-vous avec votre compte Microsoft EPITA pour retrouver vos favoris sur tous vos appareils.</p>
       <button class="primary" id="microsoft-login" disabled><img src="logos/microsoft.ico" width="20" height="20" alt="">Continuer avec Microsoft EPITA</button>
-      <div class="auth-actions">
-        <button class="primary" data-auth="signin" disabled>Se connecter</button>
-        <button class="primary" data-auth="signup" disabled>Créer un compte</button>
-      </div>
       <p id="unavailable">La connexion est indisponible en mode local.</p>
     </div>
-    <form id="login" hidden>
-      <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
-      <label>Mot de passe<input type="password" name="password" autocomplete="current-password" required></label>
-      <button class="primary" type="submit">Connexion</button>
-    </form>
     <div id="member" hidden>
       <p>Vos favoris sont synchronisés avec votre compte.</p>
       <button class="primary" id="merge" hidden>Ajouter mes likes et favoris de cet appareil</button>
