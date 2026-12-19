@@ -96,6 +96,8 @@
     <a class="privacy-link" href="confidentialite.html">Confidentialité</a>
     <button class="sheet-row" data-page="saved"><span data-icon="bookmark"></span>Mes favoris<span id="saved-total"></span></button>
     <button class="sheet-row" data-page="liked"><span data-icon="heart"></span>Mes J’aime<span id="liked-total"></span></button>
+    <button class="sheet-row" id="open-report" aria-haspopup="dialog" hidden><span data-icon="report"></span>Signaler un problème</button>
+    <button class="sheet-row" id="open-inbox" aria-haspopup="dialog" hidden><span data-icon="inbox"></span>Signalements reçus<span>Admin</span></button>
     <div id="guest">
       <p>Connectez-vous avec votre compte Microsoft EPITA pour retrouver vos favoris sur tous vos appareils.</p>
       <button class="primary" id="microsoft-login" disabled><img src="logos/microsoft.ico" width="20" height="20" alt="">Continuer avec Microsoft EPITA</button>
@@ -107,6 +109,30 @@
       <button class="sheet-row" id="logout"><span data-icon="logout"></span>Se déconnecter</button>
     </div>
     <div id="account-message" role="status"></div>
+  </dialog>
+  <dialog class="sheet" id="report" aria-labelledby="report-title">
+    <div class="sheet-head">
+      <h2 id="report-title">Signaler un problème</h2>
+      <button class="icon-button" data-close aria-label="Fermer le formulaire" data-icon="close" autofocus></button>
+    </div>
+    <form id="report-form">
+      <label for="report-message">Que s’est-il passé ?</label>
+      <textarea id="report-message" rows="6" required maxlength="2000" aria-describedby="report-help"
+        placeholder="Indiquez où le problème est apparu et comment le reproduire."></textarea>
+      <div id="report-count">0 / 2 000</div>
+      <p id="report-help">Seuls les administrateurs de Signal pourront lire votre message. Évitez les données personnelles et les mots de passe.</p>
+      <p id="report-status" role="status"></p>
+      <button class="primary" type="submit" disabled>Envoyer le signalement</button>
+    </form>
+  </dialog>
+  <dialog class="sheet" id="inbox" aria-labelledby="inbox-title">
+    <div class="sheet-head">
+      <h2 id="inbox-title">Signalements reçus</h2>
+      <button class="icon-button" data-close aria-label="Fermer les signalements" data-icon="close" autofocus></button>
+    </div>
+    <div id="report-list"></div>
+    <p id="inbox-status" role="status"></p>
+    <button class="primary" id="more-reports" hidden>Voir les précédents</button>
   </dialog>
   <dialog class="sheet" id="options" aria-labelledby="options-title">
     <div class="sheet-head">
