@@ -285,9 +285,9 @@ aside h2::before { content: ''; display: inline-block; vertical-align: middle; w
 }
 #pull { display: none; }
 @media (max-width: 849px) {
-  html { overflow: hidden; overscroll-behavior-y: none; }
+  html:has(.layout) { overflow: hidden; overscroll-behavior-y: none; }
   .layout { display: grid; height: 100dvh; grid-template-rows: auto minmax(0, 1fr); }
-  main { overflow-y: auto; overscroll-behavior-y: none; }
+  .layout > main { overflow-y: auto; overscroll-behavior-y: none; }
   #pull {
     display: grid; place-items: center; overflow: hidden; height: 0;
     color: var(--forest); font-weight: 600; font-size: .85rem;
