@@ -22,8 +22,9 @@ class EditorialTest(unittest.TestCase):
         for row in local + briefing.archives():
             if row.get("brief", {}).get("origin") != "archive":
                 continue
-            required = ("titre", "faits", "analyse", "messages") if row["brief"].get("excerpt_only") else briefing.FIELDS
-            self.assertTrue(all(row["brief"][key] for key in required), row["id"])
+            values = [row["brief"][key] for key in briefing.FIELDS]
+            self.assertTrue(all(values), row["id"])
+            self.assertEqual(len(values), len(set(values)), row["id"])
             analysis = row["brief"]["analyse"]
             self.assertNotIn(analysis, analyses)
             analyses.add(analysis)
@@ -47,7 +48,7 @@ class EditorialTest(unittest.TestCase):
                       messages="Vérifier les délais de livraison avant de modifier les commandes.",
                       si="Tester la compatibilité de 37 appareils.")
         for valid in (True, False):
-            ask = Mock(side_effect=[output, {"faits_fideles": valid, "analyse_utile": True}])
+            ask = Mock(side_effect=[output, {"faits_fideles": valid, "analyse_utile": True}, OSError()])
             with patch("briefing.read_page", return_value=(None, "")):
                 card = collect.source_card(self.apple)
                 briefing.enrich(self.apple, card, ask)
@@ -70,6 +71,23 @@ class EditorialTest(unittest.TestCase):
             self.assertEqual(ask.call_count, 1)
         ask = Mock(side_effect=[output, {"faits_fideles": True, "analyse_utile": False}])
         self.assertEqual(briefing.generate(self.apple, "", ask), {})
+
+    def test_sections_are_checked_independently_and_keep_sourced_context(self):
+        sections = dict(technologie="La mémoire stocke les données pendant le calcul.",
+                        valeur="Le client gagne 75 % sur le prix de la mémoire.",
+                        critique="Le prix de vente baissera pour les clients.",
+                        strategie="Apple pourrait sécuriser son approvisionnement en mémoire.")
+        ask = Mock(side_effect=[sections, dict(technologie=True, critique=False, strategie=True)])
+        accepted = briefing.expand(self.apple, "", {}, ask, "Apple", "chips")
+        self.assertEqual(set(accepted), {"technologie", "strategie"})
+        keys = set(ask.call_args_list[0].args[2])
+        self.assertEqual(keys, {"objectifs", "technologie", "valeur", "si", "metiers",
+                                "strategie", "critique", "synthese"})
+        self.assertNotIn("valeur", ask.call_args.args[2])
+        brief = briefing.compose(accepted, "Apple", "chips", self.apple["url"], "ai")
+        self.assertEqual(brief["references"]["technologie"], self.apple["url"])
+        self.assertEqual(brief["secteur"], briefing.CONTEXT["sectors"]["chips"][0])
+        self.assertTrue(brief["references"]["historique"].startswith("https://"))
 
     def test_date_domain_and_tracking(self):
         data = b"""<rss version="2.0"><channel><item><title>News about a chip</title>

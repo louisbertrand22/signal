@@ -205,6 +205,36 @@
       "https://about.usps.com/newsroom/national-releases/2025/1114-usps-reports-fiscal-year-2025-results.pdf#page=2",
       "Chez USPS, ce volume est passé de 7,25 milliards en 2024 à 6,84 milliards en 2025. Le débat de 2026 à New York porte sur les conditions de sous-traitance dans le dernier kilomètre.",
       "https://about.usps.com/newsroom/national-releases/2025/1114-usps-reports-fiscal-year-2025-results.pdf#page=2"
+    ],
+    "energy": [
+      "Les centres de données ont consommé environ 415 TWh dans le monde en 2024, soit 1,5 % de la consommation électrique selon l’AIE. Les exploitants négocient avec producteurs, gestionnaires de réseau et financeurs. Les projets se disputent autant les raccordements que la puissance disponible.",
+      "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai",
+      "En 2025, l’AIE estimait que la demande électrique des centres de données avait progressé de 12 % par an sur les cinq années précédentes. Elle envisage près de 945 TWh en 2030 dans son scénario central. Il s’agit d’une projection.",
+      "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai"
+    ],
+    "finance": [
+      "Banques, courtiers et gestionnaires assurent l’accès des clients aux marchés. Les plateformes se distinguent par leurs frais et la qualité d’exécution. À titre de repère sur les infrastructures financières, la BRI mesure 9 600 milliards de dollars de transactions de change par jour en avril 2025. Ce chiffre ne mesure pas les encours de crédit.",
+      "https://www.bis.org/statistics/rpfx25_fx.htm",
+      "La BRI chiffre à 7 500 milliards de dollars les échanges quotidiens de devises en avril 2022, contre 9 600 milliards en avril 2025. La hausse de 28 % concerne les flux sur ce marché, pas le rendement des investissements.",
+      "https://www.bis.org/statistics/rpfx25_fx.htm"
+    ],
+    "literacy": [
+      "Aux États-Unis, les écoles, les bibliothèques et les réseaux pédiatriques peuvent toucher les familles à des âges différents. L’évaluation nationale de lecture 2024 couvre les 50 États et mesure notamment la compréhension de textes littéraires et informatifs.",
+      "https://www.nationsreportcard.gov/reports/reading/2024/g4_8/",
+      "En quatrième année de primaire, le score américain moyen de lecture a reculé de deux points de 2022 à 2024 selon le NCES. Cette évolution nationale ne mesure pas l’efficacité du programme de Géorgie.",
+      "https://www.nationsreportcard.gov/reports/reading/2024/g4_8/"
+    ],
+    "oncology": [
+      "Le Centre international de recherche sur le cancer estime à 20 millions le nombre de nouveaux cas en 2022, tous cancers confondus dans le monde. Universités, hôpitaux et financeurs interviennent à différentes étapes avant une éventuelle application clinique.",
+      "https://www.iarc.who.int/news-events/global-cancer-burden-growing-amidst-mounting-need-for-services/",
+      "Publié en 2024 sur des données de 2022, le bilan du CIRC décrit la charge mondiale du cancer. L’étude de 2026 examine un mécanisme particulier. Ces travaux de portée différente ne permettent pas de mesurer une évolution des traitements.",
+      "https://www.iarc.who.int/news-events/global-cancer-burden-growing-amidst-mounting-need-for-services/"
+    ],
+    "sports": [
+      "La MLS commercialise ses droits de diffusion avec Apple. Les clubs fournissent les événements, les diffuseurs produisent les images et les opérateurs les acheminent vers les abonnés. Dès 2023, le MLS Season Pass visait plus de 100 pays et régions.",
+      "https://www.apple.com/newsroom/2023/02/mls-season-pass-is-now-available-worldwide-on-the-apple-tv-app/",
+      "Au lancement de 2023, Apple mettait en avant un abonnement MLS Season Pass dédié. La communication de 2026 présente la finale aux abonnés Apple TV. Le nombre de territoires annoncé ne renseigne pas sur l’évolution du nombre de spectateurs.",
+      "https://www.apple.com/newsroom/2023/02/mls-season-pass-is-now-available-worldwide-on-the-apple-tv-app/"
     ]
   }
 }

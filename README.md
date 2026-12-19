@@ -1,6 +1,8 @@
 # Signal
 
-[Signal](https://signal-app.fr/) est un fil de veille tech en français pour les comités de direction. Chaque fiche présente l’annonce, l’éditeur, la date et, quand la source la précise, l’heure de Paris. Le décryptage présente les faits, explique ce qu’ils changent concrètement pour les personnes concernées et indique quel point vérifier avant de décider. Les repères sur le secteur et les pistes techniques restent accessibles sous « Pour aller plus loin ».
+[Signal](https://signal-app.fr/) est un fil de veille tech en français pour les comités de direction. Chaque fiche présente l’annonce, l’éditeur, la date et, quand la source la précise, l’heure de Paris. Le décryptage présente les faits, explique ce qu’ils changent concrètement pour les personnes concernées et indique quel point vérifier avant de décider. Les douze rubriques couvrent les faits, l’acteur, le secteur, les objectifs, la technologie, les bénéfices, le SI, les métiers, l’historique, la stratégie, les limites et la synthèse. Le paragraphe « Ce que ça change » reste visible, avec un bouton pour ouvrir les approfondissements en une fois. Le collecteur contrôle chaque rubrique supplémentaire indépendamment. Si des informations manquent, il conserve les rubriques étayées sans inventer de chiffres.
+
+Dans Profil, « Un problème ou une idée ? » permet de signaler un bug ou de proposer une amélioration, même en mode invité sur le site connecté. Seuls les comptes administrateurs autorisés voient « Messages reçus ».
 
 Sur mobile, le bandeau reste fixe. En haut du fil, tirer le contenu vers le bas puis relâcher pour actualiser les données sans recharger la page. En mode local, seules les fiches embarquées sont disponibles.
 
@@ -18,7 +20,7 @@ Le workflow [Veille Signal](.github/workflows/veille.yml) vérifie toutes les vi
 
 ## Collecte et contrôle
 
-Les huit connecteurs initiaux de `collect.py`, le registre `sources.tsv` et les comptes de `watch.py` sont inscrits dans la table `sources`. Désactiver une ligne en base interrompt son suivi. « État de la veille » expose les dates les plus récentes et les échecs du dernier passage. Un flux accessible peut être ancien, partiel ou limité à des extraits. Google Scholar ne dispose ici d’aucun flux configuré. Le lecteur de publications publiques de X suspend les requêtes en cas de refus ou de limitation. Aucun accès payant ou authentifié à ces sources.
+Les huit connecteurs initiaux de `collect.py`, le registre `sources.tsv` et les comptes de `watch.py` sont inscrits dans la table `sources`. Désactiver une ligne en base interrompt son suivi. Les relevés des sources restent disponibles en base pour le suivi du collecteur. Un flux accessible peut être ancien, partiel ou limité à des extraits. Google Scholar ne dispose ici d’aucun flux configuré. Le lecteur de publications publiques de X suspend les requêtes en cas de refus ou de limitation. Aucun accès payant ou authentifié à ces sources.
 
 - Les articles horodatés sont sélectionnés sur les dernières 24 heures. Les publications sans heure restent datées au jour et sont admises aujourd’hui et hier à Paris. Les signaux de découverte ne suffisent pas à dater un article. Les liens, dates et visuels viennent des publications.
 - Le classement utilise le type de source, le sujet et des indices d’impact, avec une pénalité pour les contenus spéculatifs et les publications en série. Les tendances de popularité ne donnent aucun bonus. Jusqu’à huit candidats par cycle sont examinés. Les rubriques marketing, promotions et mises à jour mineures sont filtrées par règles puis par le modèle.

@@ -33,7 +33,8 @@ window.signalFeed = [
         "historique": "https://www.verizon.com/business/resources/T789/reports/2024-dbir-data-breach-investigations-report.pdf#page=8"
       },
       "origin": "archive",
-      "titre": "Brex teste Daybreak pour classer les alertes de sécurité"
+      "titre": "Brex teste Daybreak pour classer les alertes de sécurité",
+      "synthese": "Chez Brex, la priorité des alertes change le délai de correction des failles les plus graves."
     },
     "image_url": "https://images.ctfassets.net/kftzwdyauwt9/7omwz5toXEEIoR80XCUdPR/10f86cf2d5f268d2e521761b6064b08b/Brex-Focus-SEO.png?w=1600&h=900&fit=fill"
   },
@@ -71,7 +72,8 @@ window.signalFeed = [
         "secteur": "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-economy/wp-content/uploads/2025/04/030325-The-Mobile-Economy-2025.pdf#page=7",
         "historique": "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-economy/wp-content/uploads/2024/02/260224-The-Mobile-Economy-2024.pdf#page=8"
       },
-      "origin": "archive"
+      "origin": "archive",
+      "synthese": "La traduction en direct simplifie l’appel, mais les informations engageantes doivent rester vérifiables."
     },
     "image_url": "https://images.ctfassets.net/kftzwdyauwt9/7a167cvwcnjPwXHAPjX8h3/8af485d502f7687f26be2e80ff4f416f/Deutsche-Telekom-Option-A-SEO-review-v3.png?w=1600&h=900&fit=fill"
   },
@@ -110,7 +112,8 @@ window.signalFeed = [
         "secteur": "https://www.srgresearch.com/articles/genai-helps-drive-quarterly-cloud-revenues-to-119-billion-as-growth-rate-jumped-yet-again-in-q4",
         "historique": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20260203-1"
       },
-      "origin": "archive"
+      "origin": "archive",
+      "synthese": "L’accès direct à S3 avantage surtout les études qui relisent rarement les mêmes données."
     },
     "image_url": null
   },
@@ -149,7 +152,8 @@ window.signalFeed = [
         "secteur": "https://www.verizon.com/business/resources/Tb76/reports/2025-dbir-data-breach-investigations-report.pdf#page=15",
         "historique": "https://www.verizon.com/business/resources/T789/reports/2024-dbir-data-breach-investigations-report.pdf#page=8"
       },
-      "origin": "archive"
+      "origin": "archive",
+      "synthese": "Le classement de Microsoft oriente la sélection sans démontrer la couverture des outils utilisés en interne."
     },
     "image_url": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/12/KuppingerCole-2.jpg"
   },
@@ -188,7 +192,8 @@ window.signalFeed = [
         "secteur": "https://www.verizon.com/business/resources/Tb76/reports/2025-dbir-data-breach-investigations-report.pdf#page=15",
         "historique": "https://www.verizon.com/business/resources/T789/reports/2024-dbir-data-breach-investigations-report.pdf#page=8"
       },
-      "origin": "archive"
+      "origin": "archive",
+      "synthese": "La réévaluation du risque NGINX doit être rapprochée de la configuration de chaque serveur."
     },
     "image_url": "https://images.ctfassets.net/kftzwdyauwt9/6d9tdxmDBdbL2DutOYBSfU/3283c238f891d74f56a0124f12097157/dynamic-weird-machine-programming-social.png?w=1600&h=900&fit=fill"
   },
@@ -227,7 +232,8 @@ window.signalFeed = [
         "secteur": "https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/",
         "historique": "https://www.ifpi.org/ifpi-global-music-report-global-recorded-music-revenues-grew-10-2-in-2023/"
       },
-      "origin": "archive"
+      "origin": "archive",
+      "synthese": "Lyria facilite les adaptations musicales si les droits et la qualité des versions suivent."
     },
     "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Lyria_4_x_Flow_Music_copy.width-1300.png"
   },
@@ -266,7 +272,8 @@ window.signalFeed = [
         "secteur": "https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/",
         "historique": "https://www.ifpi.org/ifpi-global-music-report-global-recorded-music-revenues-grew-10-2-in-2023/"
       },
-      "origin": "archive"
+      "origin": "archive",
+      "synthese": "La retouche locale vaut surtout par sa capacité à préserver les passages déjà approuvés."
     },
     "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/lyria_blog_social-share_16-9.width-1300.png"
   },
@@ -305,7 +312,8 @@ window.signalFeed = [
         "historique": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2"
       },
       "origin": "archive",
-      "titre": "Google présente les usages de Gemini 4 dans les simulations scientifiques"
+      "titre": "Google présente les usages de Gemini 4 dans les simulations scientifiques",
+      "synthese": "Une simulation produite plus vite n’a de valeur scientifique que si son résultat est reproductible."
     },
     "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/accelerating-science__header__16x9.width-1300.png"
   },
@@ -342,7 +350,8 @@ window.signalFeed = [
         "secteur": "https://survey.stackoverflow.co/2025/",
         "historique": "https://survey.stackoverflow.co/2025/"
       },
-      "origin": "archive"
+      "origin": "archive",
+      "synthese": "La bêta Mendix ouvre la voie à l’automatisation des changements, avec un besoin accru de contrôle des versions."
     },
     "image_url": "https://assets.new.siemens.com/dam-asset/7e5e75fe-0cd7-42c8-ab08-6cb4b37e4555/siemens-mendix-headless.png?auto=format%2Ccompress&w=1200&h=630&fit=crop&crop=faces%2Cedges&q=60"
   },
@@ -381,7 +390,8 @@ window.signalFeed = [
         "secteur": "https://www.verizon.com/business/resources/Tb76/reports/2025-dbir-data-breach-investigations-report.pdf#page=15",
         "historique": "https://www.verizon.com/business/resources/T789/reports/2024-dbir-data-breach-investigations-report.pdf#page=8"
       },
-      "origin": "archive"
+      "origin": "archive",
+      "synthese": "La mise à jour compromise justifie une enquête sur les installations même si le rôle de l’IA reste incertain."
     },
     "image_url": null
   },
@@ -417,7 +427,8 @@ window.signalFeed = [
         "secteur": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
         "historique": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2"
       },
-      "origin": "archive"
+      "origin": "archive",
+      "synthese": "L’arrivée d’Astra dans l’API ouvre un choix de modèle dont l’intérêt dépend du coût de validation."
     },
     "image_url": null
   },
@@ -453,7 +464,8 @@ window.signalFeed = [
         "secteur": "https://www.srgresearch.com/articles/genai-helps-drive-quarterly-cloud-revenues-to-119-billion-as-growth-rate-jumped-yet-again-in-q4",
         "historique": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20260203-1"
       },
-      "origin": "archive"
+      "origin": "archive",
+      "synthese": "Le partenariat IBM-AWS simplifie la coordination du projet sans régler à lui seul la responsabilité des erreurs."
     },
     "image_url": null
   },
@@ -489,7 +501,8 @@ window.signalFeed = [
         "secteur": "https://www.verizon.com/business/resources/Tb76/reports/2025-dbir-data-breach-investigations-report.pdf#page=15",
         "historique": "https://www.verizon.com/business/resources/T789/reports/2024-dbir-data-breach-investigations-report.pdf#page=8"
       },
-      "origin": "archive"
+      "origin": "archive",
+      "synthese": "Le contrôle d’un agent passe par la reconstitution de ses actions et des données transmises."
     },
     "image_url": null
   },
@@ -525,7 +538,8 @@ window.signalFeed = [
         "secteur": "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-economy/wp-content/uploads/2025/04/030325-The-Mobile-Economy-2025.pdf#page=7",
         "historique": "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-economy/wp-content/uploads/2024/02/260224-The-Mobile-Economy-2024.pdf#page=8"
       },
-      "origin": "archive"
+      "origin": "archive",
+      "synthese": "Les usages de Gemini sur le terrain dépendent de la qualité d’écoute et de la maîtrise de la caméra."
     },
     "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/A2A__S2ST_Bundle__blog_header__light__static_.width-1300.png"
   },
@@ -561,7 +575,8 @@ window.signalFeed = [
         "secteur": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
         "historique": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2"
       },
-      "origin": "archive"
+      "origin": "archive",
+      "synthese": "Fable et Mythos doivent être départagés sur des résultats effectivement utilisables par les spécialistes."
     },
     "image_url": "https://assets.claude.com/21b3240f9264f8e4c8ab1390e2702cf1401b2367.jpg"
   }

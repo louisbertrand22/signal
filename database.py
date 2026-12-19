@@ -150,6 +150,11 @@ def prepare_collection(url, cards, feeds, preview, since):
                 on conflict do nothing returning version
             """).fetchone():
                 conn.execute((MIGRATIONS / "20261219000100_reports.sql").read_text(encoding="utf-8"))
+            if conn.execute("""
+                insert into public.signal_bootstrap (version) values (9)
+                on conflict do nothing returning version
+            """).fetchone():
+                conn.execute((MIGRATIONS / "20261219000200_suggestions.sql").read_text(encoding="utf-8"))
             # Reconcile late arrivals and editorial corrections in one statement. Never
             # replace an existing archive entry or a human review with generated prose.
             archive = briefing.archives()
@@ -164,15 +169,20 @@ def prepare_collection(url, cards, feeds, preview, since):
                 where s.article_id = a.id and (s.brief is null or
                   (s.generated and not s.reviewed and s.brief->>'origin' in ('source', 'ai')))
             """, (Jsonb(editions),))
-            # Backfill only the missing paragraph on matching archived facts.
+            # Complete missing sections and links without overwriting existing archive text.
             conn.execute("""
                 update public.ai_analysis s
-                set brief = s.brief || jsonb_build_object('analyse', e.brief->'analyse')
+                set brief = e.brief || jsonb_strip_nulls(s.brief) || jsonb_build_object(
+                    'references', coalesce(e.brief->'references', '{}'::jsonb) || coalesce(s.brief->'references', '{}'::jsonb))
                 from public.articles a join jsonb_to_recordset(%s) as e(id text, url text, brief jsonb)
                     on a.id = e.id and a.url = e.url
                 where s.article_id = a.id and s.brief->>'origin' = 'archive'
                   and s.brief->>'faits' = e.brief->>'faits'
-                  and s.brief->>'analyse' is null and e.brief->>'analyse' is not null
+                  and exists (
+                    select from jsonb_each_text(e.brief) f
+                    where f.key not in ('references', 'origin') and f.value is not null
+                      and s.brief->>f.key is null
+                  )
             """, (Jsonb(editions),))
             # Enrol newly configured feeds once. Never re-enable a disabled source.
             with conn.cursor() as cursor:

@@ -9,9 +9,14 @@ select id, id::text, 'azure', jsonb_build_object('email', lower(email), 'sub', i
 from auth.users where id::text like '00000000-0000-4000-8000-00000000000%';
 
 set local role anon;
-insert into public.signal_reports(message) values ('Guest report');
+insert into public.signal_reports(message, category) values ('Guest report', 'suggestion');
 do $$
 begin
+  begin
+    insert into public.signal_reports(message, category) values ('Invalid', 'other');
+    raise exception 'unknown category accepted';
+  exception when check_violation then null;
+  end;
   assert not has_table_privilege('public.signal_reports', 'select');
   assert not has_column_privilege('public.signal_reports', 'created_at', 'insert');
   assert not has_function_privilege('public.signal_is_report_admin()', 'execute');
