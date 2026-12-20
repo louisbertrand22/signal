@@ -3,7 +3,7 @@ import { build } from 'esbuild';
 
 const url = process.env.SUPABASE_URL?.trim();
 const key = process.env.SUPABASE_PUBLISHABLE_KEY?.trim();
-const assets = ['app.js', 'styles.css', 'feed.js', 'confidentialite.html', 'manifest.webmanifest', 'apple-touch-icon.png', 'signal-192.png', 'signal-512.png', 'signal-logo.webp'];
+const assets = ['app.js', 'styles.css', 'feed.js', 'confidentialite.html', 'manifest.webmanifest', 'apple-touch-icon.png', 'signal-192.png', 'signal-512.png', 'signal-logo.webp', 'signal-partage.jpg'];
 let page = await readFile('index.html', 'utf8');
 await mkdir('dist', { recursive: true });
 await cp('logos', 'dist/logos', { recursive: true, filter: path => !path.endsWith('.md') });

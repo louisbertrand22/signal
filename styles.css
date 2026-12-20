@@ -246,6 +246,10 @@ aside h2::before { content: ''; display: inline-block; vertical-align: middle; w
 .sheet p, #account-message { color: var(--muted); margin: 8px 0 16px; overflow-wrap: anywhere; }
 .sheet-row { width: 100%; padding: 15px 0; border-top: 1px solid var(--line); font-weight: 650; }
 .sheet-row span:last-child:not([data-icon]) { margin-left: auto; color: var(--muted); }
+#share-app-preview { margin: 6px 0 14px; padding: 10px 12px; border-radius: 12px; background: #edf5f0; }
+#share-app-preview img { display: block; width: min(100%, 185px); height: auto; aspect-ratio: 4.4; object-fit: cover; }
+#share-app-preview p { margin: 3px 0 0; color: #335b4d; }
+#copy-url { width: 100%; min-height: 44px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; }
 #open-inbox span:last-child {
   font-size: .75rem; background: var(--hint); color: var(--forest); padding: 4px 9px; border-radius: 12px;
 }

@@ -701,12 +701,20 @@ async function toggleAction(action, id) {
 }
 
 function shareUrl(a) {
+  if (!a) return $('link[rel="canonical"]').href;
   return location.protocol === 'file:' ? a.url : location.origin + location.pathname + articleHash(a.id);
 }
 
 function showOptions(a) {
-  $('#origin').textContent = `${a.publisher} · ${disclosure(a)}`;
-  $('#original').href = a.url;
+  $('#options-title').textContent = a ? 'Cette actualité' : 'Partager SIGnaL';
+  $('#origin').hidden = !a;
+  $('#original').hidden = !a;
+  $('#share-app-preview').hidden = Boolean(a);
+  $('#share-app-native').hidden = Boolean(a) || !navigator.share;
+  if (a) {
+    $('#origin').textContent = `${a.publisher} · ${disclosure(a)}`;
+    $('#original').href = a.url;
+  }
   $('#copy').onclick = () => copyLink(a);
   $('#copy-url').hidden = true;
   $('#copy-url').value = shareUrl(a);
@@ -730,7 +738,9 @@ async function copyLink(a) {
 async function share(a) {
   if (navigator.share) {
     try {
-      await navigator.share({ title: a.title, url: shareUrl(a) });
+      const title = a?.title || $('meta[property="og:title"]').content;
+      await navigator.share({ title, url: shareUrl(a) });
+      if (!a) optionsMenu.close();
       return;
     } catch (error) {
       if (error.name === 'AbortError') return;
@@ -738,6 +748,12 @@ async function share(a) {
   }
   await copyLink(a);
 }
+
+$('#share-app').onclick = () => {
+  profileMenu.close();
+  showOptions();
+};
+$('#share-app-native').onclick = () => share();
 
 profileMenu.addEventListener('close', () => {
   document.querySelectorAll('[data-profile]').forEach(button => button.setAttribute('aria-expanded', 'false'));
