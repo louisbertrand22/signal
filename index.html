@@ -18,6 +18,20 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Signal">
+  <meta name="description" content="Les annonces tech à suivre, expliquées en français pour les SIGL.">
+  <link rel="canonical" href="https://www.signal-app.fr/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="SIGnaL">
+  <meta property="og:title" content="SIGnaL · La veille tech des SIGL">
+  <meta property="og:description" content="Les annonces tech à suivre, expliquées en français pour les SIGL.">
+  <meta property="og:url" content="https://www.signal-app.fr/">
+  <meta property="og:image" content="https://www.signal-app.fr/signal-partage.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo SIGnaL et texte La veille tech des SIGL">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="signal-192.png">
@@ -95,6 +109,7 @@
     <a class="privacy-link" href="confidentialite.html">Confidentialité</a>
     <button class="sheet-row" data-page="saved"><span data-icon="bookmark"></span>Mes favoris<span id="saved-total"></span></button>
     <button class="sheet-row" data-page="liked"><span data-icon="heart"></span>Mes J’aime<span id="liked-total"></span></button>
+    <button class="sheet-row" id="share-app" aria-haspopup="dialog"><span data-icon="share"></span>Partager SIGnaL</button>
     <button class="sheet-row" id="open-report" aria-haspopup="dialog" hidden><span data-icon="report"></span>Un problème ou une idée ?</button>
     <button class="sheet-row" id="open-inbox" aria-haspopup="dialog" hidden><span data-icon="inbox"></span>Messages reçus<span>Admin</span></button>
     <div id="guest">
@@ -144,7 +159,12 @@
       <button class="icon-button" data-close aria-label="Fermer" autofocus data-icon="close"></button>
     </div>
     <p id="origin"></p>
+    <div id="share-app-preview" hidden>
+      <img src="signal-logo.webp" width="660" height="220" alt="SIGnaL">
+      <p>La veille tech des SIGL</p>
+    </div>
     <a class="sheet-row" id="original" rel="noopener noreferrer" target="_blank"><span data-icon="external"></span>Lire la source</a>
+    <button class="sheet-row" id="share-app-native" hidden><span data-icon="share"></span>Partager…</button>
     <button class="sheet-row" id="copy"><span data-icon="link"></span>Copier le lien</button>
     <input id="copy-url" aria-label="Lien à copier" readonly hidden>
     <p id="copy-status" role="status"></p>
