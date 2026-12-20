@@ -66,7 +66,7 @@ body {
   background: linear-gradient(128deg, var(--rim) 10%, #99fff648 28%, transparent 42%, #cfff7e66 75%, var(--rim) 95%);
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
 }
-h1, h2, h3, strong, .brand { font-family: system-ui, sans-serif; font-weight: 780; letter-spacing: -.05em; }
+h1, h2, h3, strong { font-family: system-ui, sans-serif; font-weight: 780; letter-spacing: -.05em; }
 h1 { font-size: 2rem; padding: 14px var(--gutter); }
 button, input, a { color: inherit; font: inherit; -webkit-tap-highlight-color: transparent; }
 button, a { cursor: pointer; touch-action: manipulation; text-decoration: none; }
@@ -82,9 +82,8 @@ button:enabled:active, a:active { opacity: .65; }
 main { min-width: 0; padding-bottom: var(--nav); }
 .masthead, .detail-bar { display: flex; align-items: center; gap: 10px; }
 .masthead { padding: calc(16px + env(safe-area-inset-top)) var(--gutter) 10px; }
-.brand { display: flex; align-items: center; gap: 8px; font-size: 1.9rem; font-weight: 850; letter-spacing: -.065em; margin-right: auto; }
-.mark { width: 38px; height: 38px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(140deg, #d9ff5b, #adf200 64%, #a1eb00); color: #04291f; box-shadow: var(--shine); }
-.mark .icon { width: 30px; height: 35px; stroke-width: 2.45; }
+.brand { display: flex; align-items: center; flex: 0 1 168px; min-width: 0; min-height: 44px; margin-right: auto; border-radius: 12px; }
+.brand img { display: block; width: 100%; height: auto; aspect-ratio: 4.4; object-fit: cover; }
 .avatar { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: bold; color: var(--forest); }
 .avatar .icon, #theme .icon { width: 22px; }
 .avatar.member { background: var(--selected); color: var(--selected-text); }
@@ -287,7 +286,6 @@ aside h2::before { content: ''; display: inline-block; vertical-align: middle; w
 }
 @media (max-width: 360px) {
   .masthead { gap: 5px; padding-inline: 12px; }
-  .brand { font-size: 1.58rem; gap: 5px; }
   .detail-bar strong { font-size: .9rem; }
   #sort-likes { font-size: .72rem; padding-inline: 5px; }
   .detail-bar { padding-inline: 0; }
@@ -310,7 +308,6 @@ aside h2::before { content: ''; display: inline-block; vertical-align: middle; w
   .layout { max-width: 870px; display: grid; grid-template-columns: 185px minmax(0, 620px); gap: 0 26px; padding-inline: 16px; justify-content: center; }
   .masthead, .navigation { grid-area: 1 / 1; align-self: start; position: sticky; padding: 0; }
   .masthead { top: 21px; }
-  .brand { font-size: 1.72rem; }
   #search-button, #profile { display: none; }
   .navigation { top: 85px; inset-inline: auto; bottom: auto; padding: 6px; width: 100%; grid-template-columns: 1fr; gap: 5px; margin: 0; border-radius: 31px; }
   .navigation button { flex-direction: row; font-size: 1rem; gap: 14px; min-height: 48px; justify-content: flex-start; padding-left: 15px; border-radius: 28px; }
@@ -375,11 +372,7 @@ summary::-webkit-details-marker { display: none; }
 .original-title p { margin: 6px 0; }
 
 /* Graphite */
-[data-theme=dark] .brand { gap: 9px; font-weight: 800; letter-spacing: -.06em; }
-[data-theme=dark] .mark {
-  width: 36px; height: 36px; border-radius: 12px; background: var(--selected);
-  color: var(--selected-text); box-shadow: inset 0 1px 2px #fff9;
-}
+[data-theme=dark] .brand { background: #edf5f0; }
 [data-theme=dark] .avatar:not(.member) { color: var(--ink); }
 [data-theme=dark] :is(#theme, #search-button, #profile) { width: 40px; height: 40px; }
 [data-theme=dark] :is(#theme, #search-button, #profile) .icon { width: 20px; height: 20px; stroke-width: 1.85; }
@@ -442,7 +435,6 @@ summary::-webkit-details-marker { display: none; }
 [data-theme=dark] .navigation [data-page=explore][aria-current] .icon path { fill: #111; stroke: #111; }
 [data-theme=dark] .navigation .icon { width: 22px; height: 22px; stroke-width: 1.8; }
 @media (min-width: 361px) and (max-width: 849px) {
-  [data-theme=dark] .brand { font-size: 1.82rem; }
   [data-theme=dark] .masthead { padding: calc(19px + env(safe-area-inset-top)) 18px 12px; }
 }
 @media (min-width: 620px) {

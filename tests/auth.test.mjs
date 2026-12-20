@@ -66,7 +66,7 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
       }
       if (path === '/logos/aws.png') return route.abort();
       if (/^\/logos\/[a-z]+\.(png|ico|webp|jpg)$/.test(path)) return route.fulfill({ path: path.slice(1) });
-      if (/^\/(app\.js|feed\.js|styles\.css|images\/\w+\.webp)$/.test(path)) {
+      if (/^\/(app\.js|feed\.js|styles\.css|signal-logo\.webp|images\/\w+\.webp)$/.test(path)) {
         return route.fulfill({ path: path.slice(1) });
       }
       return route.abort();
@@ -128,6 +128,9 @@ test('Microsoft EPITA activation, cancellation, guest import and private bookmar
   await page.locator('html[data-theme=light]').waitFor();
   await page.locator('#theme').click();
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+  const brand = page.getByRole('button', { name: 'Signal, retour au fil' });
+  await brand.locator('img').evaluate(img => img.decode());
+  assert.equal(await brand.evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(237, 245, 240)');
   const card = page.locator('.card[data-id="live"]');
   const popular = page.locator('[data-topic=popular]');
   const home = page.locator('[data-topic=all]');
@@ -290,7 +293,7 @@ test('bottom bar previews a drag and commits only on release inside the bar', as
   await page.route(/^https?:/, route => route.abort());
   await page.route('https://signal.test/**', route => {
     const path = new URL(route.request().url()).pathname;
-    return /^\/(index\.html|app\.js|feed\.js|styles\.css)$/.test(path)
+    return /^\/(index\.html|app\.js|feed\.js|styles\.css|signal-logo\.webp)$/.test(path)
       ? route.fulfill({ path: path.slice(1) }) : route.abort();
   });
   await page.goto('https://signal.test/index.html');
