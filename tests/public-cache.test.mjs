@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import handler from '../api/signal-public.mjs';
+import { feedPageSize } from '../feed-pages.mjs';
 
 async function request(url, method = 'GET') {
   const response = {
@@ -20,20 +21,25 @@ test('only anonymous public data is cached, with cursor pagination for the feed'
     t.after(() => previous === undefined ? delete process.env[name] : (process.env[name] = previous));
     process.env[name] = value;
   }
-  const rows = Array.from({ length: 250 }, (_, i) => ({ id: 'item-' + i, date: '2026-12-17' }));
+  const rows = Array.from({ length: feedPageSize + 1 }, (_, i) => ({
+    id: 'item-' + i, date: '2026-12-17', importance: 5, published_at: '2026-12-17T10:11:12+00:00',
+  }));
   const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json(rows));
   const feed = await request('/api/signal-public?view=feed');
   assert.equal(feed.code, 200);
   assert.equal(feed.headers['Vercel-CDN-Cache-Control'], 'public, s-maxage=60');
-  assert.equal(feed.body.next, '2026-12-17:item-249');
+  assert.equal(feed.body.rows.length, feedPageSize);
+  assert.equal(feed.body.next, JSON.stringify(['2026-12-17', 5, '2026-12-17T10:11:12+00:00', 'item-39']));
   assert.equal(fetch.mock.calls[0].arguments[0].pathname, '/rest/v1/signal_feed');
+  assert.equal(fetch.mock.calls[0].arguments[0].searchParams.get('limit'), String(feedPageSize + 1));
+  assert.equal(fetch.mock.calls[0].arguments[0].searchParams.get('order'), 'date.desc,importance.desc,published_at.desc.nullslast,id.asc');
   assert.deepEqual(fetch.mock.calls[0].arguments[1].headers, { apikey: env.SUPABASE_PUBLISHABLE_KEY });
 
   fetch.mock.mockImplementation(async () => Response.json([]));
   const next = await request('/api/signal-public?view=feed&after=' + encodeURIComponent(feed.body.next));
   assert.equal(next.body.next, null);
   assert.equal(fetch.mock.calls[1].arguments[0].searchParams.get('or'),
-    '(date.lt.2026-12-17,and(date.eq.2026-12-17,id.gt.item-249))');
+    '(date.lt.2026-12-17,and(date.eq.2026-12-17,importance.lt.5),and(date.eq.2026-12-17,importance.eq.5,or(published_at.lt."2026-12-17T10:11:12+00:00",published_at.is.null,and(published_at.eq."2026-12-17T10:11:12+00:00",id.gt.item-39))))');
 
   const watch = await request('/api/signal-public?view=watch');
   assert.equal(watch.headers['Vercel-CDN-Cache-Control'], 'public, s-maxage=300');

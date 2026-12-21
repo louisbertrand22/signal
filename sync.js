@@ -1,5 +1,6 @@
 import { setupReports } from './reports.js';
 import { createClient } from '@supabase/supabase-js';
+import { afterFeedCursor, feedPage, feedPageSize, parseFeedCursor } from './feed-pages.mjs';
 
 const db = createClient(PROJECT_URL, PUBLIC_KEY);
 const updateReportAccess = setupReports(db);
@@ -59,44 +60,100 @@ refreshRanking = async () => {
   if (rankingActive()) render();
 };
 
-async function publicRows(view) {
-  const rows = [];
-  let after;
-  const signal = AbortSignal.timeout(12000);
-  do {
+async function fetchFeedPage(after) {
+  let page;
+  if (usePublicCache) {
     const url = new URL('/api/signal-public', location.origin);
-    url.searchParams.set('view', view);
+    url.searchParams.set('view', 'feed');
     if (after) url.searchParams.set('after', after);
-    const response = await fetch(url, { credentials: 'omit', signal });
+    const response = await fetch(url, { credentials: 'omit', signal: AbortSignal.timeout(12000) });
     if (!response.ok) throw new Error('Veille indisponible');
-    const page = await response.json();
-    if (!Array.isArray(page.rows) || (page.next && page.next === after)) throw new Error('Réponse invalide');
-    rows.push(...page.rows);
-    after = page.next;
-  } while (after);
-  return rows;
-}
-
-let feedRequest;
-function readFeed() {
-  feedRequest ??= fetchFeed().finally(() => { feedRequest = null; });
-  return feedRequest;
-}
-
-async function fetchFeed() {
-  const rows = usePublicCache ? await publicRows('feed') : await pages(() => db.from('signal_feed').select('*')
-    .order('date', { ascending: false }).order('id'));
-  if (rows.some(row => !/^[a-zA-Z0-9_-]+$/.test(row.id)
+    page = await response.json();
+  } else {
+    let query = db.from('signal_feed').select('*').order('date', { ascending: false })
+      .order('importance', { ascending: false }).order('published_at', { ascending: false, nullsFirst: false })
+      .order('id').limit(feedPageSize + 1);
+    if (after) query = query.or(afterFeedCursor(parseFeedCursor(after)));
+    const { data } = await query.throwOnError();
+    page = feedPage(data);
+  }
+  if (!Array.isArray(page.rows) || (page.next && (page.next === after || !parseFeedCursor(page.next)))
+      || page.rows.some(row => !/^[a-zA-Z0-9_-]+$/.test(row.id)
       || (row.published_at != null && !Number.isFinite(Date.parse(row.published_at)))
       || !Object.hasOwn(topics, row.topic) || !/^https:\/\//.test(row.url)
       || !/^\d{4}-\d{2}-\d{2}$/.test(row.date) || !Number.isFinite(Date.parse(row.date)))) {
     throw new Error('Fil indisponible');
   }
-  // Keep the API compatible while an existing database is being migrated.
-  return rows.sort((a, b) => b.date.localeCompare(a.date)
-    || (b.importance || 0) - (a.importance || 0)
-    || (Date.parse(b.published_at) || 0) - (Date.parse(a.published_at) || 0)).map(displayArticle);
+  return page;
 }
+
+let cachedRows = [];
+let nextFeedCursor = null;
+let loadedPages = 0;
+let feedRequest = Promise.resolve();
+function readFeed(mode = 'refresh') {
+  const task = feedRequest.then(() => fetchFeed(mode));
+  feedRequest = task.catch(() => {});
+  return task;
+}
+
+async function fetchFeed(mode) {
+  let rows = cachedRows;
+  let next = nextFeedCursor;
+  let count = loadedPages;
+  if (mode === 'refresh' || mode.startsWith('reload') || !count) {
+    const page = await fetchFeedPage();
+    if (mode === 'refresh' && count > 1 && page.next) {
+      // Automatic updates only read the front of the feed. Keep the pages the reader already opened.
+      rows = [...new Map([...rows, ...page.rows].map(row => [row.id, row])).values()];
+    } else {
+      rows = page.rows;
+      next = page.next;
+      count = 1;
+    }
+  }
+  const target = mode === 'all' || mode === 'reload-all' ? Infinity
+    : mode === 'more' ? count + 1 : mode === 'reload' ? loadedPages : count;
+  while (next && count < target) {
+    const page = await fetchFeedPage(next);
+    rows = [...new Map([...rows, ...page.rows].map(row => [row.id, row])).values()];
+    next = page.next;
+    count++;
+  }
+  cachedRows = rows;
+  nextFeedCursor = next;
+  loadedPages = count;
+  const feed = rows.slice().sort((a, b) => b.date.localeCompare(a.date)
+    || (b.importance || 0) - (a.importance || 0)
+    || (Date.parse(b.published_at) || 0) - (Date.parse(a.published_at) || 0)
+    || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)).map(displayArticle);
+  return { feed, more: Boolean(next) };
+}
+
+function applyFeed(result) {
+  articles = result.feed;
+  feedHasMore = result.more;
+}
+
+loadRemoteFeed = async (all = false) => {
+  if (feedExpansionPending || !feedHasMore) return;
+  feedExpansionPending = true;
+  render();
+  let success = false;
+  try {
+    applyFeed(await readFeed(all ? 'all' : 'more'));
+    notice.textContent = '';
+    updateMerge();
+    success = true;
+  } catch {
+    notice.textContent = 'Chargement interrompu. Réessayez avec « Afficher plus d’actualités ».';
+  } finally {
+    feedExpansionPending = false;
+    render();
+    // The view can change while a page is loading.
+    if (success) requestFeedForView();
+  }
+};
 
 async function readProfile(id) {
   const interactions = table => pages(() => db.from(table).select('article_id')
@@ -111,7 +168,7 @@ async function readProfile(id) {
 function updateMerge() {
   const local = deviceState();
   merge.hidden = !loaded || !user || !Object.keys(tables).some(key =>
-    [...local[key]].some(id => !state[key].has(id) && articles.some(article => article.id === id)));
+    [...local[key]].some(id => !state[key].has(id) && (feedHasMore || articles.some(article => article.id === id))));
 }
 
 async function refresh() {
@@ -124,7 +181,7 @@ async function refresh() {
       readFeed(), user ? readProfile(user.id) : null, initial ? refreshRanking() : null,
     ]);
     if (version !== generation) return;
-    articles = feed;
+    applyFeed(feed);
     feedPending = false;
     if (profile) {
       Object.assign(state, profile);
@@ -135,6 +192,7 @@ async function refresh() {
     notice.textContent = '';
     updateMerge();
     render();
+    requestFeedForView();
   } catch {
     if (version === generation) {
       if (feedPending) return showOfflineFeed();
@@ -163,6 +221,9 @@ async function change({ action, id, importing }) {
   try {
     if (importing) {
       const local = deviceState();
+      if (feedHasMore && Object.keys(tables).some(key => [...local[key]].some(id => !articleById(id)))) {
+        applyFeed(await readFeed('all'));
+      }
       for (const key of Object.keys(tables)) {
         const ids = articles.filter(row => local[key].has(row.id)).map(row => row.id);
         if (version !== generation) return;
@@ -291,16 +352,17 @@ refreshFeed = async (manual = true) => {
   const version = generation;
   reading = true;
   try {
-    const feed = await readFeed();
+    const result = await readFeed(manual ? (needsFullFeed() ? 'reload-all' : 'reload') : 'refresh');
     if (version !== generation) return;
     if (busy) return queueFeedUpdate();
     if (notice.textContent === retryMessage) notice.textContent = '';
-    const changed = JSON.stringify(feed) !== JSON.stringify(articles);
+    const changed = result.more !== feedHasMore || JSON.stringify(result.feed) !== JSON.stringify(articles);
     if (manual || changed) void refreshRanking();
     if (changed) {
-      articles = feed;
+      applyFeed(result);
       updateMerge();
       render();
+      requestFeedForView();
     }
   } catch {
     if (version === generation) notice.textContent = retryMessage;

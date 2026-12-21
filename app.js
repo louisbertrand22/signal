@@ -62,6 +62,9 @@ let articles = feedPending ? [] : window.signalFeed.map(displayArticle);
 let syncAccount;
 let refreshRanking;
 let refreshFeed;
+let loadRemoteFeed;
+let feedHasMore = false;
+let feedExpansionPending = false;
 const mobileLayout = matchMedia('(max-width: 849px)');
 const main = $('main');
 const scrollArea = () => mobileLayout.matches ? main : window;
@@ -75,6 +78,7 @@ $('#sort-likes').onclick = () => {
   try { localStorage.setItem('signal-sort', sortLikes ? 'likes' : 'default'); } catch {}
   render();
   if (sortLikes) refreshRanking?.();
+  requestFeedForView();
 };
 const topics = { ai: 'IA', models: 'Modèles IA', cloud: 'Cloud', cyber: 'Cybersécurité', tech: 'Tech' };
 const stories = $('#stories');
@@ -461,7 +465,10 @@ function closeDetail() {
     renderDetail();
   }
 }
-window.addEventListener('hashchange', renderDetail);
+window.addEventListener('hashchange', () => {
+  renderDetail();
+  requestFeedForView();
+});
 $('#back').onclick = closeDetail;
 detail.addEventListener('cancel', event => {
   event.preventDefault();
@@ -474,7 +481,7 @@ function visibleArticles() {
   // Number of search terms found in the headline: those matches are listed before description-only ones.
   const titleHits = new Map();
   const filtered = articles.filter(a => {
-    if (a.grouped_into && articleById(a.grouped_into)) return false;
+    if (a.grouped_into && (feedHasMore || articleById(a.grouped_into))) return false;
     if (state.topic === 'popular') {
       if (!likeCounts.has(a.id)) return false;
     } else if (state.topic !== 'all' && a.topic !== state.topic && !(state.topic === 'ai' && a.topic === 'models')) return false;
@@ -510,6 +517,10 @@ function renderCards(list) {
     && [...existing.values()].find(node => node.getBoundingClientRect().bottom > top);
   const before = anchor && anchor.getBoundingClientRect().top;
   if (!list.length) {
+    if (feedExpansionPending) {
+      stories.innerHTML = '<p class="empty" role="status">Chargement des actualités…</p>';
+      return;
+    }
     if (state.topic === 'popular' && !query.value.trim()) {
       stories.innerHTML = rankingStatus ? '' : `<div class="empty">${icon('heart')}
         <h2>Les plus aimées</h2><p>Aucune actualité n’a encore reçu de J’aime.</p>
@@ -549,9 +560,24 @@ function renderCards(list) {
 let visibleLimit = 20;
 let viewKey;
 const loadMore = $('#load-more');
+
+function needsFullFeed() {
+  const linkedId = location.hash.match(/^#actu\/([\w-]+)$/)?.[1];
+  return Boolean((linkedId && !articleById(linkedId)) || rankingActive()
+    || (state.page === 'explore' && query.value.trim())
+    || (['saved', 'liked'].includes(state.page) && [...state[state.page]].some(id => !articleById(id))));
+}
+
+function requestFeedForView() {
+  if (feedPending || !feedHasMore || feedExpansionPending || !loadRemoteFeed) return;
+  if (needsFullFeed()) void loadRemoteFeed(true);
+  else if (!['saved', 'liked'].includes(state.page) && visibleArticles().length < visibleLimit) void loadRemoteFeed();
+}
+
 loadMore.onclick = () => {
   visibleLimit += 20;
   render();
+  requestFeedForView();
 };
 
 function render() {
@@ -571,13 +597,14 @@ function render() {
     else button.removeAttribute('aria-current');
   });
   $('#feed-loading').hidden = !feedPending;
-  stories.setAttribute('aria-busy', String(feedPending));
+  stories.setAttribute('aria-busy', String(feedPending || feedExpansionPending));
   if (feedPending) return;
   const list = visibleArticles();
   $('#results').hidden = page !== 'explore';
-  $('#results').textContent = `${list.length} résultat${list.length > 1 ? 's' : ''}`;
+  $('#results').textContent = feedExpansionPending ? 'Chargement des résultats…'
+    : `${list.length}${feedHasMore ? '+' : ''} résultat${list.length !== 1 ? 's' : ''}`;
   for (const action of ['saved', 'liked']) {
-    $('#' + action + '-total').textContent = articles.filter(a => state[action].has(a.id)).length;
+    $('#' + action + '-total').textContent = feedHasMore ? state[action].size : articles.filter(a => state[action].has(a.id)).length;
   }
   const initial = window.signalUser?.email?.[0]?.toUpperCase();
   $('.avatar').classList.toggle('member', Boolean(initial));
@@ -587,7 +614,9 @@ function render() {
   if (key !== viewKey) visibleLimit = 20;
   viewKey = key;
   renderCards(list.slice(0, visibleLimit));
-  loadMore.hidden = list.length <= visibleLimit;
+  loadMore.hidden = list.length <= visibleLimit && (!feedHasMore || (['saved', 'liked'].includes(page) && !needsFullFeed()));
+  loadMore.disabled = feedExpansionPending;
+  loadMore.textContent = feedExpansionPending ? 'Chargement…' : 'Afficher plus d’actualités';
   $('#latest').innerHTML = articles.filter(a => !a.grouped_into).slice(0, 4).map(a =>
     `<button data-open="${a.id}"><span class="meta">${escapeText(a.publisher)} · ${timestamp(a)}</span><strong>${escapeText(a.title)}</strong></button>`).join('');
   renderDetail();
@@ -844,7 +873,10 @@ navigation.addEventListener('click', event => {
   if (ignoreDragClick && event.detail > 0) event.stopPropagation();
 });
 
-query.addEventListener('input', render);
+query.addEventListener('input', () => {
+  render();
+  requestFeedForView();
+});
 document.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
@@ -858,6 +890,7 @@ document.addEventListener('click', event => {
     state.topic = data.topic;
     render();
     if (rankingActive()) refreshRanking?.();
+    requestFeedForView();
     button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   } else if (data.page) {
     if (profileMenu.open) profileMenu.close();
@@ -866,6 +899,7 @@ document.addEventListener('click', event => {
     if (data.page !== 'explore') query.value = '';
     render();
     if (rankingActive()) refreshRanking?.();
+    requestFeedForView();
     $('.filters').scrollLeft = 0;
     scrollArea().scrollTo(0, 0);
     (data.page === 'explore' ? query : heading).focus({ preventScroll: true });
@@ -874,6 +908,7 @@ document.addEventListener('click', event => {
   } else if (data.open) {
     history.pushState({ fromFeed: true }, '', articleHash(data.open));
     renderDetail();
+    requestFeedForView();
   } else if (data.options) {
     showOptions(articleById(data.options));
   } else if (data.share) {

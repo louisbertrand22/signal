@@ -1,5 +1,4 @@
-const pageSize = 250;
-const cursorPattern = /^(\d{4}-\d{2}-\d{2}):([A-Za-z0-9_-]+)$/;
+import { afterFeedCursor, feedOrder, feedPage, feedPageSize, parseFeedCursor } from '../feed-pages.mjs';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -11,7 +10,7 @@ export default async function handler(req, res) {
   const { searchParams } = new URL(req.url, 'https://signal.invalid');
   const view = searchParams.get('view');
   const after = searchParams.get('after');
-  const cursor = after && cursorPattern.exec(after);
+  const cursor = after && parseFeedCursor(after);
   if (!['feed', 'watch'].includes(view) || (searchParams.has('after') && (!cursor || view !== 'feed'))
       || searchParams.size !== (after ? 2 : 1)) {
     return res.status(400).json({ error: 'Requête invalide' });
@@ -25,12 +24,9 @@ export default async function handler(req, res) {
     const upstream = new URL(view === 'feed' ? '/rest/v1/signal_feed' : '/rest/v1/signal_watch', url);
     if (view === 'feed') {
       upstream.searchParams.set('select', '*');
-      upstream.searchParams.set('order', 'date.desc,id.asc');
-      upstream.searchParams.set('limit', String(pageSize));
-      if (cursor) {
-        const [, date, id] = cursor;
-        upstream.searchParams.set('or', `(date.lt.${date},and(date.eq.${date},id.gt.${id}))`);
-      }
+      upstream.searchParams.set('order', feedOrder);
+      upstream.searchParams.set('limit', String(feedPageSize + 1));
+      if (cursor) upstream.searchParams.set('or', `(${afterFeedCursor(cursor)})`);
     } else {
       upstream.searchParams.set('select', 'report,checked_at');
       upstream.searchParams.set('order', 'publisher.asc');
@@ -41,11 +37,9 @@ export default async function handler(req, res) {
     if (!response.ok) throw new Error('Supabase indisponible');
     const rows = await response.json();
     if (!Array.isArray(rows)) throw new Error('Réponse invalide');
-    const last = rows.at(-1);
-    const next = view === 'feed' && rows.length === pageSize ? `${last.date}:${last.id}` : null;
     res.setHeader('Cache-Control', 'public, max-age=15');
     res.setHeader('Vercel-CDN-Cache-Control', `public, s-maxage=${view === 'feed' ? 60 : 300}`);
-    return res.status(200).json({ rows, next });
+    return res.status(200).json(view === 'feed' ? feedPage(rows) : { rows, next: null });
   } catch {
     return res.status(502).json({ error: 'Veille indisponible' });
   }

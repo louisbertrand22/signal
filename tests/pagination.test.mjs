@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { test } from 'node:test';
+import { build } from 'esbuild';
+import { chromium } from 'playwright-core';
+import { feedPage, feedPageSize, parseFeedCursor } from '../feed-pages.mjs';
+
+test('the first feed only fetches one page, more loads progressively, and search reaches older news', async t => {
+  const origin = 'https://signal.test';
+  const project = 'https://demo.supabase.co';
+  const { outputFiles } = await build({ entryPoints: ['sync.js'], bundle: true, write: false,
+    define: { PROJECT_URL: JSON.stringify(project), PUBLIC_KEY: JSON.stringify('sb_publishable_test'), USE_PUBLIC_CACHE: 'true' } });
+  const html = (await readFile('index.html', 'utf8')).replace('</body>', '<script defer src="sync.js"></script></body>');
+  const rows = Array.from({ length: 85 }, (_, i) => ({
+    id: 'item-' + String(i).padStart(3, '0'), date: '2026-12-17', importance: 0, published_at: null,
+    title: i === 84 ? 'Ornithorynque quantique' : `Actualité ${i}`, publisher: 'AWS', topic: 'tech',
+    url: 'https://example.org/' + i, generated: false, summary: 'Résumé',
+  }));
+  const requests = [];
+  const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url());
+    if (url.origin === origin) {
+      if (url.pathname === '/') return route.fulfill({ contentType: 'text/html', body: html });
+      if (url.pathname === '/sync.js') return route.fulfill({ contentType: 'text/javascript', body: outputFiles[0].text });
+      if (url.pathname === '/api/signal-public') {
+        const after = url.searchParams.get('after');
+        requests.push(after);
+        const start = after ? rows.findIndex(row => row.id === parseFeedCursor(after)[3]) + 1 : 0;
+        return route.fulfill({ json: feedPage(rows.slice(start, start + feedPageSize + 1)) });
+      }
+      if (/^\/(app\.js|feed\.js|styles\.css|signal-logo\.webp)$/.test(url.pathname)) {
+        return route.fulfill({ path: url.pathname.slice(1) });
+      }
+    }
+    return route.abort();
+  });
+
+  await page.goto(origin);
+  await page.locator('#stories .card').first().waitFor();
+  assert.equal(await page.locator('#stories .card').count(), 20);
+  assert.deepEqual(requests, [null]);
+
+  const more = page.locator('#load-more');
+  await more.click();
+  await page.waitForFunction(() => document.querySelectorAll('#stories .card').length === 40);
+  assert.equal(requests.length, 1);
+  await more.click();
+  await page.waitForFunction(() => document.querySelectorAll('#stories .card').length === 60);
+  assert.equal(requests.length, 2);
+  assert.equal(new Set(await page.locator('#stories .card').evaluateAll(cards => cards.map(card => card.dataset.id))).size, 60);
+
+  await page.locator('.navigation [data-page="explore"]').click();
+  await page.locator('#query').fill('ornithorynque');
+  await page.getByRole('button', { name: 'Ornithorynque quantique' }).waitFor();
+  assert.equal(requests.length, 3);
+  assert.equal(await page.locator('#stories .card').count(), 1);
+  assert.equal(await page.locator('#results').textContent(), '1 résultat');
+});
