@@ -91,6 +91,76 @@ function validateFeedRows(rows) {
   }
 }
 
+const recentSearches = new Map();
+let searchTimer;
+let searchVersion = 0;
+let searchAbort;
+
+refreshSearch = (more = false, force = false) => {
+  const params = remoteSearchParameters();
+  if (!params) {
+    if (searchResult?.pending) {
+      clearTimeout(searchTimer);
+      searchAbort?.abort();
+      searchVersion++;
+      searchResult = null;
+    }
+    return;
+  }
+  const key = JSON.stringify(params);
+  const active = currentSearch();
+  const cached = recentSearches.get(key);
+  if (more && (!active || active.pending || active.next === null)) return;
+  if (!more && !force && active && (active.pending || (!active.error && cached && Date.now() - cached.time < 60_000))) return;
+  clearTimeout(searchTimer);
+  searchAbort?.abort();
+  const version = ++searchVersion;
+  const controller = new AbortController();
+  searchAbort = controller;
+  if (!more && !force && cached && Date.now() - cached.time < 60_000) {
+    searchResult = cached.result;
+    render();
+    return;
+  }
+  const previous = more ? active : { key, rows: [], total: null, next: null };
+  const offset = more ? previous.next : 0;
+  searchResult = { ...previous, pending: true, error: false };
+  render();
+
+  async function search() {
+    if (version !== searchVersion) return;
+    try {
+      const { data } = await db.rpc('signal_search', { ...params, search_offset: offset })
+        .abortSignal(controller.signal).throwOnError();
+      if (version !== searchVersion) return;
+      validateFeedRows(data.rows);
+      if (!Number.isSafeInteger(data.total) || data.total < 0 || data.rows.length > 20
+        || (data.next !== null && (!Number.isSafeInteger(data.next) || data.next <= offset))) {
+        throw new Error('Résultats invalides');
+      }
+      const rows = data.rows.map(displayArticle);
+      for (const row of rows) {
+        additionalArticles.set(row.id, row);
+        unavailablePersonalArticles.delete(row.id);
+      }
+      searchResult = { key, rows: [...new Map([...previous.rows, ...rows].map(row => [row.id, row])).values()],
+        total: data.total, next: data.next, pending: false, error: false };
+      recentSearches.delete(key);
+      recentSearches.set(key, { time: Date.now(), result: searchResult });
+      if (recentSearches.size > 10) recentSearches.delete(recentSearches.keys().next().value);
+      updateMerge();
+    } catch {
+      if (version !== searchVersion) return;
+      searchResult = { ...previous, pending: false, error: true };
+    } finally {
+      if (version === searchVersion) render();
+    }
+  }
+
+  if (more || force) return search();
+  searchTimer = setTimeout(search, 350);
+};
+
 let cachedRows = [];
 let nextFeedCursor = null;
 let loadedPages = 0;
@@ -170,10 +240,10 @@ async function readPersonalArticles(ids) {
   }
   for (const id of requested) {
     if (rows.has(id)) {
-      personalArticles.set(id, displayArticle(rows.get(id)));
+      additionalArticles.set(id, displayArticle(rows.get(id)));
       unavailablePersonalArticles.delete(id);
     } else {
-      personalArticles.delete(id);
+      additionalArticles.delete(id);
       unavailablePersonalArticles.add(id);
     }
   }
@@ -228,7 +298,8 @@ async function refresh() {
   try {
     const initial = feedPending;
     const [feed, profile] = await Promise.all([
-      initial || !personalPage() ? readFeed() : null, user ? readProfile(user.id) : null, initial ? refreshRanking() : null,
+      initial || (!personalPage() && !remoteSearchParameters()) ? readFeed() : null,
+      user ? readProfile(user.id) : null, initial ? refreshRanking() : null,
     ]);
     if (version !== generation) return;
     if (feed) applyFeed(feed);
@@ -285,7 +356,10 @@ async function change({ action, id, importing }) {
       if (version !== generation) return;
       if (add) state[action].add(id);
       else state[action].delete(id);
-      if (action === 'liked') void refreshRanking();
+      if (action === 'liked') {
+        void refreshRanking();
+        if (remoteSearchParameters() && rankingActive()) void refreshSearch(false, true);
+      }
     }
     if (version === generation) {
       updateMerge();
@@ -398,6 +472,11 @@ refreshFeed = async (manual = true) => {
     return queueFeedUpdate();
   }
   if (!loaded) return refresh();
+  if (remoteSearchParameters()) {
+    if (manual) await refreshSearch(false, true);
+    else if ((currentSearch()?.rows.length ?? 0) <= 20) void refreshSearch();
+    return;
+  }
   if (personalPage()) {
     if (manual) await loadPersonalFeed([...state[state.page]]);
     else requestFeedForView();

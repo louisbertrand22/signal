@@ -64,9 +64,11 @@ let refreshRanking;
 let refreshFeed;
 let loadRemoteFeed;
 let loadPersonalFeed;
+let refreshSearch;
+let searchResult;
 let feedHasMore = false;
 let feedExpansionPending = false;
-const personalArticles = new Map();
+const additionalArticles = new Map();
 const unavailablePersonalArticles = new Set();
 const personalPage = () => ['saved', 'liked'].includes(state.page);
 const mobileLayout = matchMedia('(max-width: 849px)');
@@ -434,7 +436,8 @@ stories.addEventListener('keydown', event => {
   track.children[index].focus({ preventScroll: true });
 });
 
-const articleById = id => articles.find(a => a.id === id) || personalArticles.get(id);
+const articleById = id => currentSearch()?.rows.find(a => a.id === id)
+  || articles.find(a => a.id === id) || additionalArticles.get(id);
 const compareArticles = (a, b) => b.date.localeCompare(a.date)
   || (b.importance || 0) - (a.importance || 0)
   || (Date.parse(b.published_at) || 0) - (Date.parse(a.published_at) || 0)
@@ -485,6 +488,7 @@ detail.addEventListener('cancel', event => {
 
 function visibleArticles() {
   if (personalPage()) return [...state[state.page]].map(articleById).filter(Boolean).sort(compareArticles);
+  if (remoteSearchParameters()) return currentSearch()?.rows || [];
   const terms = state.page === 'explore' ? simplify(query.value.trim()).split(/\s+/).filter(Boolean) : [];
   // Number of search terms found in the headline: those matches are listed before description-only ones.
   const titleHits = new Map();
@@ -525,8 +529,12 @@ function renderCards(list) {
     && [...existing.values()].find(node => node.getBoundingClientRect().bottom > top);
   const before = anchor && anchor.getBoundingClientRect().top;
   if (!list.length) {
-    if (feedExpansionPending) {
+    if (feedExpansionPending || searchLoading()) {
       stories.innerHTML = '<p class="empty" role="status">Chargement des actualités…</p>';
+      return;
+    }
+    if (currentSearch()?.error) {
+      stories.innerHTML = '<p class="empty">La recherche est temporairement indisponible.</p>';
       return;
     }
     if (state.topic === 'popular' && !query.value.trim()) {
@@ -569,10 +577,24 @@ let visibleLimit = 20;
 let viewKey;
 const loadMore = $('#load-more');
 
+function remoteSearchParameters() {
+  const text = simplify(query.value.trim()).replace(/\s+/g, ' ');
+  return refreshSearch && state.page === 'explore' && text
+    ? { search_text: text, search_topic: state.topic, search_rank_likes: rankingActive() } : null;
+}
+
+function currentSearch() {
+  const params = remoteSearchParameters();
+  return params && searchResult?.key === JSON.stringify(params) ? searchResult : null;
+}
+
+function searchLoading() {
+  return Boolean(remoteSearchParameters() && (!currentSearch() || currentSearch().pending));
+}
+
 function needsFullFeed() {
   const linkedId = location.hash.match(/^#actu\/([\w-]+)$/)?.[1];
-  return Boolean((linkedId && !articleById(linkedId)) || rankingActive()
-    || (state.page === 'explore' && query.value.trim()));
+  return Boolean((linkedId && !articleById(linkedId)) || rankingActive());
 }
 
 function missingPersonalArticles() {
@@ -580,6 +602,13 @@ function missingPersonalArticles() {
 }
 
 function requestFeedForView() {
+  if (refreshSearch) {
+    if (remoteSearchParameters()) {
+      if (!feedPending) void refreshSearch();
+      return;
+    }
+    void refreshSearch();
+  }
   if (feedPending || feedExpansionPending) return;
   if (personalPage()) {
     const missing = missingPersonalArticles();
@@ -592,6 +621,17 @@ function requestFeedForView() {
 }
 
 loadMore.onclick = () => {
+  if (remoteSearchParameters()) {
+    const result = currentSearch();
+    if (result?.error) {
+      void refreshSearch(result.rows.length > 0, true);
+      return;
+    }
+    visibleLimit += 20;
+    render();
+    if (result && result.rows.length < visibleLimit && result.next !== null) void refreshSearch(true);
+    return;
+  }
   visibleLimit += 20;
   render();
   requestFeedForView();
@@ -614,12 +654,16 @@ function render() {
     else button.removeAttribute('aria-current');
   });
   $('#feed-loading').hidden = !feedPending;
-  stories.setAttribute('aria-busy', String(feedPending || feedExpansionPending));
+  const search = currentSearch();
+  const loading = searchLoading() || feedExpansionPending;
+  stories.setAttribute('aria-busy', String(feedPending || loading));
   if (feedPending) return;
   const list = visibleArticles();
   $('#results').hidden = page !== 'explore';
-  $('#results').textContent = feedExpansionPending ? 'Chargement des résultats…'
-    : `${list.length}${feedHasMore ? '+' : ''} résultat${list.length !== 1 ? 's' : ''}`;
+  const total = search?.total ?? list.length;
+  $('#results').textContent = search?.error ? 'Recherche interrompue. Réessayez.'
+    : loading ? 'Chargement des résultats…'
+    : `${total}${!remoteSearchParameters() && feedHasMore ? '+' : ''} résultat${total !== 1 ? 's' : ''}`;
   for (const action of ['saved', 'liked']) {
     $('#' + action + '-total').textContent = [...state[action]].filter(id =>
       articleById(id) || (feedHasMore && !unavailablePersonalArticles.has(id))).length;
@@ -632,10 +676,11 @@ function render() {
   if (key !== viewKey) visibleLimit = 20;
   viewKey = key;
   renderCards(list.slice(0, visibleLimit));
-  loadMore.hidden = list.length <= visibleLimit && (personalPage()
-    ? !loadPersonalFeed || !missingPersonalArticles().length : !feedHasMore);
-  loadMore.disabled = feedExpansionPending;
-  loadMore.textContent = feedExpansionPending ? 'Chargement…' : 'Afficher plus d’actualités';
+  loadMore.hidden = remoteSearchParameters()
+    ? !search || (!search.error && search.next === null && list.length <= visibleLimit)
+    : list.length <= visibleLimit && (personalPage() ? !loadPersonalFeed || !missingPersonalArticles().length : !feedHasMore);
+  loadMore.disabled = loading;
+  loadMore.textContent = loading ? 'Chargement…' : search?.error ? 'Réessayer' : 'Afficher plus d’actualités';
   $('#latest').innerHTML = articles.filter(a => !a.grouped_into).slice(0, 4).map(a =>
     `<button data-open="${a.id}"><span class="meta">${escapeText(a.publisher)} · ${timestamp(a)}</span><strong>${escapeText(a.title)}</strong></button>`).join('');
   renderDetail();

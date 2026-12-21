@@ -18,6 +18,7 @@ test('feed pagination, personal selections and search request only the necessary
   }));
   const requests = [];
   const personalRequests = [];
+  const searchRequests = [];
   const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -46,6 +47,13 @@ test('feed pagination, personal selections and search request only the necessary
       const ids = filter.slice(4, -1).split(',').map(id => id.replaceAll('"', ''));
       personalRequests.push(ids);
       return route.fulfill({ json: rows.filter(row => ids.includes(row.id)) });
+    }
+    if (url.origin === project && url.pathname === '/rest/v1/rpc/signal_search') {
+      const { search_text, search_topic, search_rank_likes, search_offset } = route.request().postDataJSON();
+      searchRequests.push({ search_text, search_topic, search_rank_likes, search_offset });
+      const matches = rows.filter(row => row.title.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().includes(search_text));
+      return route.fulfill({ json: { rows: matches.slice(search_offset, search_offset + 20), total: matches.length,
+        next: search_offset + 20 < matches.length ? search_offset + 20 : null } });
     }
     return route.abort();
   });
@@ -96,9 +104,23 @@ test('feed pagination, personal selections and search request only the necessary
   assert.equal(new Set(await page.locator('#stories .card').evaluateAll(cards => cards.map(card => card.dataset.id))).size, 60);
 
   await page.locator('.navigation [data-page="explore"]').click();
+  await page.locator('#query').fill('o');
+  await page.locator('#query').fill('orni');
   await page.locator('#query').fill('ornithorynque');
   await page.getByRole('button', { name: 'Ornithorynque quantique' }).waitFor();
-  assert.equal(requests.length, 3);
+  assert.equal(requests.length, 2);
+  assert.deepEqual(searchRequests, [{ search_text: 'ornithorynque', search_topic: 'all', search_rank_likes: false, search_offset: 0 }]);
   assert.equal(await page.locator('#stories .card').count(), 1);
   assert.equal(await page.locator('#results').textContent(), '1 résultat');
+  await page.locator('#query').fill('actualité');
+  await page.getByText('84 résultats', { exact: true }).waitFor();
+  assert.equal(await page.locator('#stories .card').count(), 20);
+  await more.click();
+  await page.waitForFunction(() => document.querySelectorAll('#stories .card').length === 40);
+  assert.equal(requests.length, 2);
+  assert.equal(searchRequests.at(-1).search_offset, 20);
+  await page.locator('#query').fill('ornithorynque');
+  await page.getByRole('button', { name: 'Ornithorynque quantique' }).waitFor();
+  assert.equal(searchRequests.length, 3);
+  assert.equal(requests.length, 2);
 });
