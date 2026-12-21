@@ -471,6 +471,8 @@ detail.addEventListener('cancel', event => {
 function visibleArticles() {
   if (['saved', 'liked'].includes(state.page)) return articles.filter(a => state[state.page].has(a.id));
   const terms = state.page === 'explore' ? simplify(query.value.trim()).split(/\s+/).filter(Boolean) : [];
+  // Number of search terms found in the headline: those matches are listed before description-only ones.
+  const titleHits = new Map();
   const filtered = articles.filter(a => {
     if (a.grouped_into && articleById(a.grouped_into)) return false;
     if (state.topic === 'popular') {
@@ -481,10 +483,15 @@ function visibleArticles() {
       a.brief?.faits, a.brief?.analyse, a.brief?.messages, a.brief?.synthese,
       ...extraSections.map(([key]) => a.brief?.[key]), ...(a.coverage?.sources || []).map(row => row.publisher)];
     const searchable = simplify(fields.join(' '));
-    return terms.every(term => searchable.includes(term));
+    if (!terms.every(term => searchable.includes(term))) return false;
+    const title = simplify(a.title || '');
+    titleHits.set(a.id, terms.filter(term => title.includes(term)).length);
+    return true;
   });
   // Stable sort preserves editorial order for ties and articles without votes.
-  if (rankingActive()) filtered.sort((a, b) => (likeCounts.get(b.id) || 0) - (likeCounts.get(a.id) || 0));
+  const likes = rankingActive() ? a => likeCounts.get(a.id) || 0 : () => 0;
+  if (terms.length || rankingActive()) filtered.sort((a, b) =>
+    (titleHits.get(b.id) || 0) - (titleHits.get(a.id) || 0) || likes(b) - likes(a));
   return filtered;
 }
 
