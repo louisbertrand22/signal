@@ -63,8 +63,12 @@ let syncAccount;
 let refreshRanking;
 let refreshFeed;
 let loadRemoteFeed;
+let loadPersonalFeed;
 let feedHasMore = false;
 let feedExpansionPending = false;
+const personalArticles = new Map();
+const unavailablePersonalArticles = new Set();
+const personalPage = () => ['saved', 'liked'].includes(state.page);
 const mobileLayout = matchMedia('(max-width: 849px)');
 const main = $('main');
 const scrollArea = () => mobileLayout.matches ? main : window;
@@ -430,7 +434,11 @@ stories.addEventListener('keydown', event => {
   track.children[index].focus({ preventScroll: true });
 });
 
-const articleById = id => articles.find(a => a.id === id);
+const articleById = id => articles.find(a => a.id === id) || personalArticles.get(id);
+const compareArticles = (a, b) => b.date.localeCompare(a.date)
+  || (b.importance || 0) - (a.importance || 0)
+  || (Date.parse(b.published_at) || 0) - (Date.parse(a.published_at) || 0)
+  || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 const articleHash = id => '#actu/' + id;
 function renderDetail() {
   const a = articleById(location.hash.match(/^#actu\/([\w-]+)$/)?.[1]);
@@ -476,7 +484,7 @@ detail.addEventListener('cancel', event => {
 });
 
 function visibleArticles() {
-  if (['saved', 'liked'].includes(state.page)) return articles.filter(a => state[state.page].has(a.id));
+  if (personalPage()) return [...state[state.page]].map(articleById).filter(Boolean).sort(compareArticles);
   const terms = state.page === 'explore' ? simplify(query.value.trim()).split(/\s+/).filter(Boolean) : [];
   // Number of search terms found in the headline: those matches are listed before description-only ones.
   const titleHits = new Map();
@@ -564,14 +572,23 @@ const loadMore = $('#load-more');
 function needsFullFeed() {
   const linkedId = location.hash.match(/^#actu\/([\w-]+)$/)?.[1];
   return Boolean((linkedId && !articleById(linkedId)) || rankingActive()
-    || (state.page === 'explore' && query.value.trim())
-    || (['saved', 'liked'].includes(state.page) && [...state[state.page]].some(id => !articleById(id))));
+    || (state.page === 'explore' && query.value.trim()));
+}
+
+function missingPersonalArticles() {
+  return personalPage() ? [...state[state.page]].filter(id => !articleById(id) && !unavailablePersonalArticles.has(id)) : [];
 }
 
 function requestFeedForView() {
-  if (feedPending || !feedHasMore || feedExpansionPending || !loadRemoteFeed) return;
+  if (feedPending || feedExpansionPending) return;
+  if (personalPage()) {
+    const missing = missingPersonalArticles();
+    if (missing.length) void loadPersonalFeed?.(missing);
+    return;
+  }
+  if (!feedHasMore || !loadRemoteFeed) return;
   if (needsFullFeed()) void loadRemoteFeed(true);
-  else if (!['saved', 'liked'].includes(state.page) && visibleArticles().length < visibleLimit) void loadRemoteFeed();
+  else if (visibleArticles().length < visibleLimit) void loadRemoteFeed();
 }
 
 loadMore.onclick = () => {
@@ -604,7 +621,8 @@ function render() {
   $('#results').textContent = feedExpansionPending ? 'Chargement des résultats…'
     : `${list.length}${feedHasMore ? '+' : ''} résultat${list.length !== 1 ? 's' : ''}`;
   for (const action of ['saved', 'liked']) {
-    $('#' + action + '-total').textContent = feedHasMore ? state[action].size : articles.filter(a => state[action].has(a.id)).length;
+    $('#' + action + '-total').textContent = [...state[action]].filter(id =>
+      articleById(id) || (feedHasMore && !unavailablePersonalArticles.has(id))).length;
   }
   const initial = window.signalUser?.email?.[0]?.toUpperCase();
   $('.avatar').classList.toggle('member', Boolean(initial));
@@ -614,7 +632,8 @@ function render() {
   if (key !== viewKey) visibleLimit = 20;
   viewKey = key;
   renderCards(list.slice(0, visibleLimit));
-  loadMore.hidden = list.length <= visibleLimit && (!feedHasMore || (['saved', 'liked'].includes(page) && !needsFullFeed()));
+  loadMore.hidden = list.length <= visibleLimit && (personalPage()
+    ? !loadPersonalFeed || !missingPersonalArticles().length : !feedHasMore);
   loadMore.disabled = feedExpansionPending;
   loadMore.textContent = feedExpansionPending ? 'Chargement…' : 'Afficher plus d’actualités';
   $('#latest').innerHTML = articles.filter(a => !a.grouped_into).slice(0, 4).map(a =>

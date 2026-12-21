@@ -5,7 +5,7 @@ import { build } from 'esbuild';
 import { chromium } from 'playwright-core';
 import { feedPage, feedPageSize, parseFeedCursor } from '../feed-pages.mjs';
 
-test('the first feed only fetches one page, more loads progressively, and search reaches older news', async t => {
+test('feed pagination, personal selections and search request only the necessary news', async t => {
   const origin = 'https://signal.test';
   const project = 'https://demo.supabase.co';
   const { outputFiles } = await build({ entryPoints: ['sync.js'], bundle: true, write: false,
@@ -17,9 +17,14 @@ test('the first feed only fetches one page, more loads progressively, and search
     url: 'https://example.org/' + i, generated: false, summary: 'Résumé',
   }));
   const requests = [];
+  const personalRequests = [];
   const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
   t.after(() => browser.close());
   const page = await browser.newPage();
+  page.setDefaultTimeout(7500);
+  await page.addInitScript(() => localStorage.setItem('signal-veille-v1', JSON.stringify({
+    saved: ['item-005', 'item-084', 'item-999'], liked: ['item-083'],
+  })));
   await page.route('**/*', route => {
     const url = new URL(route.request().url());
     if (url.origin === origin) {
@@ -35,6 +40,13 @@ test('the first feed only fetches one page, more loads progressively, and search
         return route.fulfill({ path: url.pathname.slice(1) });
       }
     }
+    if (url.origin === project && url.pathname === '/rest/v1/signal_feed') {
+      const filter = url.searchParams.get('id');
+      assert.match(filter, /^in\.\(/);
+      const ids = filter.slice(4, -1).split(',').map(id => id.replaceAll('"', ''));
+      personalRequests.push(ids);
+      return route.fulfill({ json: rows.filter(row => ids.includes(row.id)) });
+    }
     return route.abort();
   });
 
@@ -42,6 +54,37 @@ test('the first feed only fetches one page, more loads progressively, and search
   await page.locator('#stories .card').first().waitFor();
   assert.equal(await page.locator('#stories .card').count(), 20);
   assert.deepEqual(requests, [null]);
+
+  const saved = page.locator('.navigation [data-page="saved"]');
+  const home = page.locator('.navigation [data-page="feed"]');
+  await saved.click();
+  const old = page.locator('#stories .card[data-id="item-084"]');
+  await old.waitFor();
+  assert.equal(await page.locator('#stories .card').count(), 2);
+  assert.deepEqual(personalRequests, [['item-084', 'item-999']]);
+  assert.deepEqual(requests, [null]);
+  await old.getByRole('button', { name: 'Ornithorynque quantique' }).click();
+  await page.locator('#detail').waitFor();
+  await page.locator('#back').click();
+  await page.locator('#detail').waitFor({ state: 'hidden' });
+  await home.click();
+  assert.equal(await page.locator('#stories .card[data-id="item-084"]').count(), 0);
+  await saved.click();
+  await old.waitFor();
+  assert.equal(personalRequests.length, 1);
+  assert.equal(requests.length, 1);
+  await page.evaluate(() => refreshFeed(false));
+  assert.equal(personalRequests.length, 1);
+  await page.evaluate(() => refreshFeed(true));
+  assert.deepEqual(personalRequests[1], ['item-005', 'item-084', 'item-999']);
+  assert.equal(await page.locator('#stories .card').count(), 2);
+  assert.equal(requests.length, 1);
+  await page.locator('[data-profile]:visible').click();
+  await page.locator('#account [data-page="liked"]').click();
+  await page.locator('#stories .card[data-id="item-083"]').waitFor();
+  assert.deepEqual(personalRequests[2], ['item-083']);
+  assert.equal(requests.length, 1);
+  await home.click();
 
   const more = page.locator('#load-more');
   await more.click();

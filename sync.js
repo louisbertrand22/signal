@@ -77,14 +77,18 @@ async function fetchFeedPage(after) {
     const { data } = await query.throwOnError();
     page = feedPage(data);
   }
-  if (!Array.isArray(page.rows) || (page.next && (page.next === after || !parseFeedCursor(page.next)))
-      || page.rows.some(row => !/^[a-zA-Z0-9_-]+$/.test(row.id)
+  if (page.next && (page.next === after || !parseFeedCursor(page.next))) throw new Error('Fil indisponible');
+  validateFeedRows(page.rows);
+  return page;
+}
+
+function validateFeedRows(rows) {
+  if (!Array.isArray(rows) || rows.some(row => !/^[a-zA-Z0-9_-]+$/.test(row.id)
       || (row.published_at != null && !Number.isFinite(Date.parse(row.published_at)))
       || !Object.hasOwn(topics, row.topic) || !/^https:\/\//.test(row.url)
       || !/^\d{4}-\d{2}-\d{2}$/.test(row.date) || !Number.isFinite(Date.parse(row.date)))) {
     throw new Error('Fil indisponible');
   }
-  return page;
 }
 
 let cachedRows = [];
@@ -123,10 +127,7 @@ async function fetchFeed(mode) {
   cachedRows = rows;
   nextFeedCursor = next;
   loadedPages = count;
-  const feed = rows.slice().sort((a, b) => b.date.localeCompare(a.date)
-    || (b.importance || 0) - (a.importance || 0)
-    || (Date.parse(b.published_at) || 0) - (Date.parse(a.published_at) || 0)
-    || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)).map(displayArticle);
+  const feed = rows.slice().sort(compareArticles).map(displayArticle);
   return { feed, more: Boolean(next) };
 }
 
@@ -155,6 +156,54 @@ loadRemoteFeed = async (all = false) => {
   }
 };
 
+// Bookmarks and likes are private selections of public articles. Keep the lookups
+// out of the shared public feed cache and avoid re-reading unrelated articles.
+async function readPersonalArticles(ids) {
+  const requested = [...new Set(ids)];
+  const validIds = requested.filter(id => typeof id === 'string' && /^[a-zA-Z0-9_-]+$/.test(id));
+  const rows = new Map();
+  for (let offset = 0; offset < validIds.length; offset += feedPageSize) {
+    const batch = validIds.slice(offset, offset + feedPageSize);
+    const { data } = await db.from('signal_feed').select('*').in('id', batch).throwOnError();
+    validateFeedRows(data);
+    for (const row of data) rows.set(row.id, row);
+  }
+  for (const id of requested) {
+    if (rows.has(id)) {
+      personalArticles.set(id, displayArticle(rows.get(id)));
+      unavailablePersonalArticles.delete(id);
+    } else {
+      personalArticles.delete(id);
+      unavailablePersonalArticles.add(id);
+    }
+  }
+  // Refresh copies already present in the ordinary feed without adding older
+  // personal selections to its pagination or changing its cursor.
+  const requestedIds = new Set(requested);
+  const stillAvailable = row => !requestedIds.has(row.id) || rows.has(row.id);
+  cachedRows = cachedRows.filter(stillAvailable).map(row => rows.get(row.id) || row);
+  articles = articles.filter(stillAvailable).map(row => rows.has(row.id) ? displayArticle(rows.get(row.id)) : row);
+}
+
+loadPersonalFeed = async ids => {
+  if (feedExpansionPending || !ids.length) return;
+  feedExpansionPending = true;
+  render();
+  let success = false;
+  try {
+    await readPersonalArticles(ids);
+    notice.textContent = '';
+    updateMerge();
+    success = true;
+  } catch {
+    notice.textContent = 'Chargement interrompu. Réessayez avec « Afficher plus d’actualités ».';
+  } finally {
+    feedExpansionPending = false;
+    render();
+    if (success) requestFeedForView();
+  }
+};
+
 async function readProfile(id) {
   const interactions = table => pages(() => db.from(table).select('article_id')
     .eq('user_id', id).order('article_id'));
@@ -168,7 +217,8 @@ async function readProfile(id) {
 function updateMerge() {
   const local = deviceState();
   merge.hidden = !loaded || !user || !Object.keys(tables).some(key =>
-    [...local[key]].some(id => !state[key].has(id) && (feedHasMore || articles.some(article => article.id === id))));
+    [...local[key]].some(id => !state[key].has(id)
+      && (articleById(id) || (feedHasMore && !unavailablePersonalArticles.has(id)))));
 }
 
 async function refresh() {
@@ -178,10 +228,10 @@ async function refresh() {
   try {
     const initial = feedPending;
     const [feed, profile] = await Promise.all([
-      readFeed(), user ? readProfile(user.id) : null, initial ? refreshRanking() : null,
+      initial || !personalPage() ? readFeed() : null, user ? readProfile(user.id) : null, initial ? refreshRanking() : null,
     ]);
     if (version !== generation) return;
-    applyFeed(feed);
+    if (feed) applyFeed(feed);
     feedPending = false;
     if (profile) {
       Object.assign(state, profile);
@@ -221,11 +271,10 @@ async function change({ action, id, importing }) {
   try {
     if (importing) {
       const local = deviceState();
-      if (feedHasMore && Object.keys(tables).some(key => [...local[key]].some(id => !articleById(id)))) {
-        applyFeed(await readFeed('all'));
-      }
+      const missing = [...new Set([...local.saved, ...local.liked])].filter(id => !articleById(id) && !unavailablePersonalArticles.has(id));
+      if (missing.length) await readPersonalArticles(missing);
       for (const key of Object.keys(tables)) {
-        const ids = articles.filter(row => local[key].has(row.id)).map(row => row.id);
+        const ids = [...local[key]].filter(articleById);
         if (version !== generation) return;
         if (ids.length) await writeInteraction(key, ids, true, owner);
       }
@@ -349,6 +398,11 @@ refreshFeed = async (manual = true) => {
     return queueFeedUpdate();
   }
   if (!loaded) return refresh();
+  if (personalPage()) {
+    if (manual) await loadPersonalFeed([...state[state.page]]);
+    else requestFeedForView();
+    return;
+  }
   const version = generation;
   reading = true;
   try {
