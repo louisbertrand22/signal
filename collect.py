@@ -450,7 +450,11 @@ def update(limit, preview, *, archives_only=False):
     pending = rank_candidates(batches, now)
     for item in pending[:limit]:
         print("Priorité", item["score"], item["publisher"], item["headline"][:110], flush=True)
-    if preview or not pending:
+    if preview:
+        return
+    if not pending:
+        if database_url:
+            database.record_run(database_url)
         return
     server = None
     deadline = time.monotonic() + 22 * 60
@@ -515,8 +519,10 @@ def update(limit, preview, *, archives_only=False):
             except subprocess.TimeoutExpired:
                 server.kill()
                 server.wait()
-    if database_url and (new or duplicates):
-        database.publish(database_url, new, duplicates, additions)
+    if database_url:
+        if new or duplicates:
+            database.publish(database_url, new, duplicates, additions)
+        database.record_run(database_url)
     if database_url or not new:
         return
     combined = sorted(new + cards, key=publication_order, reverse=True)

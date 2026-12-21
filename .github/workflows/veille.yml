@@ -1,68 +1,45 @@
 name: Veille Signal
 on:
   schedule:
-    # Vérifier toutes les 20 minutes, avec une seule collecte automatique par créneau.
+    # En secours : vérifier toutes les 20 minutes, collecter seulement sans réussite depuis trois heures.
     - cron: '17,37,57 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['collect.py', 'briefing.py', 'watch.py', 'sources.tsv', 'requirements.txt', 'editorial/**', 'runtime.py', 'database.py', 'supabase/migrations/**', '.github/workflows/veille.yml']
+    paths: ['collect.py', 'briefing.py', 'watch.py', 'sources.tsv', 'requirements.txt', 'editorial/**', 'runtime.py', 'database.py', 'relais.py', 'supabase/migrations/**', '.github/workflows/veille.yml']
 
 permissions:
   contents: read
-  actions: read
 concurrency:
   group: veille-signal
   cancel-in-progress: false
 
 jobs:
-  slot:
+  relais:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
-      collect: ${{ steps.slot.outputs.collect }}
-      record: ${{ steps.slot.outputs.record }}
-      marker: ${{ steps.slot.outputs.marker }}
+      collect: ${{ steps.relais.outputs.collect }}
     steps:
-      - name: Vérifier la dernière collecte du créneau
-        id: slot
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Vérifier la dernière collecte réussie
+        id: relais
+        run: python relais.py
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          node <<'NODE'
-          const { appendFileSync } = require('node:fs');
-          const env = process.env;
-          const interval = 2 * 60 * 60 * 1000;
-          const offset = 17 * 60 * 1000;
-          const start = Math.floor((Date.now() - offset) / interval) * interval + offset;
-          const marker = `signal-collection-${start}`;
-          const url = new URL(`${env.GITHUB_API_URL}/repos/${env.GITHUB_REPOSITORY}/actions/artifacts`);
-          url.searchParams.set('name', marker);
-
-          async function checkSlot() {
-            const response = await fetch(url, {
-              headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${env.GH_TOKEN}` },
-              signal: AbortSignal.timeout(15000),
-            });
-            if (!response.ok) throw new Error(`Impossible de vérifier le créneau (HTTP ${response.status})`);
-            const { artifacts } = await response.json();
-            const done = artifacts.some(artifact => !artifact.expired);
-            const collect = env.GITHUB_EVENT_NAME !== 'schedule' || !done;
-            appendFileSync(env.GITHUB_OUTPUT, `collect=${collect}\nrecord=${!done}\nmarker=${marker}\n`);
-            console.log(collect ? 'Collecte à lancer.' : 'Collecte déjà réussie sur ce créneau.');
-          }
-
-          checkSlot().catch(error => {
-            console.error(error.message);
-            process.exitCode = 1;
-          });
-          NODE
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
 
   collect:
     env:
       ARCHIVES_ONLY: ${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, '[archives]') }}
-    needs: slot
-    if: needs.slot.outputs.collect == 'true'
+    needs: relais
+    if: needs.relais.outputs.collect == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -78,14 +55,6 @@ jobs:
             .runtime/qwen.gguf
             .runtime/ubuntu-x64.tar.gz
           key: signal-linux-${{ hashFiles('runtime.py') }}
-      - name: Vérifier la connexion configurée
-        env:
-          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
-        run: |
-          if [ -z "$SUPABASE_DB_URL" ]; then
-            echo "::error::Configurer le secret SUPABASE_DB_URL pour publier sans redéploiement."
-            exit 1
-          fi
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests
       - name: Synchroniser les dossiers
@@ -97,13 +66,3 @@ jobs:
           fi
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
-      - name: Enregistrer la réussite du créneau
-        if: needs.slot.outputs.record == 'true' && env.ARCHIVES_ONLY != 'true'
-        run: printf 'success\n' > "$RUNNER_TEMP/signal-collection.txt"
-      - uses: actions/upload-artifact@v4
-        if: needs.slot.outputs.record == 'true' && env.ARCHIVES_ONLY != 'true'
-        with:
-          name: ${{ needs.slot.outputs.marker }}
-          path: ${{ runner.temp }}/signal-collection.txt
-          retention-days: 1
-          if-no-files-found: error

@@ -10,6 +10,8 @@ import briefing
 import watch
 
 MIGRATIONS = Path(__file__).parent / "supabase" / "migrations"
+# The main collector succeeds every two hours. Leave it one more hour to retry before taking over.
+RELAY_AFTER = "3 hours"
 
 
 def connection_parameters(url):
@@ -155,6 +157,11 @@ def prepare_collection(url, cards, feeds, preview, since):
                 on conflict do nothing returning version
             """).fetchone():
                 conn.execute((MIGRATIONS / "20261219000200_suggestions.sql").read_text(encoding="utf-8"))
+            if conn.execute("""
+                insert into public.signal_bootstrap (version) values (10)
+                on conflict do nothing returning version
+            """).fetchone():
+                conn.execute((MIGRATIONS / "20261221000100_runs.sql").read_text(encoding="utf-8"))
             # Reconcile late arrivals and editorial corrections in one statement. Never
             # replace an existing archive entry or a human review with generated prose.
             archive = briefing.archives()
@@ -308,6 +315,21 @@ def publish(url, cards, duplicates, additions=()):
         remember_duplicates(conn, duplicates)
         backfill_coverage(conn)
     print("Nouvelles cartes enregistrées dans Supabase :", count)
+
+
+def record_run(url):
+    with connect(url) as conn:
+        conn.execute("insert into public.signal_runs default values")
+
+
+def needs_collection(url):
+    with connect(url) as conn:
+        # The first collection after an upgrade creates the table.
+        if not conn.execute("select to_regclass('public.signal_runs') is not null").fetchone()[0]:
+            return True
+        return conn.execute("""
+            select not exists (select from public.signal_runs where completed_at > now() - %s::interval)
+        """, (RELAY_AFTER,)).fetchone()[0]
 
 
 def remember_duplicates(conn, duplicates):

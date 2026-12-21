@@ -55,6 +55,8 @@ Sur une base de test, [tests/access.sql](tests/access.sql) vérifie les permissi
 
 Les versions 8 et 9 du collecteur ajoutent les signalements et leur catégorie (problème ou recommandation). Depuis Profil, invités et membres peuvent envoyer un texte de 2 000 caractères maximum. Les messages ne passent pas par le cache du fil. La fonction `signal_is_report_admin()` vérifie dans Supabase l’adresse confirmée et l’identité Microsoft correspondante avant de permettre la lecture. La liste des deux adresses autorisées se trouve dans la migration. Toute modification de cette liste sur une base existante nécessite une nouvelle migration. Vérifier les permissions avec [tests/reports.sql](tests/reports.sql) sur une base de test isolée.
 
+La version 10 ajoute la table `signal_runs`, qui enregistre la date de chaque collecte réussie. Elle est réservée au collecteur. Le workflow GitHub la consulte pour savoir s’il doit prendre le relais. `python -m unittest tests/test_relais.py` contrôle aussi cette table sur une **base de test** quand `SIGNAL_TEST_DB_URL` est défini.
+
 ## Contrat pour le développement
 
 | Objet | Usage |
