@@ -391,6 +391,17 @@ def find_coverage(item, pool, assigned, model):
     return selected, checks
 
 
+def collection_minutes():
+    """Time allowed to start new articles. The one in progress is always finished."""
+    value = os.environ.get("COLLECTE_MINUTES", "").strip()
+    if not value:
+        return 22
+    if value.isdecimal() and 1 <= int(value) <= 90:
+        return int(value)
+    print("::warning::COLLECTE_MINUTES doit être un nombre entre 1 et 90, durée de 22 minutes conservée")
+    return 22
+
+
 def update(limit, preview, *, archives_only=False):
     cards = json.loads(OUTPUT.read_text(encoding="utf-8").removeprefix(PREFIX).strip().removesuffix(";"))
     database_url = os.environ.pop("SUPABASE_DB_URL", "").strip()
@@ -457,7 +468,7 @@ def update(limit, preview, *, archives_only=False):
             database.record_run(database_url)
         return
     server = None
-    deadline = time.monotonic() + 22 * 60
+    deadline = time.monotonic() + collection_minutes() * 60
     ready = False
     new = []
     duplicates = []
