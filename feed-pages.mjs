@@ -1,5 +1,11 @@
 export const feedPageSize = 40;
 export const feedOrder = 'date.desc,importance.desc,published_at.desc.nullslast,id.asc';
+const feedTopics = ['ai', 'models', 'cloud', 'cyber', 'tech'];
+
+export function feedTopicValues(topic) {
+  if (!feedTopics.includes(topic)) return null;
+  return topic === 'ai' ? ['ai', 'models'] : [topic];
+}
 
 export function feedCursor(row) {
   return JSON.stringify([row.date, row.importance, row.published_at, row.id]);

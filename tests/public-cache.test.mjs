@@ -45,13 +45,23 @@ test('only anonymous public data is cached, with cursor pagination for the feed'
   assert.equal(watch.headers['Vercel-CDN-Cache-Control'], 'public, s-maxage=300');
   assert.equal(fetch.mock.calls[2].arguments[0].pathname, '/rest/v1/signal_watch');
 
-  for (const query of ['view=likes', 'view=feed&extra=1', 'view=feed&after=invalid', 'view=watch&after=2026-12-17:item']) {
+  for (const [topic, expected] of [['ai', 'in.(ai,models)'], ['cloud', 'in.(cloud)'], ['models', 'in.(models)']]) {
+    const filtered = await request('/api/signal-public?view=feed&topic=' + topic + '&after=' + encodeURIComponent(feed.body.next));
+    assert.equal(filtered.code, 200);
+    const query = fetch.mock.calls.at(-1).arguments[0].searchParams;
+    assert.equal(query.get('topic'), expected);
+    assert.equal(query.get('grouped_into'), 'is.null');
+    assert.ok(query.has('or'));
+  }
+
+  for (const query of ['view=likes', 'view=feed&extra=1', 'view=feed&after=invalid', 'view=watch&after=2026-12-17:item',
+    'view=feed&topic=all', 'view=feed&topic=cloud&topic=models', 'view=watch&topic=ai']) {
     const invalid = await request('/api/signal-public?' + query);
     assert.equal(invalid.code, 400);
     assert.equal(invalid.headers['Cache-Control'], 'no-store');
   }
   assert.equal((await request('/api/signal-public?view=feed', 'POST')).code, 405);
-  assert.equal(fetch.mock.callCount(), 3);
+  assert.equal(fetch.mock.callCount(), 6);
 
   fetch.mock.mockImplementation(async () => new Response(null, { status: 503 }));
   const offline = await request('/api/signal-public?view=feed');
