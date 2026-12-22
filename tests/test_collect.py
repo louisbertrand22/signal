@@ -151,6 +151,38 @@ class FeedTest(unittest.TestCase):
         self.assertEqual({k: cards[0][k] for k in collect.source_card(article)}, collect.source_card(article))
         self.assertIn("source_title", build_sql(cards))
 
+    def test_collection_minutes_setting(self):
+        with patch.dict(os.environ):
+            os.environ.pop("COLLECTE_MINUTES", None)
+            self.assertEqual(collect.collection_minutes(), 22)
+            for value, expected in (("35", 35), (" 35 ", 35), ("", 22), ("abc", 22), ("0", 22), ("-5", 22), ("500", 22)):
+                os.environ["COLLECTE_MINUTES"] = value
+                self.assertEqual(collect.collection_minutes(), expected, value)
+
+    def test_update_stops_starting_articles_after_the_configured_time(self):
+        today = datetime.now(collect.PARIS).date().isoformat()
+        articles = [dict(self.item, date=today, published_at=None, id=str(i), url=f"https://aws.amazon.com/{i}/")
+                    for i in range(2)]
+        # The first article starts right away, the second one thirty minutes later.
+        for value, started in (("", 1), ("35", 2)):
+            with self.subTest(value), tempfile.TemporaryDirectory() as temp:
+                path = Path(temp) / "feed.js"
+                path.write_text(collect.PREFIX + "[];")
+                with (patch.dict(os.environ, SUPABASE_DB_URL="", COLLECTE_MINUTES=value),
+                      patch.object(collect, "OUTPUT", path),
+                      patch.object(collect, "FEEDS", [collect.FEEDS[3]]),
+                      patch("collect.time", Mock(monotonic=Mock(side_effect=[0, 0, 30 * 60]))),
+                      patch("collect.briefing.enrich"),
+                      patch("collect.find_coverage", return_value=([], [])),
+                      patch("collect.check_duplicate", return_value=(None, False)),
+                      patch("collect.fetch", return_value=articles),
+                      patch("collect.prepare", return_value=Path("llama-server")),
+                      patch("collect.subprocess.Popen", return_value=Mock(poll=Mock(return_value=None))),
+                      patch("collect.wait_for_model", return_value=True),
+                      patch("collect.generate", side_effect=collect.source_card) as generate):
+                    collect.update(8, False)
+                self.assertEqual(generate.call_count, started)
+
     def test_import_matches_feed(self):
         cards = json.loads(collect.OUTPUT.read_text().removeprefix(collect.PREFIX).strip().removesuffix(";"))
         self.assertEqual(build_sql(cards), Path("supabase/import_feed.sql").read_text())
