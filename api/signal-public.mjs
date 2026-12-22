@@ -1,4 +1,4 @@
-import { afterFeedCursor, feedOrder, feedPage, feedPageSize, parseFeedCursor } from '../feed-pages.mjs';
+import { afterFeedCursor, feedOrder, feedPage, feedPageSize, feedTopicValues, parseFeedCursor } from '../feed-pages.mjs';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -11,8 +11,11 @@ export default async function handler(req, res) {
   const view = searchParams.get('view');
   const after = searchParams.get('after');
   const cursor = after && parseFeedCursor(after);
+  const topic = searchParams.get('topic');
+  const topics = feedTopicValues(topic);
   if (!['feed', 'watch'].includes(view) || (searchParams.has('after') && (!cursor || view !== 'feed'))
-      || searchParams.size !== (after ? 2 : 1)) {
+      || (searchParams.has('topic') && (!topics || view !== 'feed'))
+      || searchParams.size !== 1 + Number(Boolean(after)) + Number(Boolean(topic))) {
     return res.status(400).json({ error: 'Requête invalide' });
   }
 
@@ -26,6 +29,10 @@ export default async function handler(req, res) {
       upstream.searchParams.set('select', '*');
       upstream.searchParams.set('order', feedOrder);
       upstream.searchParams.set('limit', String(feedPageSize + 1));
+      if (topics) {
+        upstream.searchParams.set('topic', `in.(${topics.join(',')})`);
+        upstream.searchParams.set('grouped_into', 'is.null');
+      }
       if (cursor) upstream.searchParams.set('or', `(${afterFeedCursor(cursor)})`);
     } else {
       upstream.searchParams.set('select', 'report,checked_at');

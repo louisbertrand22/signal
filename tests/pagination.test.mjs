@@ -16,7 +16,15 @@ test('feed pagination, personal selections and search request only the necessary
     title: i === 84 ? 'Ornithorynque quantique' : `Actualité ${i}`, publisher: 'AWS', topic: 'tech',
     url: 'https://example.org/' + i, generated: false, summary: 'Résumé',
   }));
+  rows.push(...Array.from({ length: 45 }, (_, i) => ({
+    ...rows[0], id: 'cloud-' + i, topic: 'cloud', title: 'Cloud ' + i,
+  })), {
+    ...rows[0], id: 'model-1', topic: 'models', title: 'Modèle IA',
+  }, {
+    ...rows[0], id: 'ai-1', topic: 'ai', title: 'Intelligence artificielle',
+  });
   const requests = [];
+  const topicRequests = [];
   const personalRequests = [];
   const searchRequests = [];
   const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
@@ -33,9 +41,12 @@ test('feed pagination, personal selections and search request only the necessary
       if (url.pathname === '/sync.js') return route.fulfill({ contentType: 'text/javascript', body: outputFiles[0].text });
       if (url.pathname === '/api/signal-public') {
         const after = url.searchParams.get('after');
-        requests.push(after);
-        const start = after ? rows.findIndex(row => row.id === parseFeedCursor(after)[3]) + 1 : 0;
-        return route.fulfill({ json: feedPage(rows.slice(start, start + feedPageSize + 1)) });
+        const topic = url.searchParams.get('topic');
+        if (topic) topicRequests.push([topic, after && parseFeedCursor(after)[3]]);
+        else requests.push(after);
+        const matches = topic ? rows.filter(row => row.topic === topic || (topic === 'ai' && row.topic === 'models')) : rows;
+        const start = after ? matches.findIndex(row => row.id === parseFeedCursor(after)[3]) + 1 : 0;
+        return route.fulfill({ json: feedPage(matches.slice(start, start + feedPageSize + 1)) });
       }
       if (/^\/(app\.js|feed\.js|styles\.css|signal-logo\.webp)$/.test(url.pathname)) {
         return route.fulfill({ path: url.pathname.slice(1) });
@@ -62,6 +73,29 @@ test('feed pagination, personal selections and search request only the necessary
   await page.locator('#stories .card').first().waitFor();
   assert.equal(await page.locator('#stories .card').count(), 20);
   assert.deepEqual(requests, [null]);
+
+  const more = page.locator('#load-more');
+  await page.locator('[data-topic="cloud"]').click();
+  await page.locator('#stories .card[data-id="cloud-0"]').waitFor();
+  assert.equal(await page.locator('#stories .card').count(), 20);
+  assert.deepEqual(topicRequests, [['cloud', null]]);
+  await more.click();
+  assert.equal(await page.locator('#stories .card').count(), 40);
+  assert.equal(topicRequests.length, 1);
+  await more.click();
+  await page.waitForFunction(() => document.querySelectorAll('#stories .card').length === 45);
+  assert.deepEqual(topicRequests, [['cloud', null], ['cloud', 'cloud-39']]);
+  await page.locator('[data-topic="models"]').click();
+  await page.locator('#stories .card[data-id="model-1"]').waitFor();
+  assert.equal(await page.locator('#stories .card').count(), 1);
+  await page.locator('[data-topic="ai"]').click();
+  await page.locator('#stories .card[data-id="ai-1"]').waitFor();
+  assert.equal(await page.locator('#stories .card').count(), 2);
+  await page.locator('[data-topic="cloud"]').click();
+  assert.equal(await page.locator('#stories .card').count(), 20);
+  assert.deepEqual(topicRequests, [['cloud', null], ['cloud', 'cloud-39'], ['models', null], ['ai', null]]);
+  assert.deepEqual(requests, [null]);
+  await page.locator('[data-topic="all"]').click();
 
   const saved = page.locator('.navigation [data-page="saved"]');
   const home = page.locator('.navigation [data-page="feed"]');
@@ -94,7 +128,6 @@ test('feed pagination, personal selections and search request only the necessary
   assert.equal(requests.length, 1);
   await home.click();
 
-  const more = page.locator('#load-more');
   await more.click();
   await page.waitForFunction(() => document.querySelectorAll('#stories .card').length === 40);
   assert.equal(requests.length, 1);

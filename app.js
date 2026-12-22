@@ -63,11 +63,16 @@ let syncAccount;
 let refreshRanking;
 let refreshFeed;
 let loadRemoteFeed;
+let loadTopicFeed;
 let loadPersonalFeed;
 let refreshSearch;
 let searchResult;
 let feedHasMore = false;
 let feedExpansionPending = false;
+let remoteFeedAvailable = false;
+const topicFeeds = new Map();
+const pendingTopics = new Set();
+const failedTopics = new Set();
 const additionalArticles = new Map();
 const unavailablePersonalArticles = new Set();
 const personalPage = () => ['saved', 'liked'].includes(state.page);
@@ -437,6 +442,7 @@ stories.addEventListener('keydown', event => {
 });
 
 const articleById = id => currentSearch()?.rows.find(a => a.id === id)
+  || activeTopicFeed()?.feed.find(a => a.id === id)
   || articles.find(a => a.id === id) || additionalArticles.get(id);
 const compareArticles = (a, b) => b.date.localeCompare(a.date)
   || (b.importance || 0) - (a.importance || 0)
@@ -492,7 +498,8 @@ function visibleArticles() {
   const terms = state.page === 'explore' ? simplify(query.value.trim()).split(/\s+/).filter(Boolean) : [];
   // Number of search terms found in the headline: those matches are listed before description-only ones.
   const titleHits = new Map();
-  const filtered = articles.filter(a => {
+  const rows = activeFeedTopic() ? activeTopicFeed()?.feed || [] : articles;
+  const filtered = rows.filter(a => {
     if (a.grouped_into && (feedHasMore || articleById(a.grouped_into))) return false;
     if (state.topic === 'popular') {
       if (!likeCounts.has(a.id)) return false;
@@ -529,12 +536,16 @@ function renderCards(list) {
     && [...existing.values()].find(node => node.getBoundingClientRect().bottom > top);
   const before = anchor && anchor.getBoundingClientRect().top;
   if (!list.length) {
-    if (feedExpansionPending || searchLoading()) {
+    if (feedExpansionPending || searchLoading() || topicLoading()) {
       stories.innerHTML = '<p class="empty" role="status">Chargement des actualités…</p>';
       return;
     }
     if (currentSearch()?.error) {
       stories.innerHTML = '<p class="empty">La recherche est temporairement indisponible.</p>';
+      return;
+    }
+    if (failedTopics.has(activeFeedTopic())) {
+      stories.innerHTML = '<p class="empty">Cette rubrique est temporairement indisponible.</p>';
       return;
     }
     if (state.topic === 'popular' && !query.value.trim()) {
@@ -593,8 +604,24 @@ function searchLoading() {
 }
 
 function needsFullFeed() {
-  const linkedId = location.hash.match(/^#actu\/([\w-]+)$/)?.[1];
-  return Boolean((linkedId && !articleById(linkedId)) || rankingActive());
+  return rankingActive();
+}
+
+function activeFeedTopic() {
+  return remoteFeedAvailable && !personalPage() && Object.hasOwn(topics, state.topic) ? state.topic : null;
+}
+
+function activeTopicFeed() {
+  return topicFeeds.get(activeFeedTopic());
+}
+
+function topicLoading() {
+  const topic = activeFeedTopic();
+  return Boolean(topic && (pendingTopics.has(topic) || (!topicFeeds.has(topic) && !failedTopics.has(topic))));
+}
+
+function visibleFeedHasMore() {
+  return activeFeedTopic() ? Boolean(activeTopicFeed()?.more) : feedHasMore;
 }
 
 function missingPersonalArticles() {
@@ -602,6 +629,12 @@ function missingPersonalArticles() {
 }
 
 function requestFeedForView() {
+  const linkedId = location.hash.match(/^#actu\/([\w-]+)$/)?.[1];
+  if (!feedPending && !feedExpansionPending && linkedId && !articleById(linkedId)
+      && !unavailablePersonalArticles.has(linkedId) && loadPersonalFeed) {
+    void loadPersonalFeed([linkedId]);
+    return;
+  }
   if (refreshSearch) {
     if (remoteSearchParameters()) {
       if (!feedPending) void refreshSearch();
@@ -609,7 +642,17 @@ function requestFeedForView() {
     }
     void refreshSearch();
   }
-  if (feedPending || feedExpansionPending) return;
+  if (feedPending) return;
+  const topic = activeFeedTopic();
+  if (topic) {
+    const feed = topicFeeds.get(topic);
+    if (!pendingTopics.has(topic) && !failedTopics.has(topic)
+        && (!feed || (feed.more && (needsFullFeed() || visibleArticles().length < visibleLimit)))) {
+      void loadTopicFeed(topic, feed ? (needsFullFeed() ? 'all' : 'more') : 'refresh');
+    }
+    return;
+  }
+  if (feedExpansionPending) return;
   if (personalPage()) {
     const missing = missingPersonalArticles();
     if (missing.length) void loadPersonalFeed?.(missing);
@@ -630,6 +673,11 @@ loadMore.onclick = () => {
     visibleLimit += 20;
     render();
     if (result && result.rows.length < visibleLimit && result.next !== null) void refreshSearch(true);
+    return;
+  }
+  const topic = activeFeedTopic();
+  if (failedTopics.has(topic)) {
+    void loadTopicFeed(topic, activeTopicFeed() ? 'more' : 'refresh');
     return;
   }
   visibleLimit += 20;
@@ -655,7 +703,7 @@ function render() {
   });
   $('#feed-loading').hidden = !feedPending;
   const search = currentSearch();
-  const loading = searchLoading() || feedExpansionPending;
+  const loading = searchLoading() || topicLoading() || (!activeFeedTopic() && feedExpansionPending);
   stories.setAttribute('aria-busy', String(feedPending || loading));
   if (feedPending) return;
   const list = visibleArticles();
@@ -663,7 +711,7 @@ function render() {
   const total = search?.total ?? list.length;
   $('#results').textContent = search?.error ? 'Recherche interrompue. Réessayez.'
     : loading ? 'Chargement des résultats…'
-    : `${total}${!remoteSearchParameters() && feedHasMore ? '+' : ''} résultat${total !== 1 ? 's' : ''}`;
+    : `${total}${!remoteSearchParameters() && visibleFeedHasMore() ? '+' : ''} résultat${total !== 1 ? 's' : ''}`;
   for (const action of ['saved', 'liked']) {
     $('#' + action + '-total').textContent = [...state[action]].filter(id =>
       articleById(id) || (feedHasMore && !unavailablePersonalArticles.has(id))).length;
@@ -678,9 +726,11 @@ function render() {
   renderCards(list.slice(0, visibleLimit));
   loadMore.hidden = remoteSearchParameters()
     ? !search || (!search.error && search.next === null && list.length <= visibleLimit)
-    : list.length <= visibleLimit && (personalPage() ? !loadPersonalFeed || !missingPersonalArticles().length : !feedHasMore);
+    : !failedTopics.has(activeFeedTopic())
+      && list.length <= visibleLimit && (personalPage() ? !loadPersonalFeed || !missingPersonalArticles().length : !visibleFeedHasMore());
   loadMore.disabled = loading;
-  loadMore.textContent = loading ? 'Chargement…' : search?.error ? 'Réessayer' : 'Afficher plus d’actualités';
+  loadMore.textContent = loading ? 'Chargement…' : search?.error || failedTopics.has(activeFeedTopic())
+    ? 'Réessayer' : 'Afficher plus d’actualités';
   $('#latest').innerHTML = articles.filter(a => !a.grouped_into).slice(0, 4).map(a =>
     `<button data-open="${a.id}"><span class="meta">${escapeText(a.publisher)} · ${timestamp(a)}</span><strong>${escapeText(a.title)}</strong></button>`).join('');
   renderDetail();
